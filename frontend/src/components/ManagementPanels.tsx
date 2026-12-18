@@ -4,6 +4,7 @@ import { useAuthUser } from "@/utils/AuthKitCompat";
 import { ResizableSplitPanels } from "./ResizableSplitPanels";
 
 type Props = {
+  matchLeftHeight?: boolean;
   section: string;
   columns: number;
   left: ReactNode;
@@ -11,7 +12,14 @@ type Props = {
   sx?: BoxProps["sx"];
 };
 
-export function ManagementPanels({ section, columns, left, right, sx }: Props) {
+export function ManagementPanels({
+  matchLeftHeight,
+  section,
+  columns,
+  left,
+  right,
+  sx,
+}: Props) {
   const authUser = useAuthUser();
   const user = authUser();
   const key = `manage.${user?.id}.${section}.split`;
@@ -33,6 +41,7 @@ export function ManagementPanels({ section, columns, left, right, sx }: Props) {
       <ResizableSplitPanels
         key={key}
         compact
+        matchLeftHeight={matchLeftHeight}
         defaultLeftWidth={defaultWidth}
         initialLeftWidth={initialWidth}
         onLeftWidthChange={(width) => {

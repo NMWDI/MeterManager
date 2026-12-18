@@ -16,6 +16,7 @@ import {
   PatchObservationForm,
 } from "@/interfaces";
 import { MeterHistoryType } from "@/enums";
+import { ManagementPanels } from "@/components/ManagementPanels";
 import { CustomCardHeader, ImageDialog, ImagePreviewGrid } from "@/components";
 import { MeterHistoryTable } from "@/views/Meters/MeterHistory/MeterHistoryTable";
 import { SelectedActivityDetails } from "@/views/Meters/MeterHistory/SelectedActivityDetails";
@@ -247,8 +248,11 @@ export const MeterHistory = ({
 
   return (
     <Box id="meter_history" sx={{ width: "100%" }}>
-      <Grid container spacing={2} sx={{ minHeight: "700px" }}>
-        <Grid item xs={12} lg={6}>
+      <ManagementPanels
+        section="meter-history"
+        columns={6}
+        matchLeftHeight
+        left={
           <MeterHistoryTable
             onHistoryItemSelection={handleHistoryItemSelection}
             selectedMeterHistory={meterHistoryQuery.data}
@@ -256,11 +260,9 @@ export const MeterHistory = ({
             selectedActivityId={selectedActivityId}
             selectedObservationId={search.observation_id}
           />
-        </Grid>
-        <Grid item xs={12} lg={6}>
-          {getDetailsCard(selectedHistoryItem)}
-        </Grid>
-      </Grid>
+        }
+        right={getDetailsCard(selectedHistoryItem)}
+      />
     </Box>
   );
 };
