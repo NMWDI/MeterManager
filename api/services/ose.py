@@ -30,28 +30,13 @@ def build_activity_photo_url(activity_id: int, photo_name: str) -> str:
     return f"{API_BASE_URL}/activities/{activity_id}/photos/{photo_name}"
 
 
-def _get_observations_for_activity(
-    activity_start: datetime,
-    activity_end: datetime,
-    meter_id: int,
-    observations: list[MeterObservations],
-) -> list[ose.ObservationDTO]:
-    observation_list = []
-    for observation in observations:
-        if (
-            observation.timestamp >= activity_start
-            and observation.timestamp <= activity_end
-            and observation.meter_id == meter_id
-        ):
-            observation_list.append(
-                ose.ObservationDTO(
-                    observation_time=observation.timestamp.time(),
-                    observation_type=observation.observed_property.name,
-                    measurement=observation.value,
-                    units=observation.unit.name_short,
-                )
-            )
-    return observation_list
+def _serialize_observation(observation: MeterObservations) -> ose.ObservationDTO:
+    return ose.ObservationDTO(
+        observation_time=observation.timestamp.time(),
+        observation_type=observation.observed_property.name,
+        measurement=observation.value,
+        units=observation.unit.name_short,
+    )
 
 
 def _serialize_activity(
@@ -71,12 +56,6 @@ def _serialize_activity(
     services_performed_strings = [
         service.service_name for service in activity.services_performed
     ]
-    activity_observations = _get_observations_for_activity(
-        activity.timestamp_start,
-        activity.timestamp_end,
-        activity.meter_id,
-        observations,
-    )
     well_ra_number = activity.well.ra_number if activity.well else None
     well_ose_tag = activity.well.osetag if activity.well else None
     location = (
@@ -106,44 +85,54 @@ def _serialize_activity(
         longitude=location.longitude if location else None,
         well_ra_number=well_ra_number,
         well_ose_tag=well_ose_tag,
-        description=activity.description,
+        description=activity.description or "",
         services=services_performed_strings,
         notes=notes_strings,
         parts_used=parts_used_strings,
-        observations=activity_observations,
+        observations=[_serialize_observation(row) for row in observations],
         meter_activity_photos=meter_activity_photos,
     )
 
 
 def reorganize_history(
-    activities: list[MeterActivities], observations: list[MeterObservations]
+    activities: list[MeterActivities],
+    observations: list[MeterObservations],
+    *,
+    include_standalone: bool = False,
 ) -> list[ose.DateHistoryDTO]:
-    history: dict[str, dict[str, list[MeterActivities]]] = {}
+    history: dict[str, dict[str, ose.MeterHistoryDTO]] = {}
+
+    def meter_group(timestamp: datetime, serial: str) -> ose.MeterHistoryDTO:
+        meters = history.setdefault(timestamp.date().isoformat(), {})
+        if serial not in meters:
+            meters[serial] = ose.MeterHistoryDTO(serial_number=serial, activities=[])
+        return meters[serial]
+
+    by_meter: dict[int, list[MeterObservations]] = {}
+    for row in observations:
+        by_meter.setdefault(row.meter_id, []).append(row)
+
+    attached = set()
     for activity in activities:
-        activity_date = activity.timestamp_start.strftime("%Y-%m-%d")
-        meter_serial = activity.meter.serial_number
-        history.setdefault(activity_date, {}).setdefault(meter_serial, []).append(
-            activity
-        )
+        matching = [
+            row
+            for row in by_meter.get(activity.meter_id, [])
+            if activity.timestamp_start <= row.timestamp <= activity.timestamp_end
+        ]
+        attached.update(row.id for row in matching)
+        group = meter_group(activity.timestamp_start, activity.meter.serial_number)
+        group.activities.append(_serialize_activity(activity, matching))
 
-    history_list: list[ose.DateHistoryDTO] = []
-    for activity_date, meters in history.items():
-        meter_history_list = []
-        for meter_serial, meter_activities in meters.items():
-            meter_history_list.append(
-                ose.MeterHistoryDTO(
-                    serial_number=meter_serial,
-                    activities=[
-                        _serialize_activity(activity, observations)
-                        for activity in meter_activities
-                    ],
-                )
-            )
-        history_list.append(
-            ose.DateHistoryDTO(date=activity_date, meters=meter_history_list)
-        )
+    if include_standalone:
+        for row in observations:
+            if row.id not in attached:
+                group = meter_group(row.timestamp, row.meter.serial_number)
+                group.standalone_observations.append(_serialize_observation(row))
 
-    return history_list
+    return [
+        ose.DateHistoryDTO(date=day, meters=list(meters.values()))
+        for day, meters in sorted(history.items())
+    ]
 
 
 def get_shared_history(
@@ -169,7 +158,6 @@ def get_shared_history(
                 and_(
                     MeterActivities.timestamp_end >= start_datetime,
                     MeterActivities.timestamp_end <= end_datetime,
-                    MeterActivities.ose_share.is_(True),
                 )
             )
         )
@@ -189,7 +177,6 @@ def get_shared_history(
                 and_(
                     MeterObservations.timestamp >= start_datetime,
                     MeterObservations.timestamp <= end_datetime,
-                    MeterObservations.ose_share.is_(True),
                 )
             )
         )
@@ -197,7 +184,9 @@ def get_shared_history(
         .all()
     )
 
-    return reorganize_history(list(activities), list(observations))
+    return reorganize_history(
+        list(activities), list(observations), include_standalone=True
+    )
 
 
 def get_maintenance_by_request_ids(
@@ -220,12 +209,7 @@ def get_maintenance_by_request_ids(
                 selectinload(MeterActivities.photos),
             )
             .join(workOrders)
-            .where(
-                and_(
-                    workOrders.ose_request_id.in_(ose_request_ids),
-                    MeterActivities.ose_share.is_(True),
-                )
-            )
+            .where(workOrders.ose_request_id.in_(ose_request_ids))
         )
         .unique()
         .all()
@@ -251,7 +235,6 @@ def get_maintenance_by_request_ids(
                 and_(
                     MeterObservations.timestamp >= activities_start_date,
                     MeterObservations.timestamp <= activities_end_date,
-                    MeterObservations.ose_share.is_(True),
                 )
             )
         )
@@ -366,7 +349,6 @@ def get_disapproval_response(db: Session, ose_request_id: int) -> ose.Disapprova
                         MeterObservations.timestamp >= activity.timestamp_start,
                         MeterObservations.timestamp <= activity.timestamp_end,
                         MeterObservations.meter_id == activity.meter_id,
-                        MeterObservations.ose_share.is_(True),
                     )
                 )
             )

@@ -1,3 +1,4 @@
+import { OseSharingNotice } from "@/views/OseSharingNotice";
 import { useEffect } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { useAuthUser } from "@/utils/AuthKitCompat";
@@ -21,7 +22,6 @@ import {
   NotesChipSelect,
   ServicesChipSelect,
   PartsChipSelect,
-  ControlledCheckbox,
   CustomCardHeader,
 } from "@/components";
 
@@ -82,7 +82,7 @@ export const SelectedActivityDetails = ({
       meter_id: selectedActivity.meter_id,
       activity_type_id: data.activity_type.id,
       location_id: data.well?.location_id,
-      ose_share: data.ose_share,
+      ose_share: true,
       water_users: data.water_users,
 
       note_ids: data.notes.map((note: any) => note.id),
@@ -189,15 +189,7 @@ export const SelectedActivityDetails = ({
             />
           </Grid>
           <Grid item xs={12}>
-            <ControlledCheckbox
-              name="ose_share"
-              control={control}
-              label="Share activity with OSE"
-              labelPlacement="start"
-            />
-          </Grid>
-          <Grid item xs={12}>
-            <Stack direction="row" spacing={2}>
+            <Stack direction="row" gap={2} alignItems="center" flexWrap="wrap">
               <Button
                 color="success"
                 variant="contained"
@@ -214,6 +206,7 @@ export const SelectedActivityDetails = ({
               >
                 Delete
               </Button>
+              <OseSharingNotice />
             </Stack>
           </Grid>
         </Grid>

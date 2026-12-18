@@ -87,7 +87,7 @@ async def create_activity(
         meter_id=activity_form.activity_details.meter_id,
         activity_type_id=activity_form.activity_details.activity_type_id,
         location_id=activity_location,
-        ose_share=activity_form.activity_details.share_ose,
+        ose_share=True,
         water_users=activity_form.current_installation.water_users,
     )
     if activity_form.activity_details.work_order_id:
@@ -104,7 +104,6 @@ async def create_activity(
 
     db.flush()
 
-    share_ose_observation = bool(activity_form.activity_details.share_ose)
     for observation_form in activity_form.observations:
         observation_datetime = datetime.combine(
             activity_date, observation_form.time.time()
@@ -118,7 +117,7 @@ async def create_activity(
                 submitting_user_id=activity_form.activity_details.user_id,
                 meter_id=activity_form.activity_details.meter_id,
                 location_id=activity_location,
-                ose_share=share_ose_observation,
+                ose_share=True,
             )
         )
 
@@ -216,7 +215,7 @@ def patch_activity(db: Session, patch_activity_form: meter.PatchActivity):
     activity.timestamp_start = patch_activity_form.timestamp_start
     activity.timestamp_end = patch_activity_form.timestamp_end
     activity.description = patch_activity_form.description
-    activity.ose_share = patch_activity_form.ose_share
+    activity.ose_share = True
     activity.water_users = patch_activity_form.water_users
     activity.location_id = (
         _get_hq_location(db).id
@@ -304,7 +303,7 @@ def patch_observation(
     observation.unit_id = patch_observation_form.unit_id
     observation.meter_id = patch_observation_form.meter_id
     observation.submitting_user_id = patch_observation_form.submitting_user_id
-    observation.ose_share = patch_observation_form.ose_share
+    observation.ose_share = True
     observation.location_id = (
         _get_hq_location(db).id
         if patch_observation_form.location_id is None

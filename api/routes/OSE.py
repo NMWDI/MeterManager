@@ -21,7 +21,8 @@ def get_shared_history(
     start_datetime: datetime, end_datetime: datetime, db: Session = Depends(get_db)
 ):
     """
-    Returns activities and meter readings for each OSE well over input date range.
+    Returns all activities and readings in the date range. Readings outside returned
+    activities appear in standalone_observations by date and meter.
 
     Datetime Format ISO8601: YYYY-MM-DDTHH:MM:SS+HH:MM, example 2023-09-12T00:00:00+00:00
     """

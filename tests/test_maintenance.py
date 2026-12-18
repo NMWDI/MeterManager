@@ -30,7 +30,7 @@ def db():
             "INSERT INTO \"Wells\" VALUES (7, 'RA-12345')",
             'CREATE TABLE "Meters" (id INTEGER PRIMARY KEY, serial_number TEXT, location_id INTEGER, well_id INTEGER)',
             'CREATE TABLE "ActivityTypeLU" (id INTEGER PRIMARY KEY, name TEXT)',
-            'CREATE TABLE "MeterActivities" (id INTEGER PRIMARY KEY, timestamp_start DATETIME, submitting_user_id INTEGER, meter_id INTEGER, activity_type_id INTEGER)',
+            'CREATE TABLE "MeterActivities" (id INTEGER PRIMARY KEY, timestamp_start DATETIME, submitting_user_id INTEGER, meter_id INTEGER, activity_type_id INTEGER, ose_share BOOLEAN NOT NULL)',
             "INSERT INTO \"Users\" VALUES (1, 'Test Technician'), (2, 'Other Technician')",
             "INSERT INTO \"Locations\" VALUES (1, '123456'), (2, '654321')",
             "INSERT INTO \"Meters\" VALUES (1, 'METER-1', 1, 7), (2, 'METER-2', 2, NULL)",

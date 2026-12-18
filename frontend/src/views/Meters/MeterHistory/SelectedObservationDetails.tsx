@@ -1,3 +1,4 @@
+import { OseSharingNotice } from "@/views/OseSharingNotice";
 import { useEffect } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { useAuthUser } from "@/utils/AuthKitCompat";
@@ -23,7 +24,6 @@ import {
   ControlledWellSelection,
   ControlledTextbox,
   ControlledSelect,
-  ControlledCheckbox,
   CustomCardHeader,
 } from "@/components";
 
@@ -79,7 +79,7 @@ export const SelectedObservationDetails = ({
       submitting_user_id: data.submitting_user.id,
       location_id: data.well?.location_id,
       notes: data.notes,
-      ose_share: data.ose_share,
+      ose_share: true,
       meter_id: selectedObservation.meter_id,
     };
     //console.log(observation_data)
@@ -193,15 +193,7 @@ export const SelectedObservationDetails = ({
             />
           </Grid>
           <Grid item xs={12}>
-            <ControlledCheckbox
-              name="ose_share"
-              control={control}
-              label="Share activity with OSE"
-              labelPlacement="start"
-            />
-          </Grid>
-          <Grid item xs={12}>
-            <Stack direction="row" spacing={2}>
+            <Stack direction="row" gap={2} alignItems="center" flexWrap="wrap">
               <Button
                 color="success"
                 variant="contained"
@@ -218,6 +210,7 @@ export const SelectedObservationDetails = ({
               >
                 Delete
               </Button>
+              <OseSharingNotice />
             </Stack>
           </Grid>
         </Grid>

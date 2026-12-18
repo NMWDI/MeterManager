@@ -168,7 +168,7 @@ class MeterActivities(Base):
     location_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("Locations.id"), nullable=False
     )
-    ose_share: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    ose_share: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     water_users: Mapped[str] = mapped_column(String)
     work_order_id: Mapped[int] = mapped_column(Integer, ForeignKey("work_orders.id"))
 
@@ -228,7 +228,7 @@ class MeterObservations(Base):
     timestamp: Mapped[DateTime] = mapped_column(DateTime, nullable=False)
     value: Mapped[float] = mapped_column(Float, nullable=False)
     notes: Mapped[str] = mapped_column(String)
-    ose_share: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    ose_share: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     submitting_user_id: Mapped[int] = mapped_column(Integer, ForeignKey("Users.id"))
     meter_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("Meters.id"), nullable=False

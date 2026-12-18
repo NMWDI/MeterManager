@@ -190,7 +190,7 @@ class ActivityForm(ORMBase):
         date: datetime
         start_time: datetime
         end_time: datetime
-        share_ose: bool = False
+        share_ose: bool = True
         work_order_id: int | None = None
 
     class CurrentInstallation(ORMBase):
@@ -243,7 +243,7 @@ class MeterActivity(ORMBase):
     meter_id: int
     activity_type_id: int
     location_id: int
-    ose_share: bool
+    ose_share: bool = True
     water_users: str | None = None
 
     photos: list[MeterActivityPhoto] = []
@@ -259,7 +259,7 @@ class PatchActivity(ORMBase):
     meter_id: int
     activity_type_id: int
     location_id: int | None = None # This will be null when activity took place at warehouse
-    ose_share: bool
+    ose_share: bool = True
     water_users: str | None = None
 
     note_ids: list[int] | None = None
@@ -285,7 +285,7 @@ class MeterObservation(ORMBase):
     observed_property_type_id: int
     unit_id: int
     location_id: int
-    ose_share: bool = False
+    ose_share: bool = True
 
     submitting_user: User | None = None
     meter: Meter | None = None
@@ -305,7 +305,7 @@ class PatchObservation(ORMBase):
     observed_property_type_id: int
     unit_id: int
     location_id: int | None = None
-    ose_share: bool = False
+    ose_share: bool = True
 
 
 class ServiceTypeLU(ORMBase):

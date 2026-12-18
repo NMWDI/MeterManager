@@ -109,7 +109,7 @@ export function toSubmissionForm(activityFormControl: ActivityFormControl) {
       date: activityFormControl?.activity_details?.date,
       start_time: activityFormControl?.activity_details?.start_time,
       end_time: activityFormControl?.activity_details?.end_time,
-      share_ose: activityFormControl?.activity_details?.share_ose,
+      share_ose: true,
       work_order_id:
         activityFormControl?.activity_details?.work_order_id == null
           ? undefined
@@ -167,7 +167,7 @@ export function getDefaultForm(
       date: Dayjs(),
       start_time: start_time,
       end_time: end_time,
-      share_ose: initialWorkOrderID ? true : false,
+      share_ose: true,
       work_order_id: initialWorkOrderID,
     },
 

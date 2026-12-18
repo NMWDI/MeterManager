@@ -1,3 +1,4 @@
+import { OseSharingNotice } from "@/views/OseSharingNotice";
 import { useState, useEffect } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { Alert, Box, Button, Stack, Typography } from "@mui/material";
@@ -211,6 +212,9 @@ export default function MeterActivityEntry() {
             sx={{
               mt: 2,
               display: "flex",
+              alignItems: "center",
+              gap: 2,
+              flexWrap: "wrap",
               justifyContent: { xs: "center", sm: "flex-start" },
             }}
           >
@@ -222,15 +226,18 @@ export default function MeterActivityEntry() {
                 Please correct any errors before submission.
               </Alert>
             ) : (
-              <Button
-                disabled={createActivity.isLoading}
-                variant="contained"
-                type="submit"
-                onClick={handleSubmit(onSubmit)}
-                sx={{ width: { xs: "100%", sm: "auto" } }}
-              >
-                Submit
-              </Button>
+              <>
+                <Button
+                  disabled={createActivity.isLoading}
+                  variant="contained"
+                  type="submit"
+                  onClick={handleSubmit(onSubmit)}
+                  sx={{ width: { xs: "100%", sm: "auto" } }}
+                >
+                  Submit
+                </Button>
+                <OseSharingNotice />
+              </>
             )}
           </Box>
         </Stack>

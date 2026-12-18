@@ -38,6 +38,7 @@ class ActivityDTO(BaseModel):
 class MeterHistoryDTO(BaseModel):
     serial_number: str
     activities: list[ActivityDTO] = Field(default_factory=list)
+    standalone_observations: list[ObservationDTO] = Field(default_factory=list)
 
 
 class DateHistoryDTO(BaseModel):
