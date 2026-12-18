@@ -371,6 +371,11 @@ export const MaintenanceReportView = () => {
       flex: 1,
     },
     {
+      field: "ra_number",
+      headerName: "RA Number",
+      flex: 1,
+    },
+    {
       field: "trss",
       headerName: "TRSS",
       flex: 1,

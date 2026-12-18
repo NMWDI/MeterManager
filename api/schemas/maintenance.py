@@ -13,6 +13,7 @@ class MaintenanceRow(BaseModel):
     date_time: datetime
     technician: str
     meter: str
+    ra_number: str
     trss: str
     number_of_repairs: int
     number_of_pms: int

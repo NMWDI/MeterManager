@@ -26,12 +26,14 @@ def db():
         for ddl in [
             'CREATE TABLE "Users" (id INTEGER PRIMARY KEY, full_name TEXT)',
             'CREATE TABLE "Locations" (id INTEGER PRIMARY KEY, trss TEXT)',
-            'CREATE TABLE "Meters" (id INTEGER PRIMARY KEY, serial_number TEXT, location_id INTEGER)',
+            'CREATE TABLE "Wells" (id INTEGER PRIMARY KEY, ra_number TEXT)',
+            "INSERT INTO \"Wells\" VALUES (7, 'RA-12345')",
+            'CREATE TABLE "Meters" (id INTEGER PRIMARY KEY, serial_number TEXT, location_id INTEGER, well_id INTEGER)',
             'CREATE TABLE "ActivityTypeLU" (id INTEGER PRIMARY KEY, name TEXT)',
             'CREATE TABLE "MeterActivities" (id INTEGER PRIMARY KEY, timestamp_start DATETIME, submitting_user_id INTEGER, meter_id INTEGER, activity_type_id INTEGER)',
             "INSERT INTO \"Users\" VALUES (1, 'Test Technician'), (2, 'Other Technician')",
             "INSERT INTO \"Locations\" VALUES (1, '123456'), (2, '654321')",
-            "INSERT INTO \"Meters\" VALUES (1, 'METER-1', 1), (2, 'METER-2', 2)",
+            "INSERT INTO \"Meters\" VALUES (1, 'METER-1', 1, 7), (2, 'METER-2', 2, NULL)",
             "INSERT INTO \"ActivityTypeLU\" VALUES (4, 'Preventative Maintenance'), (5, 'Repair'), (9, 'Location Only'), (1, 'Install')",
         ]:
             conn.exec_driver_sql(ddl)
@@ -96,6 +98,17 @@ def test_location_only_row_is_not_pm(db):
     assert result["table_rows"][0]["number_of_pms"] == 0
     assert result["table_rows"][0]["number_of_location_only"] == 1
     assert result["pms_by_meter"][0]["count"] == 1
+
+
+def test_report_uses_meter_well_ra_number(db):
+    add_activity(db)
+    add_activity(db, meter=2)
+    result = MaintenanceSummaryResponse.model_validate(summary(db))
+    assert {row.meter: row.ra_number for row in result.table_rows} == {
+        "METER-1": "RA-12345",
+        "METER-2": "",
+    }
+    assert result.total_location_only == 2
 
 
 def test_inclusive_dates_and_filters(db):

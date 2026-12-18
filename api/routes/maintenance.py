@@ -10,6 +10,7 @@ from collections import defaultdict
 from api.models.location import Locations
 from api.models.meter import ActivityTypeLU, MeterActivities, Meters
 from api.models.user import Users
+from api.models.well import Wells
 from api.models.work_order import workOrders, workOrderStatusLU
 from api.schemas import maintenance
 from api.session import get_db
@@ -124,12 +125,14 @@ def get_maintenance_summary(
             Users.full_name.label("technician"),
             Meters.serial_number.label("meter"),
             ActivityTypeLU.name.label("activity_type"),
+            Wells.ra_number,
             Locations.trss.label("trss"),
         )
         .join(Users, Users.id == MeterActivities.submitting_user_id)
         .join(Meters, Meters.id == MeterActivities.meter_id)
         .join(ActivityTypeLU, ActivityTypeLU.id == MeterActivities.activity_type_id)
         .join(Locations, Locations.id == Meters.location_id, isouter=True)
+        .outerjoin(Wells, Wells.id == Meters.well_id)
         .filter(MeterActivities.timestamp_start >= start_dt)
         .filter(MeterActivities.timestamp_start <= end_dt)
     )
@@ -166,7 +169,7 @@ def get_maintenance_summary(
     total_location_only = 0
 
     for row in base_query:
-        key = (row.date_time, row.technician, row.meter, row.trss)
+        key = (row.date_time, row.technician, row.meter, row.ra_number, row.trss)
         if row.activity_type == "Repair":
             repairs_by_meter[row.meter] += 1
             grouped_rows[key]["number_of_repairs"] += 1
@@ -184,12 +187,13 @@ def get_maintenance_summary(
     pms_result = [{"meter": m, "count": c} for m, c in pms_by_meter.items()]
 
     table_rows = []
-    for (date_time, technician, meter, trss_val), counts in grouped_rows.items():
+    for (date_time, technician, meter, ra_number, trss_val), counts in grouped_rows.items():
         table_rows.append(
             {
                 "date_time": date_time,
                 "technician": technician,
                 "meter": meter,
+                "ra_number": ra_number or "",
                 "trss": trss_val or "",
                 "number_of_repairs": counts["number_of_repairs"],
                 "number_of_pms": counts["number_of_pms"],
