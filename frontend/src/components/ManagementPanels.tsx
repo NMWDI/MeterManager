@@ -1,3 +1,8 @@
+import {
+  readLayout,
+  saveLayout,
+  type ManagementSection,
+} from "@/utils/StorageKeys";
 import { Box, BoxProps } from "@mui/material";
 import { ReactNode } from "react";
 import { useAuthUser } from "@/utils/AuthKitCompat";
@@ -5,7 +10,7 @@ import { ResizableSplitPanels } from "./ResizableSplitPanels";
 
 type Props = {
   matchLeftHeight?: boolean;
-  section: string;
+  section: ManagementSection;
   columns: number;
   left: ReactNode;
   right: ReactNode;
@@ -22,15 +27,9 @@ export function ManagementPanels({
 }: Props) {
   const authUser = useAuthUser();
   const user = authUser();
-  const key = `manage.${user?.id}.${section}.split`;
+  const name = `${section}.split-percent` as const;
   const defaultWidth = (columns / 12) * 100;
-  let initialWidth = defaultWidth;
-  try {
-    const saved = Number(localStorage.getItem(key));
-    if (saved >= 35 && saved <= 72) initialWidth = saved;
-  } catch {
-    // Storage can be disabled in the browser.
-  }
+  const initialWidth = Number(readLayout(user?.id, name) ?? defaultWidth);
   return (
     <Box
       sx={[
@@ -39,18 +38,12 @@ export function ManagementPanels({
       ]}
     >
       <ResizableSplitPanels
-        key={key}
+        key={user?.id}
         compact
         matchLeftHeight={matchLeftHeight}
         defaultLeftWidth={defaultWidth}
         initialLeftWidth={initialWidth}
-        onLeftWidthChange={(width) => {
-          try {
-            localStorage.setItem(key, String(width));
-          } catch {
-            // Keep resizing available even when preferences cannot be saved.
-          }
-        }}
+        onLeftWidthChange={(width) => saveLayout(user?.id, name, width)}
         left={left}
         right={right}
       />

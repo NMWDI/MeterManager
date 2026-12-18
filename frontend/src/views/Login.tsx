@@ -1,3 +1,4 @@
+import { storageKeys } from "@/utils/StorageKeys";
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useAuthUser, useIsAuthenticated, useSignIn } from "@/utils/AuthKitCompat";
@@ -89,8 +90,8 @@ export const Login = () => {
             authState: data.user,
           })
         ) {
-          localStorage.setItem("_auth", data.access_token);
-          localStorage.setItem("loggedIn", "true");
+          localStorage.setItem(storageKeys.token, data.access_token);
+          localStorage.setItem(storageKeys.loggedIn, "true");
           if (data.session_identifier) {
             persistTrackedSession(data.session_identifier, fingerprintHash);
           }

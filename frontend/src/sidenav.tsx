@@ -1,3 +1,4 @@
+import { useSidebarPreference } from "@/hooks/useSidebarPreference";
 import { useEffect, useMemo, useState } from "react";
 import { useAuthUser } from "@/utils/AuthKitCompat";
 import {
@@ -34,16 +35,6 @@ import {
   SidebarTooltip,
   TOPBAR_HEIGHT,
 } from "@/components/ui/sidebar";
-
-const reportsMenuOpenStorageKey = "wmdb.sidebar.reports.open";
-
-const readStoredReportsMenuOpen = () => {
-  if (typeof window === "undefined") return true;
-
-  const raw = window.localStorage.getItem(reportsMenuOpenStorageKey);
-  if (raw === null) return true;
-  return raw === "true";
-};
 
 type NavButtonProps = {
   route?: string;
@@ -195,9 +186,6 @@ export default function Sidenav({
 }) {
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up("md"));
-  const [openReportsMenu, setOpenReportsMenu] = useState(
-    readStoredReportsMenuOpen,
-  );
   const navigate = useNavigate();
   const authUser = useAuthUser();
 
@@ -210,6 +198,12 @@ export default function Sidenav({
   const hasReadScope = scopes.has("read");
   const hasAdminScope = scopes.has("admin");
   const userId = authUser()?.id;
+  const [openReportsMenu, setOpenReportsMenu] = useSidebarPreference<boolean>(
+    userId,
+    "sidebar.reports-open",
+    true,
+    isDesktop,
+  );
   const [workOrderCount, setWorkOrderCount] = useState(0);
 
   const openWorkOrdersQuery = useGetWorkOrders(
@@ -232,22 +226,6 @@ export default function Sidenav({
       );
     }
   }, [openWorkOrdersQuery.data, userId]);
-
-  useEffect(() => {
-    if (!isDesktop) {
-      return;
-    }
-
-    setOpenReportsMenu(readStoredReportsMenuOpen());
-  }, [isDesktop]);
-
-  useEffect(() => {
-    if (!isDesktop || typeof window === "undefined") return;
-    window.localStorage.setItem(
-      reportsMenuOpenStorageKey,
-      String(openReportsMenu),
-    );
-  }, [isDesktop, openReportsMenu]);
 
   const visibleCollapsedItems = useMemo(
     () => [

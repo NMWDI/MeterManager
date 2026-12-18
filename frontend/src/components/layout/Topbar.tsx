@@ -1,3 +1,4 @@
+import { storageKeys } from "@/utils/StorageKeys";
 import { MouseEvent, useState } from "react";
 import {
   AppBar,
@@ -141,8 +142,8 @@ export const Topbar = ({
   const fullSignOut = async () => {
     await notifyTrackedLogout("manual_logout");
     navigate({ to: "/", search: {} });
-    localStorage.removeItem("loggedIn");
-    localStorage.removeItem("_auth");
+    localStorage.removeItem(storageKeys.loggedIn);
+    localStorage.removeItem(storageKeys.token);
     clearTrackedSession();
     clearStoredImpersonation();
     signOut();
@@ -159,8 +160,8 @@ export const Topbar = ({
 
     if (!restored) {
       clearStoredImpersonation();
-      localStorage.removeItem("loggedIn");
-      localStorage.removeItem("_auth");
+      localStorage.removeItem(storageKeys.loggedIn);
+      localStorage.removeItem(storageKeys.token);
       clearTrackedSession();
       signOut();
       navigate({ to: "/login", search: {} });

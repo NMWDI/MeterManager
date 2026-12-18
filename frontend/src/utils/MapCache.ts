@@ -1,4 +1,5 @@
-const MAP_CACHE_PREFIX = "wmdb:map-cache:";
+import { storageKeys } from "@/utils/StorageKeys";
+const MAP_CACHE_PREFIX = storageKeys.mapPrefix;
 export const MAP_CACHE_TTL_MS = 1000 * 60 * 60 * 24 * 2;
 
 type StoredMapCache<T> = {

@@ -1,3 +1,4 @@
+import { readLayout, saveLayout } from "@/utils/StorageKeys";
 import { useEffect, useId, useState, useMemo } from "react";
 import {
   FormControl,
@@ -57,10 +58,10 @@ const searchSchema = z.object({
       const n = Number(val);
       return Number.isInteger(n) && n >= 35 && n <= 72 ? n : undefined;
     }, z.number().int().min(35).max(72).optional())
-    .catch(undefined)
+    .catch(undefined),
 });
 
-const MONITORING_WELLS_SPLIT_STORAGE_KEY = "monitoringwells-split-width";
+const splitName = "monitoring-wells.split-percent";
 
 export const Route = createFileRoute("/monitoringwells")({
   validateSearch: searchSchema,
@@ -90,27 +91,13 @@ function MonitoringWells() {
   const [isNewModalOpen, setIsNewModalOpen] = useState(false);
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
 
+  const authUser = useAuthUser();
+  const layoutUserId = authUser()?.id;
   useEffect(() => {
-    if (split !== undefined) {
-      return;
-    }
-
-    const storedSplit = window.localStorage.getItem(
-      MONITORING_WELLS_SPLIT_STORAGE_KEY,
-    );
-    if (!storedSplit) {
-      return;
-    }
-
+    if (split !== undefined) return;
+    const storedSplit = readLayout(layoutUserId, splitName);
+    if (!storedSplit) return;
     const parsedSplit = Number(storedSplit);
-    if (
-      !Number.isInteger(parsedSplit) ||
-      parsedSplit < 35 ||
-      parsedSplit > 72
-    ) {
-      return;
-    }
-
     navigate({
       to: "/monitoringwells",
       search: (prev) => ({
@@ -119,9 +106,8 @@ function MonitoringWells() {
       }),
       replace: true,
     });
-  }, [navigate, split]);
+  }, [navigate, split, layoutUserId]);
 
-  const authUser = useAuthUser();
   const isAdmin = authUser()?.user_role.security_scopes.some(
     (s: SecurityScope) => s.scope_string === "admin",
   );
@@ -392,10 +378,7 @@ function MonitoringWells() {
             leftWidth={split}
             onLeftWidthChange={(nextSplit) => {
               const roundedSplit = Math.round(nextSplit);
-              window.localStorage.setItem(
-                MONITORING_WELLS_SPLIT_STORAGE_KEY,
-                roundedSplit.toString(),
-              );
+              saveLayout(layoutUserId, splitName, roundedSplit);
               navigate({
                 to: "/monitoringwells",
                 search: (prev) => ({

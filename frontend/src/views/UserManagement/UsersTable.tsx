@@ -1,3 +1,4 @@
+import { storageKeys } from "@/utils/StorageKeys";
 import { useMemo } from "react";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import {
@@ -169,7 +170,7 @@ export const UsersTable = ({
                 return;
               }
 
-              const actorToken = window.localStorage.getItem("_auth");
+              const actorToken = window.localStorage.getItem(storageKeys.token);
               if (!actorToken) {
                 enqueueSnackbar("Your admin token could not be found.", {
                   variant: "error",

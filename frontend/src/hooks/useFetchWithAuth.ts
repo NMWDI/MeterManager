@@ -1,3 +1,4 @@
+import { storageKeys } from "@/utils/StorageKeys";
 import { useAuthHeader, useSignOut } from "@/utils/AuthKitCompat";
 import { useNavigate } from "@tanstack/react-router";
 import { formatQueryParams } from "@/utils";
@@ -48,7 +49,7 @@ export const useFetchWithAuth = () => {
     if (!response.ok) {
       if (
         response.status === HttpStatus.LOGIN_TIMEOUT &&
-        localStorage.getItem("loggedIn")
+        localStorage.getItem(storageKeys.loggedIn)
       ) {
         handleExpiredSession({
           signOut,

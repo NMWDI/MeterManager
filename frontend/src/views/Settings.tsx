@@ -1,3 +1,4 @@
+import { storageKeys } from "@/utils/StorageKeys";
 import { useEffect, useMemo, useState } from "react";
 import * as yup from "yup";
 import { enqueueSnackbar } from "notistack";
@@ -121,7 +122,7 @@ export const Settings = () => {
 
       if (user) {
         signIn({
-          token: localStorage.getItem("_auth")!,
+          token: localStorage.getItem(storageKeys.token)!,
           expiresIn: 300,
           tokenType: "bearer",
           authState: {
@@ -166,7 +167,7 @@ export const Settings = () => {
 
       if (user) {
         signIn({
-          token: localStorage.getItem("_auth")!,
+          token: localStorage.getItem(storageKeys.token)!,
           expiresIn: 300,
           tokenType: "bearer",
           authState: {
@@ -311,7 +312,7 @@ export const Settings = () => {
 
       if (user) {
         signIn({
-          token: localStorage.getItem("_auth")!,
+          token: localStorage.getItem(storageKeys.token)!,
           expiresIn: 300,
           tokenType: "bearer",
           authState: {
@@ -341,7 +342,7 @@ export const Settings = () => {
 
       if (user) {
         signIn({
-          token: localStorage.getItem("_auth")!,
+          token: localStorage.getItem(storageKeys.token)!,
           expiresIn: 300,
           tokenType: "bearer",
           authState: {

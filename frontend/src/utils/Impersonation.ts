@@ -1,7 +1,8 @@
+import { storageKeys } from "@/utils/StorageKeys";
 import type { AuthTokenResponse, StoredImpersonationSession, User } from "@/interfaces";
 import { clearTrackedSession, persistTrackedSession } from "./SessionTracking";
 
-const IMPERSONATION_STORAGE_KEY = "wmdb.impersonation";
+const IMPERSONATION_STORAGE_KEY = storageKeys.impersonation;
 type SignInFunction = (params: {
   token: string;
   expiresIn: number;
@@ -72,8 +73,8 @@ export function beginImpersonationSession(options: {
     return false;
   }
 
-  window.localStorage.setItem("_auth", response.access_token);
-  window.localStorage.setItem("loggedIn", "true");
+  window.localStorage.setItem(storageKeys.token, response.access_token);
+  window.localStorage.setItem(storageKeys.loggedIn, "true");
 
   if (response.session_identifier && fingerprintHash) {
     persistTrackedSession(response.session_identifier, fingerprintHash);
@@ -106,8 +107,8 @@ export function endImpersonationSession(options: {
     return false;
   }
 
-  window.localStorage.setItem("_auth", storedSession.actorToken);
-  window.localStorage.setItem("loggedIn", "true");
+  window.localStorage.setItem(storageKeys.token, storedSession.actorToken);
+  window.localStorage.setItem(storageKeys.loggedIn, "true");
 
   if (storedSession.actorSessionIdentifier && fingerprintHash) {
     persistTrackedSession(storedSession.actorSessionIdentifier, fingerprintHash);

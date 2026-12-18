@@ -1,7 +1,8 @@
+import { storageKeys } from "@/utils/StorageKeys";
 import { API_URL } from "@/config";
 
-const SESSION_IDENTIFIER_STORAGE_KEY = "wmdb_session_identifier";
-const SESSION_FINGERPRINT_STORAGE_KEY = "wmdb_session_fingerprint";
+const SESSION_IDENTIFIER_STORAGE_KEY = storageKeys.identifier;
+const SESSION_FINGERPRINT_STORAGE_KEY = storageKeys.fingerprint;
 
 export type SessionTrackingMetadata = {
   browser: string;
@@ -244,7 +245,7 @@ export function getTrackedSession() {
 
 export async function notifyTrackedLogout(reasonName: string) {
   const trackedSession = getTrackedSession();
-  const authToken = window.localStorage.getItem("_auth");
+  const authToken = window.localStorage.getItem(storageKeys.token);
 
   try {
     if (reasonName !== "session_expired" && authToken) {

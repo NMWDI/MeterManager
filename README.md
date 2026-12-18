@@ -49,3 +49,16 @@ service. Known compromised passwords are rejected when a password is changed.
 | **Database**  | PostgreSQL + PostGIS |
 | **Container** | Docker Compose       |
 | **CI/CD**     | GitHub Actions       |
+
+### Browser storage
+
+Define application-owned localStorage keys in `frontend/src/utils/StorageKeys.ts`.
+Use the `meter-manager` prefix, dot-separated scopes and kebab-case names.
+Keep layout settings under `meter-manager.user.{id}.layout.{feature}.{property}`.
+Use `width-px` for pixel widths and `split-percent` for left panel percentages.
+Session and cache keys use `meter-manager.session.*` and `meter-manager.cache.*`.
+AuthKit maintains its own keys.
+
+The first signed-in user inherits old browser-wide preferences. Existing personal
+settings stay with their original user. Run the migration tests with
+`node frontend/tests/storage.test.mjs` using Node 24.

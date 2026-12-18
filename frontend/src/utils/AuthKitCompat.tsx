@@ -1,3 +1,4 @@
+import { storageKeys } from "@/utils/StorageKeys";
 import {
   createContext,
   ReactNode,
@@ -180,8 +181,8 @@ export function useSignOut(navigateTo?: string) {
   const signOut = rawUseSignOut(navigateTo);
 
   return useCallback(() => {
-    localStorage.removeItem("_auth");
-    localStorage.removeItem("loggedIn");
+    localStorage.removeItem(storageKeys.token);
+    localStorage.removeItem(storageKeys.loggedIn);
     return signOut();
   }, [signOut]);
 }

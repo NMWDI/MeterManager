@@ -1,3 +1,4 @@
+import { storageKeys } from "@/utils/StorageKeys";
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import dayjs from "dayjs";
@@ -66,7 +67,7 @@ export const Route = createFileRoute("/manage/parts/$id/history")({
   loader: async ({ params, context }) => {
     if (typeof window === "undefined") return null;
 
-    const token = window.localStorage.getItem("_auth");
+    const token = window.localStorage.getItem(storageKeys.token);
     if (!token) return null;
 
     await context.queryClient.prefetchQuery(

@@ -1,3 +1,4 @@
+import { storageKeys } from "@/utils/StorageKeys";
 import { useAuthHeader, useSignOut } from "@/utils/AuthKitCompat";
 import { useNavigate } from "@tanstack/react-router";
 import { formatQueryParams } from "@/utils";
@@ -42,7 +43,7 @@ export const useApiClient = () => {
     const response = await request({ method: "GET", route, params });
 
     if (!response.ok) {
-      if (response.status === 440 && localStorage.getItem("loggedIn")) {
+      if (response.status === 440 && localStorage.getItem(storageKeys.loggedIn)) {
         handleExpiredSession({
           signOut,
           navigate,

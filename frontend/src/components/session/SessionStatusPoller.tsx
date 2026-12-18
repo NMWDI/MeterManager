@@ -1,3 +1,4 @@
+import { storageKeys } from "@/utils/StorageKeys";
 import { useEffect } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useAuthHeader, useSignOut } from "@/utils/AuthKitCompat";
@@ -29,7 +30,7 @@ export function SessionStatusPoller() {
 
         if (
           response.status === 440 &&
-          localStorage.getItem("loggedIn") &&
+          localStorage.getItem(storageKeys.loggedIn) &&
           isMounted
         ) {
           handleExpiredSession({
