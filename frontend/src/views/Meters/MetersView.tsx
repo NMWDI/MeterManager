@@ -5,6 +5,7 @@ import { Grid } from "@mui/material";
 import { MeterSelection } from "@/views/Meters/MeterSelection/MeterSelection";
 import { MeterDetailsFields } from "@/views/Meters/MeterDetailsFields";
 import { MeterHistory } from "@/views/Meters/MeterHistory/MeterHistory";
+import { ManagementPanels } from "@/components/ManagementPanels";
 import { BackgroundBox } from "@/components";
 
 const tabToIndex = (tab: "list" | "map") => (tab === "list" ? 0 : 1);
@@ -109,12 +110,11 @@ export const MetersView = () => {
 
   return (
     <BackgroundBox>
-      <Grid
-        container
-        spacing={2}
+      <ManagementPanels
+        section="meters"
+        columns={6}
         sx={{ minHeight: { xs: "100vh", lg: "60vh" } }}
-      >
-        <Grid item xs={12} lg={6}>
+        left={
           <MeterSelection
             onMeterSelection={handleMeterSelection}
             setMeterAddMode={handleMeterAddMode}
@@ -127,14 +127,14 @@ export const MetersView = () => {
             meterSizeSort={meterSizeSort}
             onMeterSizeSortChange={handleMeterSizeSortChange}
           />
-        </Grid>
-        <Grid item xs={12} lg={6}>
+        }
+        right={
           <MeterDetailsFields
             selectedMeterID={selectedMeter}
             meterAddMode={meterAddMode}
           />
-        </Grid>
-      </Grid>
+        }
+      />
       <Grid id="history_section" item xs={12} sx={{ pt: 2 }}>
         <MeterHistory selectedMeterID={selectedMeter} />
       </Grid>

@@ -3,6 +3,8 @@ import { Box, useMediaQuery, useTheme } from "@mui/material";
 import { alpha } from "@mui/material/styles";
 
 type ResizableSplitPanelsProps = {
+  initialLeftWidth?: number;
+  compact?: boolean;
   left: ReactNode;
   right: ReactNode;
   leftWidth?: number;
@@ -14,10 +16,12 @@ type ResizableSplitPanelsProps = {
 };
 
 export const ResizableSplitPanels = ({
+  compact = false,
   left,
   right,
   leftWidth: controlledLeftWidth,
   defaultLeftWidth = 58,
+  initialLeftWidth = defaultLeftWidth,
   minLeftWidth = 35,
   minRightWidth = 28,
   desktopBreakpoint = "lg",
@@ -32,7 +36,7 @@ export const ResizableSplitPanels = ({
     containerWidth: number;
   } | null>(null);
   const [uncontrolledLeftWidth, setUncontrolledLeftWidth] =
-    useState(defaultLeftWidth);
+    useState(initialLeftWidth);
   const leftWidth = controlledLeftWidth ?? uncontrolledLeftWidth;
 
   useEffect(() => {
@@ -94,7 +98,7 @@ export const ResizableSplitPanels = ({
 
   if (!isDesktop) {
     return (
-      <Box sx={{ display: "grid", gap: 2, mt: "1rem" }}>
+      <Box sx={{ display: "grid", gap: 2, mt: compact ? 0 : "1rem" }}>
         <Box>{left}</Box>
         <Box>{right}</Box>
       </Box>
@@ -105,14 +109,23 @@ export const ResizableSplitPanels = ({
     <Box
       ref={containerRef}
       sx={{
-        mt: "1rem",
+        mt: compact ? 0 : "1rem",
         display: "flex",
         alignItems: "stretch",
         width: "100%",
         minWidth: 0,
       }}
     >
-      <Box sx={{ width: `${leftWidth}%`, minWidth: 0, pr: 1 }}>
+      {/* Match the original Grid column share including its gutter. */}
+      <Box
+        sx={{
+          width: compact
+            ? `calc(${leftWidth}% - ${theme.spacing(2 * (1 - leftWidth / 100))})`
+            : `${leftWidth}%`,
+          minWidth: 0,
+          pr: compact ? 0 : 1,
+        }}
+      >
         {left}
       </Box>
       <Box
@@ -120,10 +133,19 @@ export const ResizableSplitPanels = ({
         aria-orientation="vertical"
         aria-label="Resize panels"
         onMouseDown={handleResizeStart}
+        title={compact ? "Drag to resize or double-click to reset" : undefined}
+        onDoubleClick={
+          compact
+            ? () => {
+                setUncontrolledLeftWidth(defaultLeftWidth);
+                onLeftWidthChange?.(defaultLeftWidth);
+              }
+            : undefined
+        }
         sx={{
           position: "relative",
-          width: 16,
-          mx: 0.5,
+          width: compact ? theme.spacing(2) : 16,
+          mx: compact ? 0 : 0.5,
           flexShrink: 0,
           cursor: "col-resize",
           touchAction: "none",
@@ -145,9 +167,7 @@ export const ResizableSplitPanels = ({
           },
         }}
       />
-      <Box sx={{ flex: 1, minWidth: 0, pl: 1 }}>
-        {right}
-      </Box>
+      <Box sx={{ flex: 1, minWidth: 0, pl: compact ? 0 : 1 }}>{right}</Box>
     </Box>
   );
 };

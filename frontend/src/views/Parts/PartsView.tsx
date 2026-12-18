@@ -1,5 +1,5 @@
-import { Grid } from "@mui/material";
 import { useNavigate } from "@tanstack/react-router";
+import { ManagementPanels } from "@/components/ManagementPanels";
 import { BackgroundBox } from "@/components";
 import { useGetMeterTypeList } from "@/service";
 import { Route } from "@/routes/manage/parts/index";
@@ -27,9 +27,13 @@ export const PartsView = () => {
   );
 
   return (
-    <BackgroundBox>
-      <Grid container spacing={2}>
-        <Grid item xs={12} lg={8}>
+    <BackgroundBox
+      sx={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 2 }}
+    >
+      <ManagementPanels
+        section="parts"
+        columns={8}
+        left={
           <PartsTable
             onSelectPart={(id: number) =>
               setSearch((prev) => ({
@@ -46,14 +50,18 @@ export const PartsView = () => {
               }))
             }
           />
-        </Grid>
-        <Grid item xs={12} lg={4}>
+        }
+        right={
           <PartDetailsCard
             selectedPartID={search.part_id}
             partAddMode={search.part_add}
           />
-        </Grid>
-        <Grid item xs={12} lg={8}>
+        }
+      />
+      <ManagementPanels
+        section="meter-types"
+        columns={8}
+        left={
           <MeterTypesTable
             onSelectMeterType={(id: number) =>
               setSearch((prev) => ({
@@ -70,14 +78,14 @@ export const PartsView = () => {
               }))
             }
           />
-        </Grid>
-        <Grid item xs={12} lg={4}>
+        }
+        right={
           <MeterTypeDetailsCard
             selectedMeterType={selectedMeterType}
             meterTypeAddMode={search.meter_type_add}
           />
-        </Grid>
-      </Grid>
+        }
+      />
     </BackgroundBox>
   );
 };

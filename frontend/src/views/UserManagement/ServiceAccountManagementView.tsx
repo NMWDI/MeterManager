@@ -1,5 +1,5 @@
-import { Grid } from "@mui/material";
 import { useNavigate } from "@tanstack/react-router";
+import { ManagementPanels } from "@/components/ManagementPanels";
 import { BackgroundBox } from "@/components";
 import { Route } from "@/routes/manage/serviceaccounts";
 import { ServiceAccountDetailsCard } from "@/views/UserManagement/ServiceAccountDetailsCard";
@@ -19,8 +19,10 @@ export const ServiceAccountManagementView = () => {
 
   return (
     <BackgroundBox>
-      <Grid container spacing={2}>
-        <Grid item xs={12} lg={8}>
+      <ManagementPanels
+        section="service-accounts"
+        columns={8}
+        left={
           <ServiceAccountsTable
             onSelectServiceAccount={(id: number) =>
               setSearch((prev) => ({
@@ -37,14 +39,14 @@ export const ServiceAccountManagementView = () => {
               }))
             }
           />
-        </Grid>
-        <Grid item xs={12} lg={4}>
+        }
+        right={
           <ServiceAccountDetailsCard
             serviceAccountId={search.service_account_id}
             serviceAccountAddMode={search.service_account_add}
           />
-        </Grid>
-      </Grid>
+        }
+      />
     </BackgroundBox>
   );
 };

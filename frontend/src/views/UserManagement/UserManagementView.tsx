@@ -1,4 +1,5 @@
 import { Grid } from "@mui/material";
+import { ManagementPanels } from "@/components/ManagementPanels";
 import { BackgroundBox } from "@/components";
 import { Route } from "@/routes/manage/users";
 import { useNavigate } from "@tanstack/react-router";
@@ -22,9 +23,13 @@ export const UserManagementView = () => {
   };
 
   return (
-    <BackgroundBox>
-      <Grid container spacing={2}>
-        <Grid item xs={12} lg={8}>
+    <BackgroundBox
+      sx={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 2 }}
+    >
+      <ManagementPanels
+        section="users"
+        columns={8}
+        left={
           <UsersTable
             onSelectUser={(id: number) =>
               setSearch((prev) => ({
@@ -41,14 +46,18 @@ export const UserManagementView = () => {
               }))
             }
           />
-        </Grid>
-        <Grid item xs={12} lg={4}>
+        }
+        right={
           <UserDetailsCard
             userId={search.user_id}
             userAddMode={search.user_add}
           />
-        </Grid>
-        <Grid item xs={12} lg={8}>
+        }
+      />
+      <ManagementPanels
+        section="roles"
+        columns={8}
+        left={
           <RolesTable
             onSelectRole={(id: number) =>
               setSearch((prev) => ({ ...prev, role_id: id, role_add: false }))
@@ -61,13 +70,15 @@ export const UserManagementView = () => {
               }))
             }
           />
-        </Grid>
-        <Grid item xs={12} lg={4}>
+        }
+        right={
           <RoleDetailsCard
             roleId={search.role_id}
             roleAddMode={search.role_add}
           />
-        </Grid>
+        }
+      />
+      <Grid container spacing={2}>
         <Grid item xs={12} lg={8}>
           <PermissionsTable />
         </Grid>

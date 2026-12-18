@@ -1,5 +1,5 @@
-import { Grid } from "@mui/material";
 import { Route } from "@/routes/manage/wells";
+import { ManagementPanels } from "@/components/ManagementPanels";
 import { BackgroundBox } from "@/components";
 
 import { WellDetailsCard } from "@/views/WellManagement/WellDetailsCard";
@@ -12,17 +12,17 @@ export const WellManagementView = () => {
 
   return (
     <BackgroundBox>
-      <Grid container spacing={2}>
-        <Grid item xs={12} lg={7}>
-          <WellsTable />
-        </Grid>
-        <Grid item xs={12} lg={5}>
+      <ManagementPanels
+        section="wells"
+        columns={7}
+        left={<WellsTable />}
+        right={
           <WellDetailsCard
             selectedWell={selectedWellQuery?.data}
             wellAddMode={search.add}
           />
-        </Grid>
-      </Grid>
+        }
+      />
     </BackgroundBox>
   );
 };
