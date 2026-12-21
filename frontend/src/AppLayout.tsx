@@ -48,7 +48,7 @@ export const AppLayout = ({ children }: { children: JSX.Element }) => {
         bgcolor: "#a5adb5",
       }}
     >
-      {isLoggedIn ? <SessionStatusPoller /> : null}
+      <SessionStatusPoller />
       <Topbar
         open={drawerOpen}
         sidebarWidth={sidebarWidth}

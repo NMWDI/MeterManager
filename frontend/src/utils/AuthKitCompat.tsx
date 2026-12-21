@@ -128,6 +128,11 @@ export function AuthProvider({
   );
 }
 
+export function useSessionExpiry() {
+  const { auth } = useCompatAuthState();
+  return auth ? new Date(auth.expiresAt).getTime() : null;
+}
+
 export function useAuthHeader() {
   const authState = useCompatAuthState();
 

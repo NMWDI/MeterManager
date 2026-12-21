@@ -1,16 +1,14 @@
 import {
   Box,
-  Button,
+  CardActionArea,
   Card,
-  CardContent,
   CardMedia,
-  Grid,
   Skeleton,
   Stack,
   Typography,
 } from "@mui/material";
 import { Link } from "@tanstack/react-router";
-import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import AssignmentTurnedInOutlinedIcon from "@mui/icons-material/AssignmentTurnedInOutlined";
 import AutorenewOutlinedIcon from "@mui/icons-material/AutorenewOutlined";
 import BuildCircleOutlinedIcon from "@mui/icons-material/BuildCircleOutlined";
@@ -20,7 +18,6 @@ import ScienceIcon from "@mui/icons-material/Science";
 import { BackgroundBox } from "@/components";
 import pvacd_logo from "@/img/pvacd_logo.png";
 import meter_field from "@/img/meter_field.jpg";
-import meter_storage from "@/img/meter_storage.jpg";
 import { useGetHomeSummary } from "@/service";
 
 const formatStat = (value?: number) =>
@@ -78,261 +75,178 @@ export const Home = () => {
   const summaryQuery = useGetHomeSummary();
 
   return (
-    <BackgroundBox>
-      <Card
-        sx={{
-          height: "fit-content",
-          overflow: "hidden",
-          background:
-            "linear-gradient(135deg, #f8fbff 0%, #eef5ff 55%, #f6f9ff 100%)",
-        }}
-      >
-        <CardContent>
-          <Grid container px={4} py={3} spacing={3} alignItems="flex-start">
-            <Grid item xs={12} lg={8}>
-              <Stack spacing={3}>
-                <CardMedia
-                  component="img"
-                  loading="lazy"
-                  image={pvacd_logo}
-                  alt="PVACD Logo"
-                  sx={{
-                    maxWidth: 180,
-                    width: "100%",
-                    height: "auto",
-                  }}
-                />
-
-                <Box
-                  sx={{
-                    p: { xs: 2.5, md: 3 },
-                    borderRadius: 4,
-                    color: "white",
-                    background:
-                      "linear-gradient(135deg, #0b3c6d 0%, #1a73e8 80%, #18c5f4 100%)",
-                    boxShadow: "0 24px 60px rgba(22, 50, 34, 0.18)",
-                  }}
-                >
-                  <Typography variant="h5" sx={{ fontWeight: 700 }}>
-                    A complete system for managing meters, wells, and field
-                    operations.
-                  </Typography>
-                </Box>
-
-                <Grid container spacing={2.5} sx={{ m: 0, width: "100%" }}>
-                  <Grid item xs={12}>
-                    <Typography
-                      variant="overline"
-                      sx={{ letterSpacing: "0.12em", opacity: 0.82 }}
+    <BackgroundBox
+      sx={{
+        maxWidth: 1320,
+        bgcolor: "#f5f8fb",
+        borderRadius: 3,
+        p: { xs: 2, md: 3 },
+      }}
+    >
+      <Stack spacing={3}>
+        <Box
+          component="header"
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 2.5,
+            bgcolor: "#123958",
+            color: "white",
+            borderRadius: 3,
+            overflow: "hidden",
+          }}
+        >
+          <Box
+            component="img"
+            src={pvacd_logo}
+            alt="PVACD"
+            sx={{
+              width: { xs: 88, sm: 116 },
+              bgcolor: "white",
+              borderRadius: 2,
+              p: 1,
+              ml: 3,
+              my: { xs: 0, sm: 3 },
+              mt: 3,
+            }}
+          />
+          <Box
+            sx={{
+              flex: "1 1 250px",
+              px: { xs: 3, sm: 0 },
+              pr: 2,
+              py: { xs: 0, sm: 3 },
+            }}
+          >
+            <Typography component="h1" variant="h4" fontWeight={750}>
+              Meter Manager
+            </Typography>
+            <Typography sx={{ mt: 1, color: "#d6e9f5" }}>
+              Meter, well and field operations
+            </Typography>
+          </Box>
+          <CardMedia
+            component="img"
+            image={meter_field}
+            alt="Field meter"
+            sx={{
+              alignSelf: "stretch",
+              width: { xs: "100%", md: "32%" },
+              height: { xs: 140, md: "auto" },
+              minHeight: 170,
+              maxHeight: 210,
+              objectFit: "cover",
+            }}
+          />
+        </Box>
+        <Stack component="section" spacing={1.5}>
+          <Typography component="h2" variant="h6" fontWeight={700}>
+            Public Data
+          </Typography>
+          <Box
+            sx={{
+              display: "grid",
+              gap: 2,
+              gridTemplateColumns:
+                "repeat(auto-fit,minmax(min(100%,320px),1fr))",
+            }}
+          >
+            {publicLinks.map(
+              ({ title, to, description, icon: Icon, accent }) => (
+                <Card key={to} variant="outlined" sx={{ borderRadius: 2 }}>
+                  <CardActionArea
+                    component={Link}
+                    to={to}
+                    sx={{
+                      height: "100%",
+                      display: "flex",
+                      gap: 2,
+                      p: 2.5,
+                      justifyContent: "flex-start",
+                      "&:focus-visible": {
+                        outline: "3px solid #176bb3",
+                        outlineOffset: -3,
+                      },
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        display: "grid",
+                        placeItems: "center",
+                        p: 1.25,
+                        borderRadius: 2,
+                        background: accent,
+                        color: "#123958",
+                      }}
                     >
-                      Since launch
-                    </Typography>
-                  </Grid>
-                  {statCards.map((card) => {
-                    const Icon = card.icon;
-                    const value = summaryQuery.data?.[card.key];
-
-                    return (
-                      <Grid item xs={12} sm={6} key={card.key}>
-                        <Card
-                          elevation={2}
-                          variant="outlined"
-                          sx={{
-                            border: "2px solid black",
-                            borderRadius: 4,
-                            borderColor: "rgba(15, 23, 42, 0.08)",
-                            background: "rgba(255, 255, 255, 0.78)",
-                            backdropFilter: "blur(8px)",
-                            height: "100%",
-                          }}
-                        >
-                          <CardContent>
-                            <Stack spacing={1.5}>
-                              <Box
-                                sx={{
-                                  width: 46,
-                                  height: 46,
-                                  borderRadius: 2.5,
-                                  display: "grid",
-                                  placeItems: "center",
-                                  bgcolor: card.color,
-                                  color: "white",
-                                }}
-                              >
-                                <Icon fontSize="small" />
-                              </Box>
-                              <Typography
-                                variant="h4"
-                                sx={{
-                                  fontWeight: 800,
-                                  letterSpacing: "-0.03em",
-                                }}
-                              >
-                                {summaryQuery.isLoading ? (
-                                  <Skeleton width={100} />
-                                ) : (
-                                  formatStat(value)
-                                )}
-                              </Typography>
-                              <Typography variant="h6" sx={{ fontWeight: 700 }}>
-                                {card.label}
-                              </Typography>
-                            </Stack>
-                          </CardContent>
-                        </Card>
-                      </Grid>
-                    );
-                  })}
-                </Grid>
-              </Stack>
-            </Grid>
-
-            <Grid item xs={12} lg={4}>
-              <Stack spacing={2.5}>
-                <Stack
-                  direction={{ xs: "column", sm: "row" }}
-                  spacing={2}
-                  justifyContent={{ xs: "space-around", lg: "space-between" }}
-                  alignItems={{ xs: "center", sm: "stretch" }}
-                  sx={{ width: "100%" }}
-                >
-                  <CardMedia
-                    component="img"
-                    loading="lazy"
-                    image={meter_field}
-                    alt="Field Meter"
-                    sx={{
-                      flex: 1,
-                      minWidth: 0,
-                      maxWidth: { xs: "100%", sm: "calc(50% - 8px)" },
-                      width: { xs: "100%", sm: "auto" },
-                      height: { xs: 220 },
-                      objectFit: "cover",
-                      borderRadius: 4,
-                      boxShadow: "0 18px 40px rgba(0,0,0,0.14)",
-                    }}
-                  />
-                  <CardMedia
-                    component="img"
-                    loading="lazy"
-                    image={meter_storage}
-                    alt="Storage Meter"
-                    sx={{
-                      flex: 1,
-                      minWidth: 0,
-                      maxWidth: { xs: "100%", sm: "calc(50% - 8px)" },
-                      width: { xs: "100%", sm: "auto" },
-                      height: { xs: 220 },
-                      objectFit: "cover",
-                      borderRadius: 4,
-                      boxShadow: "0 18px 40px rgba(0,0,0,0.14)",
-                    }}
-                  />
-                </Stack>
-
-                <Card
-                  variant="outlined"
+                      <Icon />
+                    </Box>
+                    <Box sx={{ flex: 1 }}>
+                      <Typography variant="h6" component="h3" fontWeight={700}>
+                        {title}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {description}
+                      </Typography>
+                    </Box>
+                    <ArrowForwardIcon color="primary" />
+                  </CardActionArea>
+                </Card>
+              ),
+            )}
+          </Box>
+        </Stack>
+        <Stack component="section" spacing={1.5}>
+          <Typography component="h2" variant="h6" fontWeight={700}>
+            Since Launch
+          </Typography>
+          <Box
+            sx={{
+              display: "grid",
+              gap: { xs: 1, sm: 2 },
+              gridTemplateColumns: "repeat(2,minmax(0,1fr))",
+              "@media (min-width: 1100px)": {
+                gridTemplateColumns: "repeat(4,minmax(0,1fr))",
+              },
+            }}
+          >
+            {statCards.map(({ key, label, icon: Icon, color }) => (
+              <Card
+                key={key}
+                variant="outlined"
+                sx={{
+                  p: { xs: 1.5, sm: 2 },
+                  borderRadius: 2,
+                  overflowWrap: "anywhere",
+                }}
+              >
+                <Icon sx={{ color }} />
+                <Typography
+                  variant="h4"
+                  component="div"
                   sx={{
-                    borderRadius: 4,
-                    background:
-                      "linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(241,246,255,0.96) 100%)",
+                    fontSize: { xs: 24, sm: 30 },
+                    fontWeight: 750,
+                    my: 0.5,
                   }}
                 >
-                  <CardContent>
-                    <Stack spacing={2} alignItems="flex-start" textAlign="left">
-                      <Typography variant="overline" color="text.secondary">
-                        Public Data
-                      </Typography>
-                      <Typography variant="body1" color="text.secondary">
-                        Access public measurements and well monitoring data.
-                      </Typography>
-                      <Stack spacing={1.5} sx={{ width: "100%" }}>
-                        {publicLinks.map((item) => {
-                          const Icon = item.icon;
-
-                          return (
-                            <Card
-                              key={item.title}
-                              variant="outlined"
-                              sx={{
-                                borderRadius: 3,
-                                borderColor: "rgba(15, 23, 42, 0.08)",
-                                background: item.accent,
-                                transition:
-                                  "transform 160ms ease, box-shadow 160ms ease",
-                                "&:hover": {
-                                  transform: "translateY(-2px)",
-                                  boxShadow:
-                                    "0 14px 32px rgba(15, 23, 42, 0.10)",
-                                },
-                              }}
-                            >
-                              <CardContent>
-                                <Stack spacing={1.5}>
-                                  <Stack
-                                    direction="row"
-                                    spacing={1.5}
-                                    alignItems="center"
-                                  >
-                                    <Box
-                                      sx={{
-                                        width: 44,
-                                        height: 44,
-                                        borderRadius: 2.5,
-                                        display: "grid",
-                                        placeItems: "center",
-                                        bgcolor: "rgba(255,255,255,0.78)",
-                                        color: "#0b3c6d",
-                                      }}
-                                    >
-                                      <Icon />
-                                    </Box>
-                                    <Typography
-                                      variant="h6"
-                                      sx={{ fontWeight: 700 }}
-                                    >
-                                      {item.title}
-                                    </Typography>
-                                  </Stack>
-                                  <Typography
-                                    variant="body2"
-                                    color="text.secondary"
-                                  >
-                                    {item.description}
-                                  </Typography>
-                                  <Box>
-                                    <Button
-                                      component={Link}
-                                      to={item.to}
-                                      variant="contained"
-                                      endIcon={
-                                        <ArrowOutwardIcon fontSize="small" />
-                                      }
-                                      sx={{
-                                        borderRadius: 999,
-                                        px: 2,
-                                        textTransform: "none",
-                                        fontWeight: 700,
-                                        boxShadow: "none",
-                                      }}
-                                    >
-                                      Open {item.title}
-                                    </Button>
-                                  </Box>
-                                </Stack>
-                              </CardContent>
-                            </Card>
-                          );
-                        })}
-                      </Stack>
-                    </Stack>
-                  </CardContent>
-                </Card>
-              </Stack>
-            </Grid>
-          </Grid>
-        </CardContent>
-      </Card>
+                  {summaryQuery.isLoading ? (
+                    <Skeleton width="70%" />
+                  ) : summaryQuery.isError ? (
+                    "—"
+                  ) : (
+                    formatStat(summaryQuery.data?.[key])
+                  )}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {label}
+                </Typography>
+              </Card>
+            ))}
+          </Box>
+        </Stack>
+      </Stack>
     </BackgroundBox>
   );
 };

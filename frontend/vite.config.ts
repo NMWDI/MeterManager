@@ -14,6 +14,9 @@ export default defineConfig(({ mode }) => {
       }),
       react(),
     ],
+    optimizeDeps: {
+      include: ["@mui/material/styles", "@mui/material/Popper"],
+    },
     server: {
       proxy: {
         "/api": {
