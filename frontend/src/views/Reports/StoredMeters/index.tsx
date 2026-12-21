@@ -537,10 +537,12 @@ export const StoredMetersReportView = () => {
             </Grid>
           </Grid>
 
-          <Box px={2} pb={2}>
-            <Typography variant="h6" sx={{ mb: 1 }}>
-              Storage Timeline
-            </Typography>
+          <Box component="details" open px={2} pb={2}>
+            <Box component="summary" sx={{ cursor: "pointer", mb: 1 }}>
+              <Typography component="span" variant="h6">
+                Storage Timeline
+              </Typography>
+            </Box>
             {reportQuery.isLoading ? (
               <Skeleton variant="rounded" width="100%" height={320} />
             ) : (
