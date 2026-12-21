@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { Grid } from "@mui/material";
 
@@ -17,6 +17,7 @@ export const MetersView = () => {
 
   const selectedMeter = search.meter_id;
   const meterAddMode = search.add;
+  const [draftNumber, setDraftNumber] = useState(0);
   const currentTab = search.tab;
   const meterSearchQuery = search.q ?? "";
   const meterFilterButtons = search.filters;
@@ -52,6 +53,8 @@ export const MetersView = () => {
   };
 
   const handleMeterAddMode = (addMode: boolean) => {
+    // Create can be clicked again while the URL is already in add mode.
+    if (addMode && meterAddMode) setDraftNumber((number) => number + 1);
     navigate({
       to: "/manage/meters",
       search: (prev) => ({
@@ -130,6 +133,7 @@ export const MetersView = () => {
         }
         right={
           <MeterDetailsFields
+            key={meterAddMode ? `new-${draftNumber}` : selectedMeter}
             selectedMeterID={selectedMeter}
             meterAddMode={meterAddMode}
           />

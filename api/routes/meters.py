@@ -1,4 +1,5 @@
-from datetime import date
+from datetime import date, datetime, timezone
+from api.models.user import Users
 from typing import List
 from fastapi import Depends, APIRouter, HTTPException, Query
 from fastapi.responses import StreamingResponse
@@ -12,6 +13,7 @@ from api.schemas import well
 from api.models.location import LandOwners, Locations
 from api.models.meter import (
     ActivityTypeLU,
+    MeterActivities,
     MeterContacts,
     Meters,
     MeterStatusLU,
@@ -289,14 +291,17 @@ def download_installed_meters_pdf(
 @authenticated_meter_router.post(
     "/meters",
     response_model=meter.Meter,
-    dependencies=[Depends(ScopedUser.Admin)],
     tags=["Meters"],
 )
-def create_meter(new_meter: meter.SubmitNewMeter, db: Session = Depends(get_db)):
-    """
-    Create a new meter. This requires a SN and meter type.
-    Status is infered from based on if a well is provided.
-    """
+def create_meter(
+    new_meter: meter.SubmitNewMeter,
+    current_admin: Users = Depends(ScopedUser.Admin),
+    db: Session = Depends(get_db),
+):
+    """Receive a new meter into warehouse inventory before any installation or sale."""
+    if new_meter.well is not None:
+        raise HTTPException(status_code=422, detail="Install the meter after creation.")
+
     warehouse_status_id = db.scalars(
         select(MeterStatusLU.id).where(MeterStatusLU.status_name == "Warehouse")
     ).first()
@@ -305,7 +310,14 @@ def create_meter(new_meter: meter.SubmitNewMeter, db: Session = Depends(get_db))
         select(Locations.id).where(Locations.name == "headquarters")
     ).first()
 
-    # Create a meter located in warehouse
+    store_type_id = db.scalar(
+        select(ActivityTypeLU.id).where(ActivityTypeLU.name == "Store Meter")
+    )
+    if None in (warehouse_status_id, warehouse_location_id, store_type_id):
+        raise HTTPException(
+            status_code=500, detail="Warehouse inventory is not configured."
+        )
+
     new_meter_model = Meters(
         serial_number=new_meter.serial_number,
         contact_name=new_meter.contact_name,
@@ -322,15 +334,6 @@ def create_meter(new_meter: meter.SubmitNewMeter, db: Session = Depends(get_db))
     if new_meter.meter_register:
         new_meter_model.register_id = new_meter.meter_register.id
 
-    # If there is a well set, update status, well and location
-    if new_meter.well:
-        new_meter_model.status_id = db.scalars(
-            select(MeterStatusLU.id).where(MeterStatusLU.status_name == "Installed")
-        ).first()
-
-        new_meter_model.well_id = new_meter.well.id
-        new_meter_model.location_id = new_meter.well.location_id
-
     contacts = new_meter.contacts
     if not contacts and new_meter.contact_name:
         contacts = [
@@ -338,14 +341,31 @@ def create_meter(new_meter: meter.SubmitNewMeter, db: Session = Depends(get_db))
                 name=new_meter.contact_name,
             )
         ]
-    _replace_meter_contacts(db, new_meter_model, contacts)
-
-    # Try adding the meter, if it fails due to integrety error...
     try:
-        db.add(new_meter_model)
+        _replace_meter_contacts(db, new_meter_model, contacts)
+        db.flush()
+    except IntegrityError as exc:
+        db.rollback()
+        raise HTTPException(status_code=409, detail="Meter already exists") from exc
+
+    try:
+        created_at = datetime.now(timezone.utc).replace(tzinfo=None)
+        db.add(
+            MeterActivities(
+                meter_id=new_meter_model.id,
+                activity_type_id=store_type_id,
+                location_id=warehouse_location_id,
+                submitting_user_id=current_admin.id,
+                timestamp_start=created_at,
+                timestamp_end=created_at,
+                description="New meter added to warehouse.",
+                ose_share=True,
+            )
+        )
         db.commit()
-    except IntegrityError:
-        raise HTTPException(status_code=409, detail="Meter already exists")
+    except Exception:
+        db.rollback()
+        raise
 
     db.refresh(new_meter_model)
 

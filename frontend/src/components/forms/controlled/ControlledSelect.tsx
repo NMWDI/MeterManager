@@ -49,6 +49,7 @@ export function ControlledSelect({
         return (
           <FormControl
             size={size}
+            disabled={childProps.disabled}
             fullWidth
             error={childProps.error != undefined}
             sx={childProps.sx}

@@ -40,7 +40,12 @@ import {
   FieldLoadingSkeleton,
 } from "@/components";
 import { SecurityScope, Meter } from "@/interfaces";
-import { useCreateMeter, useGetMeter, useUpdateMeter } from "@/service";
+import {
+  useCreateMeter,
+  useGetMeter,
+  useGetMeterStatusTypeList,
+  useUpdateMeter,
+} from "@/service";
 import { formatLatLong } from "@/conversions";
 
 const MeterResolverSchema = Yup.object().shape({
@@ -58,6 +63,9 @@ export const MeterDetailsFields = ({
   meterAddMode: boolean;
 }) => {
   const meterDetails = useGetMeter({ meter_id: selectedMeterID });
+  const warehouse = useGetMeterStatusTypeList().data?.find(
+    (status) => status.status_name === "Warehouse",
+  );
   const navigate = useNavigate();
   const authUser = useAuthUser();
   const hasAdminScope = authUser()
@@ -71,6 +79,7 @@ export const MeterDetailsFields = ({
 
   const {
     handleSubmit,
+    setValue,
     control,
     reset,
     watch,
@@ -90,8 +99,10 @@ export const MeterDetailsFields = ({
     enqueueSnackbar("Successfully Updated Meter!", { variant: "success" });
   }
   function onSuccessfulCreate() {
-    enqueueSnackbar("Successfully Created Meter!", { variant: "success" });
-    reset();
+    enqueueSnackbar("Meter created and added to warehouse.", {
+      variant: "success",
+    });
+    reset({ contacts: [], status: warehouse });
   }
   const updateMeter = useUpdateMeter(onSuccessfulUpdate);
   const createMeter = useCreateMeter(onSuccessfulCreate);
@@ -102,7 +113,8 @@ export const MeterDetailsFields = ({
   const onAddMeter: SubmitHandler<Meter> = (data) => {
     createMeter.mutate({
       ...data,
-      well: data.well || null,
+      well: null,
+      status: undefined,
     });
   };
   const onErr: SubmitErrorHandler<Meter> = (data) => {
@@ -121,7 +133,6 @@ export const MeterDetailsFields = ({
     )
       return;
 
-    reset();
     setIsInitialLoad(false);
     const contacts =
       meterDetails.data.contacts && meterDetails.data.contacts.length > 0
@@ -140,13 +151,12 @@ export const MeterDetailsFields = ({
     });
   }, [meterAddMode, selectedMeterID, meterDetails.data, reset]);
 
-  // Empty form if entering add mode
   useEffect(() => {
     if (meterAddMode) {
-      reset();
       setIsInitialLoad(false);
+      if (warehouse) setValue("status", warehouse);
     }
-  }, [meterAddMode, reset]);
+  }, [meterAddMode, warehouse, setValue]);
 
   const navigateToNewActivity = () => {
     navigate({
@@ -241,17 +251,19 @@ export const MeterDetailsFields = ({
             <ControlledMeterStatusTypeSelect
               name="status"
               control={control}
-              disabled={!hasAdminScope || isInitialLoad}
+              disabled={meterAddMode || !hasAdminScope || isInitialLoad}
             />
           </Grid>
-          <Grid item xs={12} lg={6}>
-            <ControlledWellSelection
-              name="well"
-              control={control}
-              errors={errors?.meter_type?.message}
-              disabled={!hasAdminScope || isInitialLoad}
-            />
-          </Grid>
+          {!meterAddMode && (
+            <Grid item xs={12} lg={6}>
+              <ControlledWellSelection
+                name="well"
+                control={control}
+                errors={errors?.meter_type?.message}
+                disabled={!hasAdminScope || isInitialLoad}
+              />
+            </Grid>
+          )}
           <Grid item xs={12} lg={6}>
             <ControlledTextbox
               name="price"
@@ -269,54 +281,56 @@ export const MeterDetailsFields = ({
               }}
             />
           </Grid>
-          <Grid item xs={12}>
-            <TableContainer sx={{ mb: 3, mt: 2 }}>
-              <Table size="small">
-                <TableHead>
-                  <TableRow>
-                    <TableCell
-                      sx={{ fontWeight: 700, fontSize: "1rem", width: "25%" }}
-                    >
-                      TRSS
-                    </TableCell>
-                    <TableCell
-                      sx={{ fontWeight: 700, fontSize: "1rem", width: "35%" }}
-                    >
-                      Lat/Long
-                    </TableCell>
-                    <TableCell
-                      sx={{ fontWeight: 700, fontSize: "1rem", width: "25%" }}
-                    >
-                      OSE Tag
-                    </TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  <TableRow>
-                    <TableCell sx={{ fontSize: "1rem" }}>
-                      {watch("well")?.location?.trss == null
-                        ? "--"
-                        : watch("well")?.location?.trss}
-                    </TableCell>
-                    <TableCell sx={{ fontSize: "1rem" }}>
-                      {!watch("well")?.location?.latitude ||
-                      !watch("well")?.location?.longitude
-                        ? "--"
-                        : formatLatLong(
-                            watch("well")?.location?.latitude ?? 0,
-                            watch("well")?.location?.longitude ?? 0,
-                          )}
-                    </TableCell>
-                    <TableCell sx={{ fontSize: "1rem" }}>
-                      {watch("well")?.osetag == null
-                        ? "--"
-                        : watch("well")?.osetag}
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </TableContainer>
-          </Grid>
+          {!meterAddMode && (
+            <Grid item xs={12}>
+              <TableContainer sx={{ mb: 3, mt: 2 }}>
+                <Table size="small">
+                  <TableHead>
+                    <TableRow>
+                      <TableCell
+                        sx={{ fontWeight: 700, fontSize: "1rem", width: "25%" }}
+                      >
+                        TRSS
+                      </TableCell>
+                      <TableCell
+                        sx={{ fontWeight: 700, fontSize: "1rem", width: "35%" }}
+                      >
+                        Lat/Long
+                      </TableCell>
+                      <TableCell
+                        sx={{ fontWeight: 700, fontSize: "1rem", width: "25%" }}
+                      >
+                        OSE Tag
+                      </TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell sx={{ fontSize: "1rem" }}>
+                        {watch("well")?.location?.trss == null
+                          ? "--"
+                          : watch("well")?.location?.trss}
+                      </TableCell>
+                      <TableCell sx={{ fontSize: "1rem" }}>
+                        {!watch("well")?.location?.latitude ||
+                        !watch("well")?.location?.longitude
+                          ? "--"
+                          : formatLatLong(
+                              watch("well")?.location?.latitude ?? 0,
+                              watch("well")?.location?.longitude ?? 0,
+                            )}
+                      </TableCell>
+                      <TableCell sx={{ fontSize: "1rem" }}>
+                        {watch("well")?.osetag == null
+                          ? "--"
+                          : watch("well")?.osetag}
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            </Grid>
+          )}
           <Grid item xs={12} lg={6}>
             <ControlledTextbox
               name="water_users"

@@ -29,6 +29,23 @@ def _get_hq_location(db: Session):
     return db.scalars(select(Locations).where(Locations.type_id == 1)).first()
 
 
+def _align_storage_exit(last_activity, activity_name, start_datetime, end_datetime):
+    # Manual times have minute precision. A new receipt has sub-minute precision.
+    if (
+        last_activity
+        and activity_name in ("Install", "Sell")
+        and last_activity.timestamp_start == last_activity.timestamp_end
+        and start_datetime < last_activity.timestamp_start
+        and start_datetime
+        == last_activity.timestamp_start.replace(second=0, microsecond=0)
+        and last_activity.activity_type.name == "Store Meter"
+    ):
+        start_datetime = last_activity.timestamp_start
+        if end_datetime == start_datetime.replace(second=0, microsecond=0):
+            end_datetime = start_datetime
+    return start_datetime, end_datetime
+
+
 async def create_activity(
     db: Session,
     activity_form: meter.ActivityForm,
@@ -42,23 +59,19 @@ async def create_activity(
     last_activity = db.scalars(
         select(MeterActivities)
         .where(MeterActivities.meter_id == activity_form.activity_details.meter_id)
-        .order_by(MeterActivities.timestamp_end.desc())
+        .order_by(MeterActivities.timestamp_end.desc(), MeterActivities.id.desc())
         .limit(1)
     ).first()
 
     activity_date = activity_form.activity_details.date.date()
-    starttime = activity_form.activity_details.start_time.time().replace(second=0)
-    endtime = activity_form.activity_details.end_time.time().replace(second=0)
+    starttime = activity_form.activity_details.start_time.time().replace(
+        second=0, microsecond=0
+    )
+    endtime = activity_form.activity_details.end_time.time().replace(
+        second=0, microsecond=0
+    )
     start_datetime = datetime.combine(activity_date, starttime)
     end_datetime = datetime.combine(activity_date, endtime)
-
-    if last_activity and last_activity.timestamp_end > end_datetime:
-        update_meter_state = False
-        if user_level != "Admin":
-            raise HTTPException(
-                status_code=409,
-                detail="Submitted activity is older than the last activity.",
-            )
 
     activity_meter = db.scalars(
         select(Meters).where(activity_form.activity_details.meter_id == Meters.id)
@@ -68,6 +81,18 @@ async def create_activity(
             activity_form.activity_details.activity_type_id == ActivityTypeLU.id
         )
     ).first()
+    start_datetime, end_datetime = _align_storage_exit(
+        last_activity, activity_type.name, start_datetime, end_datetime
+    )
+
+    if last_activity and last_activity.timestamp_end > end_datetime:
+        update_meter_state = False
+        if user_level != "Admin":
+            raise HTTPException(
+                status_code=409,
+                detail="Submitted activity is older than the last activity.",
+            )
+
     hq_location = _get_hq_location(db)
 
     activity_well = None
