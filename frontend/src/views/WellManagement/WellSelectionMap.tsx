@@ -1,3 +1,5 @@
+import { BoundaryInfoButton } from "@/components/maps/BoundaryInfoButton";
+import { useChloridesReportGeometry } from "@/service/chloridesReport";
 import { useEffect, useRef } from "react";
 import { useDebounce } from "use-debounce";
 import { LayersControl, MapContainer, Marker, Tooltip } from "react-leaflet";
@@ -55,6 +57,7 @@ export default function WellSelectionMap({
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
 
   const [wellSearchDebounced] = useDebounce(wellSearchQueryProp, 250);
+  const geometryQuery = useChloridesReportGeometry();
   const wellQuery = useGetWellLocations(wellSearchDebounced);
   const mapBaseLayer = normalizeMapBaseLayer(
     search.mapBase,
@@ -142,6 +145,7 @@ export default function WellSelectionMap({
             <SatelliteLayer checked={mapBaseLayer === "Satellite"} />
             <OpenStreetMapLayer checked={mapBaseLayer === "OpenStreetMap"} />
             <SoutheastGuideLayer
+              geometry={geometryQuery.data}
               checked={mapOverlayNames.includes("Clorides Report Region Guide")}
             />
 
@@ -231,63 +235,33 @@ export default function WellSelectionMap({
           <WellMapLegend />
         </MapContainer>
       </Box>
-      {/* Loading first page */}
-      {wellQuery.isLoading && (
-        <Box py={2}>
-          <Typography
-            variant="h6"
-            sx={{
-              pointerEvents: "none",
-              userSelect: "none",
-            }}
-          >
-            Loading well markers...
-          </Typography>
+      <Box
+        py={2}
+        width="100%"
+        display="flex"
+        alignItems="center"
+        justifyContent="space-between"
+        gap={2}
+      >
+        <Box aria-live="polite" sx={{ minWidth: 0, overflowWrap: "anywhere" }}>
+          {wellQuery.isError ? (
+            <Typography variant="h6" color="error">
+              Failed to load wells: {wellQuery.error.message}
+            </Typography>
+          ) : wellSearchQueryProp !== wellSearchDebounced || wellQuery.isLoading ? (
+            <Typography variant="h6">Loading well markers...</Typography>
+          ) : wellQuery.isFetchingNextPage || wellQuery.hasNextPage ? (
+            <Typography variant="h6">Loading more wells...</Typography>
+          ) : wellQuery.isFetching ? (
+            <Typography variant="h6">Loading well markers...</Typography>
+          ) : wellQuery.isSuccess && wellMarkers.length === 0 ? (
+            <Typography variant="h6" color="text.secondary">
+              No wells found for that search.
+            </Typography>
+          ) : null}
         </Box>
-      )}
-      {/* Loading additional pages */}
-      {wellQuery.isFetchingNextPage && (
-        <Box py={2}>
-          <Typography
-            variant="h6"
-            sx={{
-              pointerEvents: "none",
-              userSelect: "none",
-            }}
-          >
-            Loading more wells...
-          </Typography>
-        </Box>
-      )}
-      {wellQuery.isSuccess && wellMarkers.length === 0 && (
-        <Box py={2}>
-          <Typography
-            variant="h6"
-            color="text.secondary"
-            sx={{
-              pointerEvents: "none",
-              userSelect: "none",
-            }}
-          >
-            No wells found for that search.
-          </Typography>
-        </Box>
-      )}
-      {/* Error */}
-      {wellQuery.isError && (
-        <Box py={2}>
-          <Typography
-            variant="h6"
-            color="error"
-            sx={{
-              pointerEvents: "none",
-              userSelect: "none",
-            }}
-          >
-            Failed to load wells: {wellQuery.error.message}
-          </Typography>
-        </Box>
-      )}
+        <BoundaryInfoButton geometry={geometryQuery.data} />
+      </Box>
     </>
   );
 }

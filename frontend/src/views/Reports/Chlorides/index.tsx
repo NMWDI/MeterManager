@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { BoundaryInfoButton } from "@/components/maps/BoundaryInfoButton";
+import { useEffect, useMemo, useRef } from "react";
 import {
-  InfoOutlined,
   PictureAsPdf,
   ScienceOutlined,
 } from "@mui/icons-material";
@@ -8,10 +8,6 @@ import { useMutation, useQuery } from "react-query";
 import dayjs, { Dayjs } from "dayjs";
 import { useAuthHeader } from "@/utils/AuthKitCompat";
 import {
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
   Button,
   Card,
   CardContent,
@@ -125,7 +121,6 @@ const REPORT_SECTIONS = [
 ] as const;
 
 export const ChloridesReportView = () => {
-  const [boundaryInfoOpen, setBoundaryInfoOpen] = useState(false);
   const navigate = useNavigate();
   const search = Route.useSearch();
   const preserveInitialMapView = useRef(
@@ -601,60 +596,9 @@ export const ChloridesReportView = () => {
               </Button>
             </Grid>
             <Grid item px={2}>
-              <Button
-                variant="outlined"
-                startIcon={<InfoOutlined />}
-                disabled={!geometryQuery.data}
-                onClick={() => setBoundaryInfoOpen(true)}
-                aria-haspopup="dialog"
-              >
-                {geometryQuery.data
-                  ? `Boundary version: ${geometryQuery.data.version} info`
-                  : "Boundary info"}
-              </Button>
+              <BoundaryInfoButton geometry={geometryQuery.data} />
             </Grid>
           </Grid>
-          <Dialog
-            open={boundaryInfoOpen}
-            onClose={() => setBoundaryInfoOpen(false)}
-            aria-labelledby="chlorides-boundary-info-title"
-            fullWidth
-            maxWidth="sm"
-          >
-            <DialogTitle id="chlorides-boundary-info-title">
-              Boundary version: {geometryQuery.data?.version} info
-            </DialogTitle>
-            <DialogContent dividers>
-              {geometryQuery.data && (
-                <Box>
-                  <Typography variant="body2">
-                    {geometryQuery.data.description}
-                  </Typography>
-                  <Typography variant="body2">
-                    Boundary version: {geometryQuery.data.version}. Dividers
-                    follow Hwy. 285 via Main Street and Hwy. 380, including the
-                    US 70 overlap. Counts represent measurements.
-                  </Typography>
-                  <Box component="ul" sx={{ my: 1, pl: 3 }}>
-                    {geometryQuery.data.features
-                      .filter((f) => f.properties.kind === "anchor")
-                      .map((f) => (
-                        <Typography
-                          component="li"
-                          variant="body2"
-                          key={f.properties.id}
-                        >
-                          {f.properties.label}: {f.properties.coordinate_label}
-                        </Typography>
-                      ))}
-                  </Box>
-                </Box>
-              )}
-            </DialogContent>
-            <DialogActions>
-              <Button onClick={() => setBoundaryInfoOpen(false)}>Close</Button>
-            </DialogActions>
-          </Dialog>
         </CardContent>
       </Card>
     </BackgroundBox>
