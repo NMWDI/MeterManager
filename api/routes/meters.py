@@ -61,6 +61,28 @@ def _replace_meter_contacts(
     db.add(meter_db)
 
 
+@authenticated_meter_router.get("/meters/list/pdf", tags=["Meters"])
+def download_meter_list_pdf(
+    from_township: int = Query(..., ge=0),
+    to_township: int = Query(..., ge=0),
+    db: Session = Depends(get_db),
+    user: Users = Depends(ScopedUser.Read),
+):
+    if user.user_role.name.casefold() not in ("admin", "technician", "tech"):
+        raise HTTPException(403, "Admin or Technician access required")
+    if to_township < from_township:
+        raise HTTPException(422, "To must be greater than or equal to From.")
+    pdf = meter_service.build_meter_list_pdf(db, from_township, to_township)
+    if pdf is None:
+        raise HTTPException(404, "No installed meters found in this township range.")
+    filename = f"installed_meters_{from_township}_to_{to_township}.pdf"
+    return StreamingResponse(
+        pdf,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
 # Get paginated, sorted list of meters, filtered by a search string if applicable
 @authenticated_meter_router.get(
     "/meters",

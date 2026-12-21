@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Installed Meter List</title>
+  <style>
+    @page {
+      size: letter landscape;
+      margin: 0.5in;
+      @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 9pt sans-serif; }
+    }
+    body { font: 10pt sans-serif; margin: 0; }
+    h1 { font-size: 17pt; margin: 0; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { text-align: left; border: 1px solid #aaa; padding: 5pt; overflow-wrap: anywhere; }
+    th { background: #e6edf3; }
+    tr { break-inside: avoid; }
+  </style>
+</head>
+<body>
+  <h1>Installed Meter List</h1>
+  <p>Townships {{ start }} – {{ end }} &nbsp; | &nbsp; Generated {{ today }}</p>
+  <table>
+    <colgroup>
+      <col style="width:17%"><col style="width:17%"><col style="width:27%">
+      <col style="width:15%"><col style="width:12%"><col style="width:12%">
+    </colgroup>
+    <thead><tr>
+      <th>Serial Number</th><th>TRSS</th><th>Water Users</th>
+      <th>RA Number</th><th>Meter Size</th><th>Status</th>
+    </tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.serial_number }}</td><td>{{ row.trss }}</td><td>{{ row.water_users or '' }}</td>
+        <td>{{ row.ra_number or '' }}</td>
+        <td>{% if row.size is not none %}{{ row.size|int if row.size|float == row.size|int else row.size|float }}"{% endif %}</td>
+        <td>{{ row.status_name }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

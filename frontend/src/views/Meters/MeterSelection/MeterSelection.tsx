@@ -1,3 +1,4 @@
+import { MeterListPrint } from "./MeterListPrint";
 import { MeterSelectionTable } from "./MeterSelectionTable";
 import MeterSelectionMap from "./MeterSelectionMap";
 import {
@@ -79,7 +80,7 @@ export const MeterSelection = ({
       />
       <CardContent sx={{ height: "100%" }}>
         <Grid container justifyContent="space-between">
-          <Grid item xs={6}>
+          <Grid item xs={12} sm={5}>
             <Tabs
               value={currentTabIndex}
               onChange={handleTabChange}
@@ -95,15 +96,18 @@ export const MeterSelection = ({
           </Grid>
           <Grid
             item
-            xs={6}
+            xs={12}
+            sm={7}
             sx={{
               display: "flex",
               alignItems: "center",
               justifyContent: "flex-end",
+              gap: 1,
+              flexWrap: "wrap",
             }}
           >
             <TextField
-              sx={{ m: 0, pl: 2, width: "100%", maxWidth: "75rem" }}
+              sx={{ m: 0, flex: "1 1 170px", maxWidth: "75rem" }}
               placeholder="Search Meter..."
               variant="outlined"
               size="small"
@@ -119,6 +123,7 @@ export const MeterSelection = ({
                 ),
               }}
             />
+            {currentTabIndex === 0 && <MeterListPrint />}
           </Grid>
         </Grid>
         <TabPanel currentTabIndex={currentTabIndex} tabIndex={0}>

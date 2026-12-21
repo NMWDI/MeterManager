@@ -19,6 +19,7 @@ from api.models.meter import (
     MeterObservations,
     Meters,
     MeterTypeLU,
+    MeterStatusLU,
 )
 from api.models.location import Locations
 from api.models.part import Parts, PartsUsed
@@ -592,3 +593,40 @@ def build_installed_meters_pdf(
     HTML(string=html_content).write_pdf(pdf_io)
     pdf_io.seek(0)
     return pdf_io
+
+
+def build_meter_list_pdf(db: Session, from_township: int, to_township: int):
+    statement = (
+        select(
+            Meters.serial_number,
+            Locations.trss,
+            Meters.water_users,
+            Wells.ra_number,
+            MeterTypeLU.size,
+            MeterStatusLU.status_name,
+        )
+        .select_from(Meters)
+        .join(Meters.location)
+        .join(Meters.status)
+        .outerjoin(Meters.well)
+        .outerjoin(Meters.meter_type)
+        .where(MeterStatusLU.status_name == "Installed")
+    )
+    rows = []
+    for row in db.execute(statement):
+        prefix, separator, remainder = (row.trss or "").strip().partition(".")
+        if not (separator and remainder and prefix.isascii() and prefix.isdecimal()):
+            continue
+        township = int(prefix)
+        if from_township <= township <= to_township:
+            rows.append((township, row))
+    if not rows:
+        return None
+    rows.sort(key=lambda item: (item[0], item[1].trss, item[1].serial_number))
+    html = templates.get_template("meter_list.html").render(
+        rows=[row for _, row in rows],
+        start=from_township,
+        end=to_township,
+        today=date.today(),
+    )
+    return BytesIO(HTML(string=html).write_pdf())
