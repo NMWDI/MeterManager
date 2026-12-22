@@ -73,6 +73,7 @@ export function MeterListPrint() {
     <>
       <Button
         variant="contained"
+        sx={{ minHeight: 40 }}
         startIcon={<Print />}
         onClick={() => setOpen(true)}
       >
