@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1144" height="1375" viewBox="0 0 1144 1375" role="img" aria-label="Water droplet with cyan water lines">
+  <title>Water droplet emblem</title>
+  <defs>
+    <path id="drop" d="M576 55 C547 190 485 321 398 442 C306 569 237 647 198 747 C171 815 164 877 179 943 C218 1131 375 1272 576 1272 C777 1272 934 1131 973 943 C988 877 981 815 954 747 C915 647 846 569 754 442 C667 321 605 190 576 55 Z"/>
+    <clipPath id="drop-clip"><use xlink:href="#drop"/></clipPath>
+    <linearGradient id="violet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6323ff"/>
+      <stop offset="1" stop-color="#5429ed"/>
+    </linearGradient>
+    <radialGradient id="navy" cx=".52" cy=".40" r=".83">
+      <stop offset="0" stop-color="#08059a"/>
+      <stop offset="1" stop-color="#030078"/>
+    </radialGradient>
+    <g id="left-lines">
+      <!-- Outer water course, tapered toward its tip. -->
+      <path d="M430 449 C413 494 416 544 426 592 C440 657 479 706 480 765 C481 803 462 833 420 874 L336 793 Q333 790 330 793 L155 946 L167 960 L333 810 L417 896 Q420 899 423 896 C475 848 498 810 497 765 C496 703 457 651 439 589 C424 538 419 496 430 449 Z" fill="#00f4fa"/>
+      <!-- Inner water course, also tapered at the upper tip. -->
+      <path d="M491 358 C468 415 458 469 464 534 C472 618 516 699 522 756 C528 820 497 852 418 934 L336 852 Q333 849 330 852 L155 1014 L167 1028 L333 874 L417 958 Q420 961 423 958 C511 869 548 829 541 756 C535 690 489 613 476 532 C467 471 474 413 491 358 Z" fill="#00f4fa"/>
+    </g>
+    <g id="left-splashes" fill="#00f4fa">
+      <path d="M450 312 C443 292 421 290 415 273 C404 247 425 232 442 244 C460 255 462 278 450 312 Z"/>
+      <path d="M402 436 C391 411 361 403 347 386 C330 364 346 345 365 349 C392 354 403 381 402 436 Z"/>
+    </g>
+  </defs>
+  <use xlink:href="#left-splashes"/>
+  <use xlink:href="#left-splashes" transform="translate(1152 0) scale(-1 1)"/>
+  <g clip-path="url(#drop-clip)">
+    <rect width="1144" height="1375" fill="url(#navy)"/>
+    <rect width="1144" height="641" fill="url(#violet)"/>
+    <path fill="#66bb06" d="M0 641 H410 V658 H0 Z M742 641 H1144 V658 H742 Z"/>
+    <use xlink:href="#left-lines"/>
+    <use xlink:href="#left-lines" transform="translate(1152 0) scale(-1 1)"/>
+    <path d="M167 1062 L333 919 L419 1011 L500 929 L576 1006 L652 929 L733 1011 L819 919 L985 1062" fill="none" stroke="#00f4fa" stroke-width="20" stroke-linejoin="round"/>
+  </g>
+</svg>

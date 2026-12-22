@@ -16,7 +16,7 @@ import FactCheckOutlinedIcon from "@mui/icons-material/FactCheckOutlined";
 import MonitorHeartIcon from "@mui/icons-material/MonitorHeart";
 import ScienceIcon from "@mui/icons-material/Science";
 import { BackgroundBox } from "@/components";
-import pvacd_logo from "@/img/pvacd_logo.png";
+import pvacd_logo from "@/img/pvacd_logo_no_text.svg?url";
 import meter_field from "@/img/meter_field.jpg";
 import { useGetHomeSummary } from "@/service";
 
@@ -77,13 +77,13 @@ export const Home = () => {
   return (
     <BackgroundBox
       sx={{
-        maxWidth: 1320,
+        maxWidth: "none",
         bgcolor: "#f5f8fb",
         borderRadius: 3,
         p: { xs: 2, md: 3 },
       }}
     >
-      <Stack spacing={3}>
+      <Stack spacing={3} sx={{ maxWidth: 1536, mx: "auto" }}>
         <Box
           component="header"
           sx={{
@@ -103,8 +103,6 @@ export const Home = () => {
             alt="PVACD"
             sx={{
               width: { xs: 88, sm: 116 },
-              bgcolor: "white",
-              borderRadius: 2,
               p: 1,
               ml: 3,
               my: { xs: 0, sm: 3 },
