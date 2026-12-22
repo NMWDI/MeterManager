@@ -48,16 +48,64 @@ export function writeMapCache<T>(queryKey: readonly unknown[], data: T) {
   window.localStorage.setItem(storageKey, JSON.stringify(value));
 }
 
-export function clearSavedQueryLocalStorage() {
-  if (typeof window === "undefined") return;
-
-  const keysToRemove: string[] = [];
+function savedMapKeys() {
+  const keys: string[] = [];
   for (let i = 0; i < window.localStorage.length; i++) {
     const key = window.localStorage.key(i);
     if (key?.startsWith(MAP_CACHE_PREFIX)) {
-      keysToRemove.push(key);
+      keys.push(key);
     }
   }
 
-  keysToRemove.forEach((key) => window.localStorage.removeItem(key));
+  return keys;
+}
+
+export function clearSavedQueryLocalStorage() {
+  if (typeof window === "undefined") return;
+  savedMapKeys().forEach((key) => window.localStorage.removeItem(key));
+}
+
+export function removeSavedMap(queryKey: readonly unknown[]) {
+  window.localStorage.removeItem(getMapCacheStorageKey(queryKey));
+}
+
+export function listSavedMaps() {
+  return savedMapKeys()
+    .flatMap((key) => {
+      let queryKey: unknown;
+      try {
+        queryKey = JSON.parse(key.slice(MAP_CACHE_PREFIX.length));
+      } catch {
+        return [];
+      }
+      if (!Array.isArray(queryKey)) return [];
+      const [route, search, chloride] = queryKey;
+      if (route !== "meters_locations" && route !== "well_locations") return [];
+      const saved = readMapCache<unknown>(queryKey);
+      if (!saved || !Number.isFinite(new Date(saved.updatedAt).getTime()))
+        return [];
+
+      const { data, updatedAt } = saved;
+      let count: number;
+      if (route === "meters_locations") {
+        if (!Array.isArray(data)) return [];
+        count = data.length;
+      } else {
+        const pages = (data as { pages?: unknown } | null)?.pages;
+        if (!Array.isArray(pages) || !pages.every(Array.isArray)) return [];
+        count = pages.reduce((total, page) => total + page.length, 0);
+      }
+      return [
+        {
+          key,
+          queryKey,
+          route,
+          search: typeof search === "string" ? search : "",
+          chloride,
+          count,
+          updatedAt,
+        },
+      ];
+    })
+    .sort((a, b) => b.updatedAt - a.updatedAt);
 }

@@ -25,8 +25,6 @@ export function PreferencesSection({
   isRedirectLoading,
   isRedirectSaving,
   isRedirectSelectionUnchanged,
-  onClearCachedData,
-  isClearingCachedData,
 }: {
   redirectControl: Control<{ redirect_page: string }>;
   redirectOptions: NavOption[];
@@ -34,8 +32,6 @@ export function PreferencesSection({
   isRedirectLoading: boolean;
   isRedirectSaving: boolean;
   isRedirectSelectionUnchanged: boolean;
-  onClearCachedData: () => void;
-  isClearingCachedData: boolean;
 }) {
   return (
     <Stack spacing={1.5}>
@@ -118,23 +114,6 @@ export function PreferencesSection({
             </Box>
           </Stack>
         </Box>
-      </SectionSurface>
-
-      <SectionSurface
-        title="Cached map data"
-        description="Clear saved client-side caches if the app feels out of sync."
-        actions={
-          <Button
-            variant="outlined"
-            color="error"
-            onClick={onClearCachedData}
-            disabled={isClearingCachedData}
-          >
-            Clear cache
-          </Button>
-        }
-      >
-        <Box />
       </SectionSurface>
     </Stack>
   );

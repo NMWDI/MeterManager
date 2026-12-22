@@ -6,6 +6,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 import { Grid, Stack } from "@mui/material";
 import {
+  SdStorage,
   DevicesRounded,
   HistoryRounded,
   SettingsApplications,
@@ -23,10 +24,10 @@ import { getTrackedSession } from "@/utils/SessionTracking";
 import {
   PasswordEvaluation,
   PasswordStatus,
-  clearSavedQueryLocalStorage,
   evaluatePasswordLocally,
 } from "@/utils";
 import {
+  CachedDataSection,
   KnownDevicesSection,
   PreferencesSection,
   ProfileSection,
@@ -98,7 +99,6 @@ export const Settings = () => {
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [isClearingCachedData, setIsClearingCachedData] = useState(false);
 
   const {
     control: displayNameControl,
@@ -423,24 +423,6 @@ export const Settings = () => {
     [userSessionsQuery.data?.known_devices],
   );
 
-  const handleClearCachedData = () => {
-    setIsClearingCachedData(true);
-
-    try {
-      clearSavedQueryLocalStorage();
-      queryClient.clear();
-      enqueueSnackbar("Saved cache cleared.", {
-        variant: "success",
-      });
-    } catch {
-      enqueueSnackbar("Failed to clear cached data.", {
-        variant: "error",
-      });
-    } finally {
-      setIsClearingCachedData(false);
-    }
-  };
-
   return (
     <BackgroundBox>
       <Grid container spacing={2}>
@@ -482,9 +464,15 @@ export const Settings = () => {
                 isRedirectLoading={getRedirectPageQuery.isLoading}
                 isRedirectSaving={redirectMutation.isLoading}
                 isRedirectSelectionUnchanged={isRedirectSelectionUnchanged}
-                onClearCachedData={handleClearCachedData}
-                isClearingCachedData={isClearingCachedData}
               />
+            </SectionCard>
+
+            <SectionCard
+              title="Cached Data"
+              icon={SdStorage}
+              description="This browser saves map locations for 48 hours to load maps faster. Clearing them makes the next map visit fetch fresh data."
+            >
+              <CachedDataSection />
             </SectionCard>
 
             <SectionCard

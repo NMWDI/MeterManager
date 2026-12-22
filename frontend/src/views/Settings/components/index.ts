@@ -4,3 +4,4 @@ export * from "./ProfileSection";
 export * from "./SecuritySection";
 export * from "./SectionSurface";
 export * from "./SessionHistorySection";
+export * from "./CachedDataSection";
