@@ -27,7 +27,6 @@ import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarHeaderCloseButton,
   SidebarMenu,
@@ -120,7 +119,6 @@ function SidebarNavButton({
                 whiteSpace: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
-                lineHeight: 1.2,
               }}
             >
               {label}
@@ -330,7 +328,6 @@ export default function Sidenav({
 
           <SidebarContent>
             <SidebarGroup>
-              <SidebarGroupLabel>Pages</SidebarGroupLabel>
               <SidebarMenu>
                 {navConfig
                   .filter((item) => !item.role)

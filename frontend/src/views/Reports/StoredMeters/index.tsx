@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { useAuthHeader } from "@/utils/AuthKitCompat";
-import { PictureAsPdf, Storage } from "@mui/icons-material";
+import { MenuBookOutlined, PictureAsPdf } from "@mui/icons-material";
 import {
   Box,
   Button,
@@ -431,7 +431,7 @@ export const StoredMetersReportView = () => {
       <Card sx={{ height: "fit-content" }}>
         <CustomCardHeader
           title={<ReportBreadcrumbTitle current="Stored Meters" />}
-          icon={Storage}
+          icon={MenuBookOutlined}
         />
         <CardContent>
           <Grid container spacing={2} padding={2} alignItems="center">

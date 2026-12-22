@@ -235,7 +235,6 @@ export const Topbar = ({
                 color: "darkblue",
                 cursor: "pointer",
                 fontWeight: 800,
-                lineHeight: 1.1,
                 fontSize: { xs: "1.1rem", sm: "1.2rem", md: "1.3rem" },
               }}
               onClick={() => navigate({ to: "/", search: {} })}
@@ -462,7 +461,6 @@ export const Topbar = ({
                     sx={{
                       fontWeight: 700,
                       fontSize: "0.96rem",
-                      lineHeight: 1.2,
                     }}
                     noWrap
                   >

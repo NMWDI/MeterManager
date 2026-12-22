@@ -15,7 +15,7 @@ import {
   Engineering,
   EngineeringOutlined,
   SellOutlined,
-  StorageOutlined,
+  MenuBookOutlined,
 } from "@mui/icons-material";
 import { SvgIconProps } from "@mui/material";
 import { ComponentType } from "react";
@@ -107,7 +107,7 @@ export const navConfig: NavItem[] = [
   {
     path: "/reports/storedmeters",
     label: "Stored Meters",
-    icon: StorageOutlined,
+    icon: MenuBookOutlined,
     role: "Technician",
     parent: "reports",
   },

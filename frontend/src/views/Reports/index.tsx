@@ -6,7 +6,7 @@ import {
   MonitorHeartOutlined,
   ScienceOutlined,
   SellOutlined,
-  StorageOutlined,
+  MenuBookOutlined,
 } from "@mui/icons-material";
 import { Box, Card, CardContent } from "@mui/material";
 import { BackgroundBox, CustomCardHeader, NavLink } from "@/components";
@@ -51,7 +51,7 @@ export const ReportsView = () => {
             <NavLink
               route="/reports/storedmeters"
               label="Stored Meters"
-              icon={StorageOutlined}
+              icon={MenuBookOutlined}
             />
           </Box>
         </CardContent>
