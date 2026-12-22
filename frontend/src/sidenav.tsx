@@ -13,12 +13,10 @@ import {
 } from "@mui/material";
 import { SvgIconProps } from "@mui/material/SvgIcon";
 import { useNavigate } from "@tanstack/react-router";
-import {
-  AssessmentOutlined,
-  ExpandLess,
-  ExpandMore,
-  TableView,
-} from "@mui/icons-material";
+import AssessmentOutlined from "@mui/icons-material/AssessmentOutlined";
+import ExpandLess from "@mui/icons-material/ExpandLess";
+import ExpandMore from "@mui/icons-material/ExpandMore";
+import TableView from "@mui/icons-material/TableView";
 import { useIsActiveRoute } from "@/hooks";
 import { useGetWorkOrders } from "@/service";
 import { WorkOrderStatus } from "@/enums";

@@ -7,7 +7,7 @@ import {
   Typography,
 } from "@mui/material";
 import { DataGrid, GridPagination, GridColDef } from "@mui/x-data-grid";
-import { Add } from "@mui/icons-material";
+import Add from "@mui/icons-material/Add";
 import dayjs, { Dayjs } from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";

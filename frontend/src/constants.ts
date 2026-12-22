@@ -1,22 +1,20 @@
-import {
-  AssignmentTurnedInOutlined,
-  MonitorHeart,
-  Build,
-  Science,
-  People,
-  Storage,
-  ManageAccounts,
-  MonitorHeartOutlined,
-  ConstructionOutlined,
-  BuildOutlined,
-  ScienceOutlined,
-  WaterDrop,
-  SpeedOutlined,
-  Engineering,
-  EngineeringOutlined,
-  SellOutlined,
-  MenuBookOutlined,
-} from "@mui/icons-material";
+import AssignmentTurnedInOutlined from "@mui/icons-material/AssignmentTurnedInOutlined";
+import MonitorHeart from "@mui/icons-material/MonitorHeart";
+import Build from "@mui/icons-material/Build";
+import Science from "@mui/icons-material/Science";
+import People from "@mui/icons-material/People";
+import Storage from "@mui/icons-material/Storage";
+import ManageAccounts from "@mui/icons-material/ManageAccounts";
+import MonitorHeartOutlined from "@mui/icons-material/MonitorHeartOutlined";
+import ConstructionOutlined from "@mui/icons-material/ConstructionOutlined";
+import BuildOutlined from "@mui/icons-material/BuildOutlined";
+import ScienceOutlined from "@mui/icons-material/ScienceOutlined";
+import WaterDrop from "@mui/icons-material/WaterDrop";
+import SpeedOutlined from "@mui/icons-material/SpeedOutlined";
+import Engineering from "@mui/icons-material/Engineering";
+import EngineeringOutlined from "@mui/icons-material/EngineeringOutlined";
+import SellOutlined from "@mui/icons-material/SellOutlined";
+import MenuBookOutlined from "@mui/icons-material/MenuBookOutlined";
 import { SvgIconProps } from "@mui/material";
 import { ComponentType } from "react";
 

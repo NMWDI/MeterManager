@@ -2,7 +2,7 @@ import { Card, CardContent } from "@mui/material";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { useNavigate } from "@tanstack/react-router";
 import { Route } from "@/routes/manage/meters";
-import { History } from "@mui/icons-material";
+import History from "@mui/icons-material/History";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";

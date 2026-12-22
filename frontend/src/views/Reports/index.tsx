@@ -1,13 +1,11 @@
-import {
-  AssessmentOutlined,
-  BuildOutlined,
-  ConstructionOutlined,
-  EngineeringOutlined,
-  MonitorHeartOutlined,
-  ScienceOutlined,
-  SellOutlined,
-  MenuBookOutlined,
-} from "@mui/icons-material";
+import AssessmentOutlined from "@mui/icons-material/AssessmentOutlined";
+import BuildOutlined from "@mui/icons-material/BuildOutlined";
+import ConstructionOutlined from "@mui/icons-material/ConstructionOutlined";
+import EngineeringOutlined from "@mui/icons-material/EngineeringOutlined";
+import MonitorHeartOutlined from "@mui/icons-material/MonitorHeartOutlined";
+import ScienceOutlined from "@mui/icons-material/ScienceOutlined";
+import SellOutlined from "@mui/icons-material/SellOutlined";
+import MenuBookOutlined from "@mui/icons-material/MenuBookOutlined";
 import { Box, Card, CardContent } from "@mui/material";
 import { BackgroundBox, CustomCardHeader, NavLink } from "@/components";
 

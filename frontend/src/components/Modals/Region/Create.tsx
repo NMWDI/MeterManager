@@ -15,7 +15,9 @@ import {
   FormControlLabel,
   Checkbox,
 } from "@mui/material";
-import { RadioButtonUnchecked, TaskAlt, Save } from "@mui/icons-material";
+import RadioButtonUnchecked from "@mui/icons-material/RadioButtonUnchecked";
+import TaskAlt from "@mui/icons-material/TaskAlt";
+import Save from "@mui/icons-material/Save";
 import { DatePicker, TimePicker } from "@mui/x-date-pickers";
 import { useAuthUser } from "@/utils/AuthKitCompat";
 import { useQuery } from "react-query";

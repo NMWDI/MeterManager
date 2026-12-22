@@ -1,9 +1,7 @@
 import { BoundaryInfoButton } from "@/components/maps/BoundaryInfoButton";
 import { useEffect, useMemo, useRef } from "react";
-import {
-  PictureAsPdf,
-  ScienceOutlined,
-} from "@mui/icons-material";
+import PictureAsPdf from "@mui/icons-material/PictureAsPdf";
+import ScienceOutlined from "@mui/icons-material/ScienceOutlined";
 import { useMutation, useQuery } from "react-query";
 import dayjs, { Dayjs } from "dayjs";
 import { useAuthHeader } from "@/utils/AuthKitCompat";

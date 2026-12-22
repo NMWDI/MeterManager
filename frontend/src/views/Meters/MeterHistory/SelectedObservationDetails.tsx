@@ -4,7 +4,8 @@ import { useForm, SubmitHandler } from "react-hook-form";
 import { useAuthUser } from "@/utils/AuthKitCompat";
 import { enqueueSnackbar } from "notistack";
 import { Grid, Card, CardContent, Stack, Button } from "@mui/material";
-import { Save, Biotech } from "@mui/icons-material";
+import Save from "@mui/icons-material/Save";
+import Biotech from "@mui/icons-material/Biotech";
 import {
   PatchObservationForm,
   PatchObservationSubmit,

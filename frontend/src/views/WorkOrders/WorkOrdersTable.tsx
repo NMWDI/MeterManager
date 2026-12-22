@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { Delete, Add, Handyman, Clear } from "@mui/icons-material";
+import Delete from "@mui/icons-material/Delete";
+import Add from "@mui/icons-material/Add";
+import Handyman from "@mui/icons-material/Handyman";
+import Clear from "@mui/icons-material/Clear";
 import {
   DataGrid,
   GridColDef,

@@ -1,7 +1,10 @@
 import { useEffect } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { Alert, Button, Card, CardContent, Grid } from "@mui/material";
-import { Add, Edit, Save, SaveAs } from "@mui/icons-material";
+import Add from "@mui/icons-material/Add";
+import Edit from "@mui/icons-material/Edit";
+import Save from "@mui/icons-material/Save";
+import SaveAs from "@mui/icons-material/SaveAs";
 import * as Yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { enqueueSnackbar } from "notistack";

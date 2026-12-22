@@ -14,7 +14,7 @@ import { DateTimePicker } from "@mui/x-date-pickers";
 import dayjs, { Dayjs } from "dayjs";
 import { Part } from "@/interfaces";
 import { IncreaseQuantityPayload } from "@/interfaces/IncreaseQuantityPayload";
-import { Save } from "@mui/icons-material";
+import Save from "@mui/icons-material/Save";
 
 export const IncreaseQuantityModal = ({
   open,

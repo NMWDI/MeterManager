@@ -11,7 +11,7 @@ import {
   Stack,
   TextField,
 } from "@mui/material";
-import { Save } from "@mui/icons-material";
+import Save from "@mui/icons-material/Save";
 import { useForm } from "react-hook-form";
 import { ControlledUserSelect } from "@/components";
 import {

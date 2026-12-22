@@ -18,17 +18,15 @@ import {
   Alert,
   Link as MuiLink,
 } from "@mui/material";
-import {
-  Build,
-  DashboardCustomizeOutlined,
-  History,
-  InfoOutlined,
-  NavigateNext,
-  PlusOne,
-  Remove,
-  Save,
-  Search,
-} from "@mui/icons-material";
+import Build from "@mui/icons-material/Build";
+import DashboardCustomizeOutlined from "@mui/icons-material/DashboardCustomizeOutlined";
+import History from "@mui/icons-material/History";
+import InfoOutlined from "@mui/icons-material/InfoOutlined";
+import NavigateNext from "@mui/icons-material/NavigateNext";
+import PlusOne from "@mui/icons-material/PlusOne";
+import Remove from "@mui/icons-material/Remove";
+import Save from "@mui/icons-material/Save";
+import Search from "@mui/icons-material/Search";
 import {
   DataGrid,
   GridColDef,

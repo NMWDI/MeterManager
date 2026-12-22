@@ -9,7 +9,9 @@ import {
   Grid,
   Stack,
 } from "@mui/material";
-import { Storage, Refresh, Download } from "@mui/icons-material";
+import Storage from "@mui/icons-material/Storage";
+import Refresh from "@mui/icons-material/Refresh";
+import Download from "@mui/icons-material/Download";
 import { DataGrid, GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
 import { useQuery } from "react-query";
 import { Route } from "@/routes/manage/backups";

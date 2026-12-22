@@ -33,7 +33,7 @@ import {
 } from "@/service";
 import { useFetchWithAuth, useFetchST2 } from "@/hooks";
 import { getDataStreamId, separateAndSortMonitoredWells } from "@/utils";
-import { MonitorHeart } from "@mui/icons-material";
+import MonitorHeart from "@mui/icons-material/MonitorHeart";
 import { CreateModal, UpdateModal } from "@/components/Modals/MonitoredWell";
 import {
   CustomCardHeader,

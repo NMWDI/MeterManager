@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useAuthHeader } from "@/utils/AuthKitCompat";
-import { BuildOutlined, PictureAsPdf } from "@mui/icons-material";
+import BuildOutlined from "@mui/icons-material/BuildOutlined";
+import PictureAsPdf from "@mui/icons-material/PictureAsPdf";
 import {
   Autocomplete,
   Button,

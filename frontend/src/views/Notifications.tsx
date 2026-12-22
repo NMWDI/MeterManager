@@ -16,12 +16,10 @@ import {
   Select,
   TextField,
 } from "@mui/material";
-import {
-  Add,
-  NotificationsOutlined,
-  Search,
-  TaskAlt,
-} from "@mui/icons-material";
+import Add from "@mui/icons-material/Add";
+import NotificationsOutlined from "@mui/icons-material/NotificationsOutlined";
+import Search from "@mui/icons-material/Search";
+import TaskAlt from "@mui/icons-material/TaskAlt";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { DatePicker } from "@mui/x-date-pickers";
 import { useNavigate } from "@tanstack/react-router";

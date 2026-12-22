@@ -1,6 +1,5 @@
 # Use this compose to create a bare database against which a dummy database can be constructed with sqlx
 
-version: "3.9"
 services:
 
   db:

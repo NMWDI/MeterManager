@@ -7,7 +7,10 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import { ContentCopy, Home, Refresh, Warning } from "@mui/icons-material";
+import ContentCopy from "@mui/icons-material/ContentCopy";
+import Home from "@mui/icons-material/Home";
+import Refresh from "@mui/icons-material/Refresh";
+import Warning from "@mui/icons-material/Warning";
 import { Link } from "@tanstack/react-router";
 import { useSnackbar } from "notistack";
 import { BackgroundBox, CustomCardHeader } from "@/components";

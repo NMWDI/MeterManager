@@ -12,7 +12,8 @@ import {
   Typography,
   Stack,
 } from "@mui/material";
-import { Save, Delete } from "@mui/icons-material";
+import Save from "@mui/icons-material/Save";
+import Delete from "@mui/icons-material/Delete";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";

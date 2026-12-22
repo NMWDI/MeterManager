@@ -9,7 +9,7 @@ import {
   Stack,
   TextField,
 } from "@mui/material";
-import { Save } from "@mui/icons-material";
+import Save from "@mui/icons-material/Save";
 import { MeterListDTO, NewWorkOrder } from "@/interfaces";
 import { MeterSelection } from "@/components";
 

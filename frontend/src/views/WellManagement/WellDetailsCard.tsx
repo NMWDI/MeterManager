@@ -12,7 +12,10 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import { Add, Edit, Save, SaveAs } from "@mui/icons-material";
+import Add from "@mui/icons-material/Add";
+import Edit from "@mui/icons-material/Edit";
+import Save from "@mui/icons-material/Save";
+import SaveAs from "@mui/icons-material/SaveAs";
 import { useAuthUser } from "@/utils/AuthKitCompat";
 import * as Yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";

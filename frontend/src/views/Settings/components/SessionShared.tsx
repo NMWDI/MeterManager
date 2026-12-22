@@ -6,11 +6,9 @@ import {
   type SvgIconProps,
 } from "@mui/material";
 import { alpha } from "@mui/material/styles";
-import {
-  LaptopMacRounded,
-  PhoneIphoneRounded,
-  TabletMacRounded,
-} from "@mui/icons-material";
+import LaptopMacRounded from "@mui/icons-material/LaptopMacRounded";
+import PhoneIphoneRounded from "@mui/icons-material/PhoneIphoneRounded";
+import TabletMacRounded from "@mui/icons-material/TabletMacRounded";
 import type { ComponentType } from "react";
 
 function parseUtcDate(value?: string | null) {

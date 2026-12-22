@@ -5,13 +5,11 @@ import { enqueueSnackbar } from "notistack";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 import { Grid, Stack } from "@mui/material";
-import {
-  SdStorage,
-  DevicesRounded,
-  HistoryRounded,
-  SettingsApplications,
-  ShieldOutlined,
-} from "@mui/icons-material";
+import SdStorage from "@mui/icons-material/SdStorage";
+import DevicesRounded from "@mui/icons-material/DevicesRounded";
+import HistoryRounded from "@mui/icons-material/HistoryRounded";
+import SettingsApplications from "@mui/icons-material/SettingsApplications";
+import ShieldOutlined from "@mui/icons-material/ShieldOutlined";
 import { useAuthUser, useSignIn } from "@/utils/AuthKitCompat";
 import { useMutation, useQuery, useQueryClient } from "react-query";
 import { useNavigate } from "@tanstack/react-router";

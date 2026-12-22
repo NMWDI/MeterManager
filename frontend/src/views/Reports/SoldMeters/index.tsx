@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { useAuthHeader } from "@/utils/AuthKitCompat";
-import { PictureAsPdf, SellOutlined } from "@mui/icons-material";
+import PictureAsPdf from "@mui/icons-material/PictureAsPdf";
+import SellOutlined from "@mui/icons-material/SellOutlined";
 import {
   Box,
   Button,

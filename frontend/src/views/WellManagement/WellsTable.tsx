@@ -9,9 +9,9 @@ import {
   Box,
   InputAdornment,
 } from "@mui/material";
-import { WaterDrop } from "@mui/icons-material";
+import WaterDrop from "@mui/icons-material/WaterDrop";
 import { useNavigate } from "@tanstack/react-router";
-import { Search } from "@mui/icons-material";
+import Search from "@mui/icons-material/Search";
 import { Route } from "@/routes/manage/wells";
 import { CustomCardHeader, ManageBreadcrumbTitle, TabPanel } from "@/components";
 

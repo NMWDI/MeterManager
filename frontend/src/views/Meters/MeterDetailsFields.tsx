@@ -9,7 +9,11 @@ import {
 import { enqueueSnackbar } from "notistack";
 import { useAuthUser } from "@/utils/AuthKitCompat";
 import { useNavigate } from "@tanstack/react-router";
-import { Add, Delete, Grading, Save, SaveAs } from "@mui/icons-material";
+import Add from "@mui/icons-material/Add";
+import Delete from "@mui/icons-material/Delete";
+import Grading from "@mui/icons-material/Grading";
+import Save from "@mui/icons-material/Save";
+import SaveAs from "@mui/icons-material/SaveAs";
 import {
   Button,
   Grid,

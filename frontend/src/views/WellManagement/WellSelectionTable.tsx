@@ -4,7 +4,7 @@ import { DataGrid, GridColDef, GridSortModel } from "@mui/x-data-grid";
 import { useDebounce } from "use-debounce";
 import { useAuthUser } from "@/utils/AuthKitCompat";
 import { Box, Button, Stack } from "@mui/material";
-import { Add } from "@mui/icons-material";
+import Add from "@mui/icons-material/Add";
 import { useNavigate } from "@tanstack/react-router";
 import { Route } from "@/routes/manage/wells";
 import { SecurityScope, Well, WellListQueryParams } from "@/interfaces";

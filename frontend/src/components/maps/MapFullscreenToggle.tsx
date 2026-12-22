@@ -1,5 +1,6 @@
 import { useEffect, useState, type RefObject } from "react";
-import { Fullscreen, FullscreenExit } from "@mui/icons-material";
+import Fullscreen from "@mui/icons-material/Fullscreen";
+import FullscreenExit from "@mui/icons-material/FullscreenExit";
 import { IconButton, Tooltip } from "@mui/material";
 import { useMap } from "react-leaflet";
 

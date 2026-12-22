@@ -1,5 +1,6 @@
 import { Box, Button, Card, CardContent, Typography } from "@mui/material";
-import { Home, DoNotTouch } from "@mui/icons-material";
+import Home from "@mui/icons-material/Home";
+import DoNotTouch from "@mui/icons-material/DoNotTouch";
 import { Link } from "@tanstack/react-router";
 import { BackgroundBox, CustomCardHeader } from "@/components";
 

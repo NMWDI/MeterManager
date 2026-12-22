@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { Box, IconButton } from "@mui/material";
-import { Close } from "@mui/icons-material";
+import Close from "@mui/icons-material/Close";
 
 export const ImagePreviewGrid = memo(
   ({

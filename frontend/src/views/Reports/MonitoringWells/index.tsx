@@ -1,6 +1,7 @@
 /** @jsxImportSource @emotion/react */
 import { useMemo, useEffect, useRef } from "react";
-import { PictureAsPdf, MonitorHeartOutlined } from "@mui/icons-material";
+import PictureAsPdf from "@mui/icons-material/PictureAsPdf";
+import MonitorHeartOutlined from "@mui/icons-material/MonitorHeartOutlined";
 import {
   Box,
   Button,

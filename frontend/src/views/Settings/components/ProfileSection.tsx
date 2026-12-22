@@ -8,7 +8,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { Edit } from "@mui/icons-material";
+import Edit from "@mui/icons-material/Edit";
 import { ImageUploadWithPreview, RoleChip } from "@/components";
 import { SectionSurface } from "./SectionSurface";
 

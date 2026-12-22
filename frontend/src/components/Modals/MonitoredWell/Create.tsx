@@ -23,7 +23,7 @@ dayjs.extend(timezone);
 import { DatePicker, TimePicker } from "@mui/x-date-pickers";
 import { NewWellMeasurement, SecurityScope } from "@/interfaces";
 import { useGetUserList } from "@/service";
-import { Save } from "@mui/icons-material";
+import Save from "@mui/icons-material/Save";
 
 export const CreateModal = ({
   open,

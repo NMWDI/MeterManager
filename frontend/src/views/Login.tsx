@@ -14,11 +14,9 @@ import {
   InputAdornment,
   IconButton,
 } from "@mui/material";
-import {
-  Login as LoginIcon,
-  Visibility,
-  VisibilityOff,
-} from "@mui/icons-material";
+import LoginIcon from "@mui/icons-material/Login";
+import Visibility from "@mui/icons-material/Visibility";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import { enqueueSnackbar } from "notistack";
 import { SecurityScope } from "@/interfaces";
 import { API_URL } from "@/config";

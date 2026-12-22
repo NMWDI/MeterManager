@@ -8,7 +8,7 @@ import {
   OutlinedInput,
   Select,
 } from "@mui/material";
-import { Cancel } from "@mui/icons-material";
+import Cancel from "@mui/icons-material/Cancel";
 
 interface chipselectitem {
   id: number;

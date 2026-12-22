@@ -13,14 +13,12 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import {
-  PlusOne,
-  Search,
-  Add,
-  History,
-  Build,
-  Remove,
-} from "@mui/icons-material";
+import PlusOne from "@mui/icons-material/PlusOne";
+import Search from "@mui/icons-material/Search";
+import Add from "@mui/icons-material/Add";
+import History from "@mui/icons-material/History";
+import Build from "@mui/icons-material/Build";
+import Remove from "@mui/icons-material/Remove";
 import { useSnackbar } from "notistack";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useGetParts, useAddParts, useDecreaseParts } from "@/service";

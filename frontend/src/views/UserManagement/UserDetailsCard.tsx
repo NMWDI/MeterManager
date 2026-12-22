@@ -16,18 +16,16 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import {
-  Add,
-  AutoFixHigh,
-  Edit,
-  Save,
-  SaveAs,
-  LockReset,
-  ExpandMore,
-  Visibility,
-  VisibilityOff,
-  ContentCopy,
-} from "@mui/icons-material";
+import Add from "@mui/icons-material/Add";
+import AutoFixHigh from "@mui/icons-material/AutoFixHigh";
+import Edit from "@mui/icons-material/Edit";
+import Save from "@mui/icons-material/Save";
+import SaveAs from "@mui/icons-material/SaveAs";
+import LockReset from "@mui/icons-material/LockReset";
+import ExpandMore from "@mui/icons-material/ExpandMore";
+import Visibility from "@mui/icons-material/Visibility";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
+import ContentCopy from "@mui/icons-material/ContentCopy";
 import * as Yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { enqueueSnackbar } from "notistack";

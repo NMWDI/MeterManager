@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { useAuthHeader } from "@/utils/AuthKitCompat";
-import { MenuBookOutlined, PictureAsPdf } from "@mui/icons-material";
+import MenuBookOutlined from "@mui/icons-material/MenuBookOutlined";
+import PictureAsPdf from "@mui/icons-material/PictureAsPdf";
 import {
   Box,
   Button,

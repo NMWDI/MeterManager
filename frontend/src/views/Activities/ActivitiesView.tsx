@@ -1,6 +1,6 @@
 import { CardContent, Card } from "@mui/material";
 import MeterActivityEntry from "./MeterActivityEntry/MeterActivityEntry";
-import { Engineering } from "@mui/icons-material";
+import Engineering from "@mui/icons-material/Engineering";
 import { BackgroundBox, CustomCardHeader } from "@/components";
 
 export const ActivitiesView = () => {

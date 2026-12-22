@@ -1,5 +1,5 @@
 import { TextField, Grid, Card, CardContent, CardHeader } from "@mui/material";
-import { InfoOutlined } from "@mui/icons-material";
+import InfoOutlined from "@mui/icons-material/InfoOutlined";
 import { MeterHistoryType } from "@/enums";
 import { NoteTypeLU } from "@/interfaces";
 import dayjs from "dayjs";

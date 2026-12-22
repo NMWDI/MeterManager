@@ -13,14 +13,12 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
-import {
-  AdminPanelSettingsOutlined,
-  Backup,
-  DeleteOutline,
-  PeopleAltOutlined,
-  Refresh,
-  Sync,
-} from "@mui/icons-material";
+import AdminPanelSettingsOutlined from "@mui/icons-material/AdminPanelSettingsOutlined";
+import Backup from "@mui/icons-material/Backup";
+import DeleteOutline from "@mui/icons-material/DeleteOutline";
+import PeopleAltOutlined from "@mui/icons-material/PeopleAltOutlined";
+import Refresh from "@mui/icons-material/Refresh";
+import Sync from "@mui/icons-material/Sync";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { useNavigate } from "@tanstack/react-router";
 import { BackgroundBox, CustomCardHeader, RoleChip } from "@/components";

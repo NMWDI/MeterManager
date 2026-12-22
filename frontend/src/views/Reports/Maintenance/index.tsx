@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useAuthHeader } from "@/utils/AuthKitCompat";
-import { ConstructionOutlined, PictureAsPdf } from "@mui/icons-material";
+import ConstructionOutlined from "@mui/icons-material/ConstructionOutlined";
+import PictureAsPdf from "@mui/icons-material/PictureAsPdf";
 import {
   Box,
   Button,

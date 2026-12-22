@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { Box, Card, CardContent, Grid } from "@mui/material";
-import { ImageOutlined } from "@mui/icons-material";
+import ImageOutlined from "@mui/icons-material/ImageOutlined";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 
 import dayjs from "dayjs";

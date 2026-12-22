@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Card, CardContent } from "@mui/material";
-import { AssignmentTurnedInOutlined } from "@mui/icons-material";
+import AssignmentTurnedInOutlined from "@mui/icons-material/AssignmentTurnedInOutlined";
 import { z } from "zod";
 
 import { WorkOrderStatus } from "@/enums";

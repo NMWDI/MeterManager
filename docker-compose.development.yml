@@ -1,7 +1,6 @@
 # Docker Compose for development server
 # Uses remote database - see configuration in api/.env_devserver
 
-version: "3.9"
 services:
   frontend:
     build:
@@ -62,8 +61,6 @@ services:
       --port 8000
       --proxy-headers
       --root-path /api/v1
-    volumes:
-      - ./api:/app/api
     depends_on:
       - traefik
     env_file:

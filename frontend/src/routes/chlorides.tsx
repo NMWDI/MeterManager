@@ -10,7 +10,7 @@ import {
   CardContent,
   Box,
 } from "@mui/material";
-import { Science } from "@mui/icons-material";
+import Science from "@mui/icons-material/Science";
 import { useMutation, useQuery } from "react-query";
 import { useAuthUser } from "@/utils/AuthKitCompat";
 import { useSnackbar } from "notistack";

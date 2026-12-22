@@ -22,15 +22,13 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
-import {
-  Add,
-  ContentCopy,
-  DeleteOutline,
-  Edit,
-  Key,
-  Save,
-  SaveAs,
-} from "@mui/icons-material";
+import Add from "@mui/icons-material/Add";
+import ContentCopy from "@mui/icons-material/ContentCopy";
+import DeleteOutline from "@mui/icons-material/DeleteOutline";
+import Edit from "@mui/icons-material/Edit";
+import Key from "@mui/icons-material/Key";
+import Save from "@mui/icons-material/Save";
+import SaveAs from "@mui/icons-material/SaveAs";
 import * as Yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { enqueueSnackbar } from "notistack";

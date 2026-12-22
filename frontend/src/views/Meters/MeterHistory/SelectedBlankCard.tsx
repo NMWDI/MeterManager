@@ -1,6 +1,8 @@
 import { Card, CardContent, CircularProgress, Typography } from "@mui/material";
 import { CustomCardHeader } from "@/components";
-import { ArrowBack, CloudSync, NewReleases } from "@mui/icons-material";
+import ArrowBack from "@mui/icons-material/ArrowBack";
+import CloudSync from "@mui/icons-material/CloudSync";
+import NewReleases from "@mui/icons-material/NewReleases";
 
 export const SelectedBlankCard = ({
   isLoading = false,

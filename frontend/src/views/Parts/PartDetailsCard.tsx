@@ -15,7 +15,11 @@ import {
   OutlinedInput,
   Select,
 } from "@mui/material";
-import { Add, Cancel, Edit, Save, SaveAs } from "@mui/icons-material";
+import Add from "@mui/icons-material/Add";
+import Cancel from "@mui/icons-material/Cancel";
+import Edit from "@mui/icons-material/Edit";
+import Save from "@mui/icons-material/Save";
+import SaveAs from "@mui/icons-material/SaveAs";
 import * as Yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { enqueueSnackbar } from "notistack";

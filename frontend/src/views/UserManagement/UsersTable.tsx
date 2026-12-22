@@ -11,7 +11,10 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { Search, Add, People, Fingerprint } from "@mui/icons-material";
+import Search from "@mui/icons-material/Search";
+import Add from "@mui/icons-material/Add";
+import People from "@mui/icons-material/People";
+import Fingerprint from "@mui/icons-material/Fingerprint";
 import { useNavigate } from "@tanstack/react-router";
 import { enqueueSnackbar } from "notistack";
 import { useAuthUser, useSignIn } from "@/utils/AuthKitCompat";

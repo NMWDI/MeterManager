@@ -9,6 +9,10 @@ on:
 jobs:
   deploy:
     name: Deploy to GCP VM
+    timeout-minutes: 40
+    concurrency:
+      group: deploy-${{ github.ref_name }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
 
     steps:
@@ -43,15 +47,16 @@ jobs:
           host: ${{ env.SSH_HOST }}
           username: ${{ secrets.GCP_SSH_USER }}
           key: ${{ github.ref_name == 'production' && secrets.GCP_PROD_SSH_PRIVATE_KEY || secrets.GCP_PREPROD_SSH_PRIVATE_KEY }}
+          command_timeout: 30m
           script: |
             set -e
             cd ${{ secrets.DEPLOYMENT_PATH }}
 
+            exec 9>.git/deployment.lock
+            flock -n 9 || { echo "Another deployment holds the VM lock"; exit 1; }
+            branch="${{ github.ref_name }}"
             git fetch origin --prune
-            git checkout "${{ github.ref_name }}"
-            git pull --ff-only origin "${{ github.ref_name }}"
-
-            docker compose -f "${{ env.COMPOSE_FILE }}" down
-            docker compose -f "${{ env.COMPOSE_FILE }}" up -d --build
-
-            docker image prune -f
+            git checkout "$branch"
+            revision=$(git rev-parse "origin/$branch")
+            script=$(git show "$revision:scripts/deploy.sh")
+            bash -c "$script" deploy "$revision" "${{ env.COMPOSE_FILE }}"

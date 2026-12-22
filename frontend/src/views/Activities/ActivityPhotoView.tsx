@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useParams } from "@tanstack/react-router";
 import { Card, CardContent, Skeleton, Box, Alert } from "@mui/material";
-import { Image } from "@mui/icons-material";
+import Image from "@mui/icons-material/Image";
 import { API_URL } from "@/config";
 import { BackgroundBox, CustomCardHeader } from "@/components";
 

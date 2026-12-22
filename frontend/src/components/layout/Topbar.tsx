@@ -20,18 +20,16 @@ import {
 import { enqueueSnackbar } from "notistack";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
-import {
-  ExpandMore,
-  AdminPanelSettingsOutlined,
-  Home,
-  Logout,
-  MonitorHeart,
-  NotificationsOutlined,
-  Public,
-  Science,
-  Settings,
-  SwapHoriz,
-} from "@mui/icons-material";
+import ExpandMore from "@mui/icons-material/ExpandMore";
+import AdminPanelSettingsOutlined from "@mui/icons-material/AdminPanelSettingsOutlined";
+import Home from "@mui/icons-material/Home";
+import Logout from "@mui/icons-material/Logout";
+import MonitorHeart from "@mui/icons-material/MonitorHeart";
+import NotificationsOutlined from "@mui/icons-material/NotificationsOutlined";
+import Public from "@mui/icons-material/Public";
+import Science from "@mui/icons-material/Science";
+import Settings from "@mui/icons-material/Settings";
+import SwapHoriz from "@mui/icons-material/SwapHoriz";
 import { useNavigate } from "@tanstack/react-router";
 import { useAuthUser, useSignIn, useSignOut } from "@/utils/AuthKitCompat";
 import { TopbarUserButton, UserAvatar } from "@/components";

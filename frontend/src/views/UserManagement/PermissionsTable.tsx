@@ -1,6 +1,6 @@
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { Card, CardContent, Grid } from "@mui/material";
-import { VerifiedUserOutlined } from "@mui/icons-material";
+import VerifiedUserOutlined from "@mui/icons-material/VerifiedUserOutlined";
 import { useGetSecurityScopes } from "@/service";
 import { CustomCardHeader } from "@/components";
 

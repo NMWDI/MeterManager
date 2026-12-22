@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Print } from "@mui/icons-material";
+import Print from "@mui/icons-material/Print";
 import {
   Alert,
   Button,

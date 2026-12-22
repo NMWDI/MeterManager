@@ -10,7 +10,8 @@ import {
   Typography,
 } from "@mui/material";
 import { alpha } from "@mui/material/styles";
-import { Check, DeleteOutline } from "@mui/icons-material";
+import Check from "@mui/icons-material/Check";
+import DeleteOutline from "@mui/icons-material/DeleteOutline";
 import { UserSessionSummary } from "@/interfaces";
 import {
   SessionDeviceIdentity,

@@ -1,5 +1,5 @@
 import { Dialog, DialogContent, IconButton, Box } from "@mui/material";
-import { Close } from "@mui/icons-material";
+import Close from "@mui/icons-material/Close";
 
 export const ImageDialog = ({
   open,

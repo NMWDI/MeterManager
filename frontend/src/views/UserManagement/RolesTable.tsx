@@ -9,7 +9,9 @@ import {
   InputAdornment,
   TextField,
 } from "@mui/material";
-import { Search, Add, AdminPanelSettingsOutlined } from "@mui/icons-material";
+import Search from "@mui/icons-material/Search";
+import Add from "@mui/icons-material/Add";
+import AdminPanelSettingsOutlined from "@mui/icons-material/AdminPanelSettingsOutlined";
 import { useNavigate } from "@tanstack/react-router";
 import { useGetRoles } from "@/service";
 import { Route } from "@/routes/manage/users";

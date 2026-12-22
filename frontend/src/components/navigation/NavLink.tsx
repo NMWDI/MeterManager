@@ -6,7 +6,7 @@ import {
   ListItemIcon,
   ListItemText,
 } from "@mui/material";
-import { TableView } from "@mui/icons-material";
+import TableView from "@mui/icons-material/TableView";
 import { Link } from "@tanstack/react-router";
 import { useIsActiveRoute } from "@/hooks";
 

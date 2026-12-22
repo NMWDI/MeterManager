@@ -10,7 +10,9 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { Search, Add, SpeedOutlined } from "@mui/icons-material";
+import Search from "@mui/icons-material/Search";
+import Add from "@mui/icons-material/Add";
+import SpeedOutlined from "@mui/icons-material/SpeedOutlined";
 import { useNavigate } from "@tanstack/react-router";
 import { useGetMeterTypeList } from "@/service";
 import { Route } from "@/routes/manage/parts/index";

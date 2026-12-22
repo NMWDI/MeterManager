@@ -3,7 +3,8 @@ import { useEffect } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { useAuthUser } from "@/utils/AuthKitCompat";
 import { Grid, Card, CardContent, Stack, Button } from "@mui/material";
-import { Save, Construction } from "@mui/icons-material";
+import Save from "@mui/icons-material/Save";
+import Construction from "@mui/icons-material/Construction";
 import {
   PatchActivityForm,
   PatchActivitySubmit,

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Box, Button, Grid, Typography, IconButton } from "@mui/material";
 import { UseQueryResult } from "react-query";
-import { Delete } from "@mui/icons-material";
+import Delete from "@mui/icons-material/Delete";
 import { useFieldArray, useWatch } from "react-hook-form";
 import { ObservedPropertyTypeLU } from "@/interfaces";
 import { useGetPropertyTypes } from "@/service";

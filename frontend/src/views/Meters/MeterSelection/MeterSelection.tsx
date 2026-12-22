@@ -12,7 +12,8 @@ import {
   ToggleButton,
   InputAdornment,
 } from "@mui/material";
-import { Search, SpeedOutlined } from "@mui/icons-material";
+import Search from "@mui/icons-material/Search";
+import SpeedOutlined from "@mui/icons-material/SpeedOutlined";
 import { MeterStatusNames } from "@/enums";
 import {
   CustomCardHeader,
