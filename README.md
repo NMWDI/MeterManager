@@ -62,3 +62,23 @@ AuthKit maintains its own keys.
 The first signed-in user inherits old browser-wide preferences. Existing personal
 settings stay with their original user. Run the migration tests with
 `node frontend/tests/storage.test.mjs` using Node 24.
+
+### Meter Manager releases
+
+The expanded sidebar displays the application version from `frontend/package.json`.
+Vite includes it at build time. The API has its own version.
+
+1. From `frontend/`, run `npm version patch --no-git-tag-version` for fixes.
+   Substitute `minor` for new features or `major` for breaking changes or the
+   first stable release. This updates both npm manifests.
+2. Add a release summary to `CHANGELOG.md`, run `npm run build` in `frontend/`,
+   and commit the changelog and both manifests together.
+3. Deploy through the existing `pre-production` and `production` branches.
+   Verify the version in the expanded sidebar after each deployment.
+4. After production succeeds, tag the exact deployed commit from the repository
+   root. Replace the example version and commit SHA with the release values.
+
+```sh
+git tag -a v0.3.0 DEPLOYED_COMMIT_SHA -m "Meter Manager v0.3.0"
+git push origin v0.3.0
+```

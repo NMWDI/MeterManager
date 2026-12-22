@@ -4,6 +4,7 @@ All notable changes to **Meter Manager** will be documented in this file.
 
 | Version   | Changes |
 |-----------|---------|
+| v0.3.0    | Added meter list PDF printing, map cache controls, known device removal, and the version in the expanded sidebar |
 | v0.2.0    | Parts-used report functional with PDF download |
 | v0.1.52   | Deploy chlorides for admin testing |
 | v0.1.51.1 | Increased frontend signout to 300 minutes |

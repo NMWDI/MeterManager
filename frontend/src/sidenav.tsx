@@ -1,3 +1,4 @@
+import { APP_VERSION } from "@/config";
 import { useSidebarPreference } from "@/hooks/useSidebarPreference";
 import { useEffect, useMemo, useState } from "react";
 import { useAuthUser } from "@/utils/AuthKitCompat";
@@ -402,6 +403,20 @@ export default function Sidenav({
               ) : null}
             </SidebarGroup>
           </SidebarContent>
+          <Typography
+            component="footer"
+            variant="caption"
+            color="text.secondary"
+            sx={{
+              flexShrink: 0,
+              borderTop: 1,
+              borderColor: "divider",
+              px: 2,
+              py: 1.25,
+            }}
+          >
+            Meter Manager v{APP_VERSION}
+          </Typography>
         </>
       )}
     </Sidebar>
