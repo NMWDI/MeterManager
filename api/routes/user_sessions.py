@@ -1,4 +1,5 @@
 from collections import defaultdict
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
@@ -9,7 +10,7 @@ from api.models.user import UserSessions, Users
 from api.schemas import user_sessions
 from api.security import get_current_user, get_session_identifier_from_token, oauth2_scheme
 from api.session import get_db
-from api.auth.session_tracking import mark_session_signed_out
+from api.auth.session_tracking import close_user_session, mark_session_signed_out
 
 user_sessions_router = APIRouter(tags=["Login"])
 
@@ -97,7 +98,8 @@ def list_user_sessions(
 
     grouped_sessions: dict[str, list[UserSessions]] = defaultdict(list)
     for session in sessions:
-        grouped_sessions[get_known_device_key(session)].append(session)
+        if not session.device_forgotten:
+            grouped_sessions[get_known_device_key(session)].append(session)
 
     known_devices: list[user_sessions.KnownDeviceSummary] = []
     for device_key, device_sessions in grouped_sessions.items():
@@ -139,6 +141,43 @@ def list_user_sessions(
         sessions=serialized_sessions,
         known_devices=known_devices,
     )
+
+
+@user_sessions_router.delete("/known-devices")
+def remove_known_device(
+    payload: user_sessions.RemoveKnownDeviceRequest,
+    db: Session = Depends(get_db),
+    current_user: Users = Depends(get_current_user),
+    token: str = Depends(oauth2_scheme),
+):
+    current_id = get_session_identifier_from_token(token)
+    if not current_id:
+        raise HTTPException(status_code=400, detail="Missing current session")
+
+    sessions = (
+        db.query(UserSessions)
+        .filter(
+            UserSessions.user_id == current_user.id,
+            UserSessions.device_forgotten.is_(False),
+        )
+        .all()
+    )
+    matches = [
+        session for session in sessions
+        if get_known_device_key(session) == payload.device_key
+    ]
+    if not matches:
+        raise HTTPException(status_code=404, detail="Device not found")
+    if any(session.session_identifier == current_id for session in matches):
+        raise HTTPException(status_code=400, detail="Cannot remove the current device")
+
+    now = datetime.now(UTC).replace(tzinfo=None)
+    for session in matches:
+        if session.is_active:
+            close_user_session(db, session, "forced_logout", now)
+        session.device_forgotten = True
+    db.commit()
+    return {"message": "Device removed"}
 
 
 @user_sessions_router.get(

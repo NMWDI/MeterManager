@@ -1,4 +1,20 @@
-import { Alert, Box, Skeleton, Stack, Typography } from "@mui/material";
+import { useState } from "react";
+import { useMutation, useQueryClient } from "react-query";
+import { enqueueSnackbar } from "notistack";
+import { useFetchWithAuth } from "@/hooks";
+import {
+  Button,
+  Dialog,
+  DialogTitle,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  Alert,
+  Box,
+  Skeleton,
+  Stack,
+  Typography,
+} from "@mui/material";
 import { alpha } from "@mui/material/styles";
 import { KnownDeviceSummary } from "@/interfaces";
 import {
@@ -8,7 +24,13 @@ import {
   getDeviceIcon,
 } from "./SessionShared";
 
-function KnownDeviceRow({ device }: { device: KnownDeviceSummary }) {
+function KnownDeviceRow({
+  device,
+  onRemove,
+}: {
+  device: KnownDeviceSummary;
+  onRemove: () => void;
+}) {
   const DeviceIcon = getDeviceIcon(device.device_type);
 
   return (
@@ -45,7 +67,17 @@ function KnownDeviceRow({ device }: { device: KnownDeviceSummary }) {
               label="Current device"
               variant="filled"
             />
-          ) : null}
+          ) : (
+            <Button
+              variant="outlined"
+              size="small"
+              color="error"
+              onClick={onRemove}
+              sx={{ flexShrink: 0 }}
+            >
+              Remove device
+            </Button>
+          )}
         </Stack>
 
         <Box
@@ -92,6 +124,29 @@ export function KnownDevicesSection({
   isError: boolean;
   knownDevices: KnownDeviceSummary[];
 }) {
+  const [selected, setSelected] = useState<KnownDeviceSummary | null>(null);
+  const fetchWithAuth = useFetchWithAuth();
+  const client = useQueryClient();
+  const remove = useMutation({
+    mutationFn: (deviceKey: string) =>
+      fetchWithAuth({
+        method: "DELETE",
+        route: "/known-devices",
+        body: { device_key: deviceKey },
+      }),
+    onSuccess: async () => {
+      setSelected(null);
+      enqueueSnackbar("Device removed.", { variant: "success" });
+      await client.invalidateQueries(["userSessions"]);
+    },
+    onError: () => {
+      enqueueSnackbar(
+        "Could not remove this device. Refresh Settings and try again.",
+        { variant: "error" },
+      );
+    },
+  });
+
   return (
     <>
       {isLoading ? (
@@ -108,10 +163,41 @@ export function KnownDevicesSection({
       ) : (
         <Stack spacing={1}>
           {knownDevices.map((device) => (
-            <KnownDeviceRow key={device.device_key} device={device} />
+            <KnownDeviceRow
+              key={device.device_key}
+              device={device}
+              onRemove={() => setSelected(device)}
+            />
           ))}
         </Stack>
       )}
+      <Dialog
+        open={!!selected}
+        onClose={() => !remove.isLoading && setSelected(null)}
+        aria-labelledby="remove-device-title"
+      >
+        <DialogTitle id="remove-device-title">Remove device?</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            Removing {selected?.device_label || "this device"} will sign out all
+            your sessions on it. Past sign-ins will remain in Session History.
+            The device will appear again if you sign in on it.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button disabled={remove.isLoading} onClick={() => setSelected(null)}>
+            Cancel
+          </Button>
+          <Button
+            variant="outlined"
+            color="error"
+            disabled={remove.isLoading || !selected}
+            onClick={() => selected && remove.mutate(selected.device_key)}
+          >
+            {remove.isLoading ? "Removing…" : "Remove device"}
+          </Button>
+        </DialogActions>
+      </Dialog>
     </>
   );
 }

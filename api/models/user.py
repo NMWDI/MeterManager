@@ -112,6 +112,9 @@ class UserSessions(Base):
     device_type: Mapped[Optional[str]] = mapped_column(String(100))
     browser: Mapped[Optional[str]] = mapped_column(String(100))
     operating_system: Mapped[Optional[str]] = mapped_column(String(100))
+    device_forgotten: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default="false"
+    )
     fingerprint_hash: Mapped[Optional[str]] = mapped_column(String(128), index=True)
     signed_in_at: Mapped[DateTime] = mapped_column(
         DateTime, nullable=False, server_default=func.now(), index=True

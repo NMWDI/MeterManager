@@ -28,6 +28,10 @@ class UserSessionSummary(ORMBase):
     is_current: bool
 
 
+class RemoveKnownDeviceRequest(ORMBase):
+    device_key: str
+
+
 class KnownDeviceSummary(ORMBase):
     device_key: str
     device_label: str | None = None
