@@ -5,6 +5,60 @@ revision=$1
 file=$2
 log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*"; }
 
+phase="Repository validation"
+phase_start=$SECONDS
+progress() {
+    log "$phase completed in $((SECONDS - phase_start))s"
+    phase=$1
+    phase_start=$SECONDS
+    log "Starting $phase"
+}
+
+resources() {
+    local available swap disk load
+    read -r available swap < <(awk '
+        /MemAvailable:/ { available=$2 }
+        /SwapTotal:/ { total=$2 }
+        /SwapFree:/ { free=$2 }
+        END { print int(available/1024), int((total-free)/1024) }
+    ' /proc/meminfo)
+    read -r load _ < /proc/loadavg
+    disk=$(df -h --output=avail . | awk 'NR==2 {print $1}')
+    log "RAM available ${available} MiB | Swap used ${swap} MiB | Load (1m) $load | Disk free $disk"
+    if (( available < 500 )); then
+        log "WARNING: Available RAM below 500 MiB"
+    fi
+}
+
+heartbeat_pid=
+heartbeat() {
+    # Stop the pending timer immediately when the build finishes.
+    local timer
+    trap 'kill "$timer" 2>/dev/null || true; exit 0' TERM
+    while kill -0 "$$" 2>/dev/null; do
+        sleep 30 &
+        timer=$!
+        wait "$timer"
+        log "BUILD ACTIVE | Elapsed $((SECONDS - phase_start))s"
+        resources
+    done
+}
+
+stop_heartbeat() {
+    if [[ -n $heartbeat_pid ]]; then
+        kill "$heartbeat_pid" 2>/dev/null || true
+        wait "$heartbeat_pid" || true
+        heartbeat_pid=
+    fi
+}
+
+report_failure() {
+    log "Deployment failed during $phase after ${SECONDS}s (status $1)"
+    resources || true
+}
+
+trap 'report_failure "$?"' EXIT
+log "Starting $phase"
 git merge-base --is-ancestor HEAD "$revision" || { log "Cannot fast-forward HEAD"; exit 1; }
 git diff --quiet HEAD -- "$file" || { log "Local changes in $file"; exit 1; }
 stage=$(mktemp -d)
@@ -37,8 +91,9 @@ ready() {
 finish() {
     local status=$? image
     set +e
+    stop_heartbeat
     if (( status != 0 )); then
-        log "Deployment failed after ${SECONDS}s (status $status)"
+        report_failure "$status"
         timeout 10 "${current[@]}" ps -a
         if $replacing; then
             timeout 10 "${current[@]}" logs --timestamps --tail 50 api frontend
@@ -61,17 +116,21 @@ finish() {
             fi
         fi
     fi
+    log "Cleaning up deployment staging directory"
     rm -rf -- "$stage"
+    if (( status == 0 )); then log "Deployed $revision in ${SECONDS}s"; fi
     exit "$status"
 }
 trap finish EXIT
 
+progress "VM resource inspection"
 log "Preparing $revision with $file"
 log "Available CPUs: $(nproc)"
 uptime
 free -h
 df -h . "$stage"
 timeout 15 docker system df || true
+progress "Deployment staging"
 git archive "$revision" -- api frontend "$file" | tar -x -C "$stage"
 # Keep local Vite environment inputs, including .env.production.
 for env in frontend/.env*; do
@@ -86,8 +145,10 @@ services:
     build:
       context: $stage/frontend
 YAML
+progress "Compose validation"
 "${candidate[@]}" config -q
 "${current[@]}" ps -a
+progress "Rollback image preparation"
 images=$("${current[@]}" config --images)
 for service in api frontend; do
     image=$(grep -E "[-_]${service}(:latest)?$" <<<"$images")
@@ -102,20 +163,23 @@ for service in api frontend; do
     previous[$image]=$id
 done
 
-log "Building both images"
-start=$SECONDS
-if ! DOCKER_BUILDKIT=1 BUILDKIT_PROGRESS=plain "${candidate[@]}" build; then
-    log "Build failed after $((SECONDS-start))s"
-    exit 1
-fi
-log "Build completed in $((SECONDS-start))s"
+progress "Docker image build"
+# Never let monitoring or its child processes inherit the deployment lock.
+heartbeat 9>&- &
+heartbeat_pid=$!
+DOCKER_BUILDKIT=1 BUILDKIT_PROGRESS=plain "${candidate[@]}" build
+stop_heartbeat
+progress "Replacement time budget check"
 # Leave time within the SSH command budget for readiness and recovery.
 (( SECONDS < 23 * 60 )) || { log "Insufficient time left for safe replacement"; exit 1; }
+progress "Container replacement"
 replacing=true
 timeout 90 "${candidate[@]}" up -d --no-build
 "${candidate[@]}" ps -a
+progress "API and frontend readiness checks"
 ready
+progress "Git fast-forward"
 # Keep the original checkout (including the legacy API bind mount) until verified.
 git merge --ff-only "$revision"
 replacing=false
-log "Deployed $revision in ${SECONDS}s"
+log "$phase completed in $((SECONDS - phase_start))s"

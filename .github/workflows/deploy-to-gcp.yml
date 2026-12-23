@@ -40,6 +40,9 @@ jobs:
           echo -n "CI key fingerprint: "
           ssh-keygen -yf key.pem | ssh-keygen -lf -
 
+      - name: Announce SSH connection
+        run: echo "$(date -u +%FT%TZ) Connecting to GCP VM"
+
       # Use a single SSH step; choose the key by branch
       - name: Deploy to VM via SSH
         uses: appleboy/ssh-action@v1.0.3
@@ -50,13 +53,29 @@ jobs:
           command_timeout: 30m
           script: |
             set -e
-            cd ${{ secrets.DEPLOYMENT_PATH }}
-
+            log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*"; }
+            log "SSH connected, remote shell started"
+            started=$(date +%s)
+            step() {
+              phase=$1
+              log "$phase (elapsed $(($(date +%s) - started))s)"
+            }
+            trap 'rc=$?; if [ "$rc" -ne 0 ]; then log "FAILED during $phase after $(($(date +%s) - started))s (status $rc)"; fi' EXIT
+            step "Entering deployment directory"
+            cd "${{ secrets.DEPLOYMENT_PATH }}"
+            step "Acquiring deployment lock"
             exec 9>.git/deployment.lock
-            flock -n 9 || { echo "Another deployment holds the VM lock"; exit 1; }
+            flock -n 9 || { log "Another deployment holds the VM lock"; exit 1; }
+            log "Deployment lock acquired"
             branch="${{ github.ref_name }}"
+            step "Fetching Git changes"
             git fetch origin --prune
+            log "Git fetch completed"
+            step "Checking out $branch"
             git checkout "$branch"
+            step "Resolving origin/$branch"
             revision=$(git rev-parse "origin/$branch")
+            step "Loading deployment script for $revision"
             script=$(git show "$revision:scripts/deploy.sh")
-            bash -c "$script" deploy "$revision" "${{ env.COMPOSE_FILE }}"
+            step "Starting deployment script"
+            exec bash -c "$script" deploy "$revision" "${{ env.COMPOSE_FILE }}"
