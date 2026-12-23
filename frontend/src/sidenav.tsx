@@ -413,7 +413,7 @@ export default function Sidenav({
               py: 1.25,
             }}
           >
-            Meter Manager v{APP_VERSION}
+            v{APP_VERSION}
           </Typography>
         </>
       )}
