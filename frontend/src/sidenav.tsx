@@ -12,7 +12,7 @@ import {
   useTheme,
 } from "@mui/material";
 import { SvgIconProps } from "@mui/material/SvgIcon";
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
 import AssessmentOutlined from "@mui/icons-material/AssessmentOutlined";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
@@ -35,7 +35,8 @@ import {
 } from "@/components/ui/sidebar";
 
 type NavButtonProps = {
-  route?: string;
+  route: string;
+  active?: boolean;
   label: string;
   icon?: React.ComponentType<SvgIconProps>;
   badgeContent?: number;
@@ -48,6 +49,7 @@ type NavButtonProps = {
 
 function SidebarNavButton({
   route,
+  active: activeOverride,
   label,
   icon: Icon,
   badgeContent,
@@ -57,14 +59,17 @@ function SidebarNavButton({
   onClick,
   trailing,
 }: NavButtonProps) {
-  const active = route ? useIsActiveRoute(route) : false;
+  const matchesRoute = useIsActiveRoute(route);
+  const active = activeOverride ?? matchesRoute;
   const iconNode = Icon ? (
     <Icon fontSize="small" />
   ) : (
     <TableView fontSize="small" />
   );
   const content = (
-    <Button variant="ghost"
+    <Button
+      variant="ghost"
+      aria-current={active ? "page" : undefined}
       onClick={onClick}
       disabled={disabled}
       sx={{
@@ -138,16 +143,19 @@ function SidebarNavButton({
 
 function ReportsSidebarButton({
   open,
-  setOpen,
+  active,
+  onToggle,
 }: {
   open: boolean;
-  setOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  active: boolean;
+  onToggle: () => void;
 }) {
   return (
     <SidebarNavButton
       label="Reports"
       route="/reports"
-      onClick={() => setOpen((prev) => !prev)}
+      active={active}
+      onClick={onToggle}
       trailing={
         <Box
           sx={{
@@ -228,7 +236,12 @@ export default function Sidenav({
     () => [
       ...navConfig.filter((item) => !item.role),
       ...navConfig.filter((item) => item.role === "Technician" && !item.parent),
-      ...navConfig.filter((item) => item.parent === "reports"),
+      {
+        path: "/reports",
+        label: "Reports",
+        icon: AssessmentOutlined,
+        role: "Technician",
+      },
       ...navConfig.filter((item) => item.role === "Admin"),
     ],
     [],
@@ -242,6 +255,20 @@ export default function Sidenav({
   };
 
   const isCollapsedDesktop = isDesktop && !open;
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname.replace(/\/+$/, ""),
+  });
+  const onReport = navConfig.some(
+    (item) => item.parent === "reports" && item.path === pathname,
+  );
+  const onReportsOverview = pathname === "/reports";
+
+  // Reveal the active report without overwriting the user's saved preference.
+  const [reportsDismissed, setReportsDismissed] = useState(false);
+  useEffect(() => {
+    setReportsDismissed(false);
+  }, [pathname, open, userId]);
+  const reportsExpanded = onReport ? !reportsDismissed : openReportsMenu;
 
   return (
     <Sidebar
@@ -293,6 +320,11 @@ export default function Sidenav({
                     label={item.label}
                     icon={item.icon}
                     collapsed
+                    active={
+                      item.path === "/reports"
+                        ? onReportsOverview || onReport
+                        : undefined
+                    }
                     badgeContent={
                       item.path === "/workorders" ? workOrderCount : undefined
                     }
@@ -311,7 +343,8 @@ export default function Sidenav({
               height: TOPBAR_HEIGHT,
             }}
           >
-            <Button variant="ghost"
+            <Button
+              variant="ghost"
               onClick={() => handleNavigate("/")}
               sx={{
                 display: "flex",
@@ -362,10 +395,14 @@ export default function Sidenav({
                       />
                     ))}
                   <ReportsSidebarButton
-                    open={openReportsMenu}
-                    setOpen={setOpenReportsMenu}
+                    open={reportsExpanded}
+                    active={onReportsOverview || (onReport && !reportsExpanded)}
+                    onToggle={() => {
+                      setReportsDismissed(reportsExpanded);
+                      setOpenReportsMenu(!reportsExpanded);
+                    }}
                   />
-                  <Collapse in={openReportsMenu} timeout="auto" unmountOnExit>
+                  <Collapse in={reportsExpanded} timeout="auto" unmountOnExit>
                     <SidebarMenuSub>
                       {navConfig
                         .filter((item) => item.parent === "reports")
@@ -375,6 +412,7 @@ export default function Sidenav({
                             route={item.path}
                             label={item.label}
                             icon={item.icon}
+                            active={reportsExpanded && item.path === pathname}
                             subItem
                             onClick={() => handleNavigate(item.path)}
                           />
