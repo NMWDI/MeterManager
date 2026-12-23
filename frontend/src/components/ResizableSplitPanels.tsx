@@ -52,6 +52,7 @@ export const ResizableSplitPanels = ({
 
   useEffect(() => {
     if (!isDesktop) {
+      resizeStateRef.current = null;
       return undefined;
     }
 
@@ -101,7 +102,16 @@ export const ResizableSplitPanels = ({
 
   if (!isDesktop) {
     return (
-      <Box sx={{ display: "grid", gap: 2, mt: compact ? 0 : "1rem" }}>
+      <Box
+        sx={{
+          display: "grid",
+          // Wide tables must scroll inside the card, not widen the column.
+          gridTemplateColumns: "minmax(0, 1fr)",
+          minWidth: 0,
+          gap: 2,
+          mt: compact ? 0 : "1rem",
+        }}
+      >
         <Box>{left}</Box>
         <Box>{right}</Box>
       </Box>
