@@ -1,3 +1,4 @@
+import { WidthHandle } from "./ResizeContext";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { Box, useMediaQuery, useTheme } from "@mui/material";
 import { alpha } from "@mui/material/styles";
@@ -107,6 +108,51 @@ export const ResizableSplitPanels = ({
     );
   }
 
+  const handle = (
+    <Box
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="Resize panels"
+      onMouseDown={handleResizeStart}
+      title={compact ? "Drag to resize or double-click to reset" : undefined}
+      onDoubleClick={
+        compact
+          ? () => {
+              setUncontrolledLeftWidth(defaultLeftWidth);
+              onLeftWidthChange?.(defaultLeftWidth);
+            }
+          : undefined
+      }
+      sx={{
+        position: compact ? "absolute" : "relative",
+        top: 0,
+        right: 0,
+        bottom: 0,
+        zIndex: compact ? 2 : 1,
+        width: compact ? 10 : 16,
+        mx: compact ? 0 : 0.5,
+        flexShrink: 0,
+        cursor: "col-resize",
+        touchAction: "none",
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          top: 0,
+          bottom: 0,
+          left: compact ? "100%" : "50%",
+          width: 2,
+          transform: compact ? "translateX(-100%)" : "translateX(-50%)",
+          borderRadius: 999,
+          backgroundColor: alpha(theme.palette.text.primary, 0.12),
+          transition: "background-color 150ms ease, width 150ms ease",
+        },
+        "&:hover::before": {
+          width: 4,
+          backgroundColor: alpha(theme.palette.primary.main, 0.35),
+        },
+      }}
+    />
+  );
   return (
     <Box
       ref={containerRef}
@@ -118,13 +164,14 @@ export const ResizableSplitPanels = ({
         minWidth: 0,
       }}
     >
-      {/* Include the gutter in the Grid column share. Grouping the divider
-          with the left panel lets it follow that panel's natural height. */}
+      {/* Include the gutter in the Grid column share. */}
       <Box
         sx={
           compact
             ? {
                 display: "flex",
+                pr: 2,
+                boxSizing: "border-box",
                 alignSelf: matchLeftHeight ? "flex-start" : "stretch",
                 width: `calc(${leftWidth}% + ${theme.spacing((2 * leftWidth) / 100)})`,
                 minWidth: 0,
@@ -139,49 +186,11 @@ export const ResizableSplitPanels = ({
               : { width: `${leftWidth}%`, minWidth: 0, pr: 1 }
           }
         >
-          {left}
+          <WidthHandle.Provider value={compact ? handle : null}>
+            {left}
+          </WidthHandle.Provider>
         </Box>
-        <Box
-          role="separator"
-          aria-orientation="vertical"
-          aria-label="Resize panels"
-          onMouseDown={handleResizeStart}
-          title={
-            compact ? "Drag to resize or double-click to reset" : undefined
-          }
-          onDoubleClick={
-            compact
-              ? () => {
-                  setUncontrolledLeftWidth(defaultLeftWidth);
-                  onLeftWidthChange?.(defaultLeftWidth);
-                }
-              : undefined
-          }
-          sx={{
-            position: "relative",
-            width: compact ? theme.spacing(2) : 16,
-            mx: compact ? 0 : 0.5,
-            flexShrink: 0,
-            cursor: "col-resize",
-            touchAction: "none",
-            "&::before": {
-              content: '""',
-              position: "absolute",
-              top: 0,
-              bottom: 0,
-              left: "50%",
-              width: 2,
-              transform: "translateX(-50%)",
-              borderRadius: 999,
-              backgroundColor: alpha(theme.palette.text.primary, 0.12),
-              transition: "background-color 150ms ease, width 150ms ease",
-            },
-            "&:hover::before": {
-              width: 4,
-              backgroundColor: alpha(theme.palette.primary.main, 0.35),
-            },
-          }}
-        />
+        {!compact && handle}
       </Box>
       <Box sx={{ flex: 1, minWidth: 0, pl: compact ? 0 : 1 }}>{right}</Box>
     </Box>

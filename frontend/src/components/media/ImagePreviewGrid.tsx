@@ -1,5 +1,6 @@
+import { IconButton } from "@/components/ui/button";
 import { memo } from "react";
-import { Box, IconButton } from "@mui/material";
+import { Box} from "@mui/material";
 import Close from "@mui/icons-material/Close";
 
 export const ImagePreviewGrid = memo(
@@ -40,7 +41,8 @@ export const ImagePreviewGrid = memo(
               />
               {onRemove && (
                 <IconButton
-                  size="small"
+                  aria-label="Remove image"
+                  size="sm"
                   onClick={() => onRemove(i)}
                   sx={{
                     position: "absolute",

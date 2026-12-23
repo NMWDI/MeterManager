@@ -1,9 +1,10 @@
+import { Button } from "@/components/ui/button";
+import { ResizableCard } from "@/components/ResizableCard";
+import { ResizableTableContainer } from "@/components/ResizableTableContainer";
 import { useMemo } from "react";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import {
   Box,
-  Button,
-  Card,
   CardContent,
   Grid,
   InputAdornment,
@@ -91,7 +92,7 @@ export const ServiceAccountsTable = ({
   ];
 
   return (
-    <Card>
+    <ResizableCard>
       <CustomCardHeader
         title={<ManageBreadcrumbTitle current="Service Accounts" />}
         icon={ManageAccounts}
@@ -145,56 +146,60 @@ export const ServiceAccountsTable = ({
           </Grid>
         </Grid>
         <Box sx={{ mt: 2 }}>
-          <DataGrid
-            sx={{ height: 360, border: "none" }}
-            rows={filteredRows}
-            pagination
-            paginationModel={{
-              page: search.sa_page,
-              pageSize: search.sa_pageSize,
-            }}
-            onPaginationModelChange={(model) =>
-              setSearch((prev) => ({
-                ...prev,
-                sa_pageSize: model.pageSize,
-                sa_page:
-                  model.pageSize !== prev.sa_pageSize ? 0 : model.page,
-              }))
-            }
-            pageSizeOptions={[10, 25, 50]}
-            rowSelectionModel={
-              search.service_account_id ? [search.service_account_id] : []
-            }
-            loading={serviceAccounts.isLoading}
-            columns={cols}
-            disableColumnMenu
-            disableColumnFilter
-            onRowClick={(r) => {
-              if (search.service_account_id === r.row.id) {
-                onCreateServiceAccount();
-                return;
+          <ResizableTableContainer
+            section="service-accounts"
+            defaultHeight={360}
+          >
+            <DataGrid
+              sx={{ height: "100%", border: "none" }}
+              rows={filteredRows}
+              pagination
+              paginationModel={{
+                page: search.sa_page,
+                pageSize: search.sa_pageSize,
+              }}
+              onPaginationModelChange={(model) =>
+                setSearch((prev) => ({
+                  ...prev,
+                  sa_pageSize: model.pageSize,
+                  sa_page: model.pageSize !== prev.sa_pageSize ? 0 : model.page,
+                }))
               }
+              pageSizeOptions={[10, 25, 50]}
+              rowSelectionModel={
+                search.service_account_id ? [search.service_account_id] : []
+              }
+              loading={serviceAccounts.isLoading}
+              columns={cols}
+              disableColumnMenu
+              disableColumnFilter
+              onRowClick={(r) => {
+                if (search.service_account_id === r.row.id) {
+                  onCreateServiceAccount();
+                  return;
+                }
 
-              onSelectServiceAccount(r.row.id);
-            }}
-            slots={{ footer: GridFooterWithButton }}
-            slotProps={{
-              footer: {
-                button: (
-                  <Button
-                    variant="contained"
-                    size="small"
-                    onClick={onCreateServiceAccount}
-                  >
-                    <Add fontSize="small" sx={{ mr: 0.5 }} />
-                    Create
-                  </Button>
-                ),
-              },
-            }}
-          />
+                onSelectServiceAccount(r.row.id);
+              }}
+              slots={{ footer: GridFooterWithButton }}
+              slotProps={{
+                footer: {
+                  button: (
+                    <Button
+                      variant="default"
+                      size="sm"
+                      onClick={onCreateServiceAccount}
+                    >
+                      <Add fontSize="small" sx={{ mr: 0.5 }} />
+                      Create
+                    </Button>
+                  ),
+                },
+              }}
+            />
+          </ResizableTableContainer>
         </Box>
       </CardContent>
-    </Card>
+    </ResizableCard>
   );
 };

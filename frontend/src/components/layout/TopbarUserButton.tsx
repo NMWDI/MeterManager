@@ -1,4 +1,5 @@
-import { ButtonProps, IconButton } from "@mui/material";
+import { ButtonProps, IconButton } from "@/components/ui/button";
+
 import { getRoleColor } from "@/utils";
 import { UserAvatar } from "@/components/media/UserAvatar";
 
@@ -16,7 +17,8 @@ export const TopbarUserButton = ({
 
   return (
     <IconButton
-      size="small"
+      aria-label="User menu"
+      size="sm"
       color={buttonColor}
       sx={{
         ...buttonProps.sx,

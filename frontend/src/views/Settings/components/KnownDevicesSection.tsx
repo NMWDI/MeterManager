@@ -1,9 +1,9 @@
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "react-query";
 import { enqueueSnackbar } from "notistack";
 import { useFetchWithAuth } from "@/hooks";
 import {
-  Button,
   Dialog,
   DialogTitle,
   DialogActions,
@@ -69,8 +69,8 @@ function KnownDeviceRow({
             />
           ) : (
             <Button
-              variant="outlined"
-              size="small"
+              variant="outline"
+              size="sm"
               color="error"
               onClick={onRemove}
               sx={{ flexShrink: 0 }}
@@ -185,11 +185,11 @@ export function KnownDevicesSection({
           </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button disabled={remove.isLoading} onClick={() => setSelected(null)}>
+          <Button variant="ghost" disabled={remove.isLoading} onClick={() => setSelected(null)}>
             Cancel
           </Button>
           <Button
-            variant="outlined"
+            variant="outline"
             color="error"
             disabled={remove.isLoading || !selected}
             onClick={() => selected && remove.mutate(selected.device_key)}

@@ -1,10 +1,10 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import {
   DialogActions,
   DialogContent,
   DialogTitle,
   TextField,
-  Button,
   MenuItem,
   Select,
   FormControl,
@@ -190,13 +190,13 @@ export const CreateModal = ({
           py: 2,
         }}
       >
-        <Button onClick={onClose} variant="text">
+        <Button onClick={onClose} variant="ghost">
           Cancel
         </Button>
         <Button
           onClick={onMeasurementSubmitted}
           type="submit"
-          variant="contained"
+          variant="default"
           color="success"
           sx={{
             flexShrink: 0,

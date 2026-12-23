@@ -1,3 +1,4 @@
+import { Button, IconButton } from "@/components/ui/button";
 import {
   Controller,
   useWatch,
@@ -7,8 +8,6 @@ import {
 import {
   Alert,
   Box,
-  Button,
-  IconButton,
   InputAdornment,
   LinearProgress,
   Stack,
@@ -128,11 +127,11 @@ export function SecuritySection({
                   endAdornment: (
                     <InputAdornment position="end">
                       <IconButton
-                        size="small"
+                        aria-label="Toggle current password visibility"
+                        size="sm"
                         onClick={() =>
                           setShowCurrentPassword((current) => !current)
                         }
-                        edge="end"
                       >
                         {showCurrentPassword ? (
                           <VisibilityOff />
@@ -169,11 +168,11 @@ export function SecuritySection({
                     endAdornment: (
                       <InputAdornment position="end">
                         <IconButton
-                          size="small"
+                          aria-label="Toggle new password visibility"
+                          size="sm"
                           onClick={() =>
                             setShowNewPassword((current) => !current)
                           }
-                          edge="end"
                         >
                           {showNewPassword ? <VisibilityOff /> : <Visibility />}
                         </IconButton>
@@ -237,11 +236,11 @@ export function SecuritySection({
                   endAdornment: (
                     <InputAdornment position="end">
                       <IconButton
-                        size="small"
+                        aria-label="Toggle confirmation password visibility"
+                        size="sm"
                         onClick={() =>
                           setShowConfirmPassword((current) => !current)
                         }
-                        edge="end"
                       >
                         {showConfirmPassword ? (
                           <VisibilityOff />
@@ -258,8 +257,8 @@ export function SecuritySection({
           <Box>
             <Button
               type="submit"
-              variant="contained"
-              size="small"
+              variant="default"
+              size="sm"
               disabled={isSavingPassword}
             >
               Update password

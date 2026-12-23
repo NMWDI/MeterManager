@@ -1,6 +1,6 @@
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import {
-  Button,
   Dialog,
   DialogActions,
   DialogContent,
@@ -108,9 +108,9 @@ export const Create = ({
           py: 2,
         }}
       >
-        <Button onClick={handleCancel}>Cancel</Button>
+        <Button variant="ghost" onClick={handleCancel}>Cancel</Button>
         <Button
-          variant="contained"
+          variant="default"
           color="success"
           onClick={handleSubmit}
           disabled={!canSave}

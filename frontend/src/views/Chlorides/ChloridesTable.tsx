@@ -1,5 +1,6 @@
+import { Button } from "@/components/ui/button";
 import { useMemo } from "react";
-import { Box, Button, CircularProgress, Typography } from "@mui/material";
+import { Box, CircularProgress, Typography } from "@mui/material";
 import { DataGrid, GridPagination, GridColDef } from "@mui/x-data-grid";
 import Add from "@mui/icons-material/Add";
 import dayjs, { Dayjs } from "dayjs";
@@ -148,8 +149,8 @@ const Footer = ({
       <Box sx={{ my: "auto" }}>
         {isRegionSelected && isAuthenticated() ? (
           <Button
-            variant="contained"
-            size="small"
+            variant="default"
+            size="sm"
             onClick={onOpenModal}
             disabled={isLoading}
             sx={{ flexShrink: 0, width: { xs: "100%", sm: "auto" }, ml: 1.5 }}

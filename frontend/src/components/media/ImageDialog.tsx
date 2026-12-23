@@ -1,4 +1,5 @@
-import { Dialog, DialogContent, IconButton, Box } from "@mui/material";
+import { IconButton } from "@/components/ui/button";
+import { Dialog, DialogContent, Box } from "@mui/material";
 import Close from "@mui/icons-material/Close";
 
 export const ImageDialog = ({
@@ -14,6 +15,7 @@ export const ImageDialog = ({
     <Dialog open={open} onClose={onClose} maxWidth="lg">
       <DialogContent sx={{ p: 0, position: "relative" }}>
         <IconButton
+          aria-label="Close image"
           onClick={onClose}
           sx={{
             position: "absolute",

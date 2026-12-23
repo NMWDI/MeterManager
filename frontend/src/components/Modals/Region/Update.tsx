@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import {
   Dialog,
@@ -5,7 +6,6 @@ import {
   DialogContent,
   DialogTitle,
   TextField,
-  Button,
   MenuItem,
   Select,
   FormControl,
@@ -262,7 +262,7 @@ export const UpdateModal = ({
       >
         <Button
           type="button"
-          variant="outlined"
+          variant="outline"
           color="error"
           onClick={onDeleteMeasurement}
           startIcon={<Delete fontSize="small" />}
@@ -272,7 +272,7 @@ export const UpdateModal = ({
 
         <Button
           type="submit"
-          variant="contained"
+          variant="default"
           color="success"
           onClick={onSubmitUpdate}
           disabled={!canSave}

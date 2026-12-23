@@ -1,3 +1,4 @@
+import { Button, IconButton } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Control, Resolver, useForm, useWatch } from "react-hook-form";
 import {
@@ -6,11 +7,9 @@ import {
   AccordionSummary,
   Alert,
   Box,
-  Button,
   Card,
   CardContent,
   Grid,
-  IconButton,
   InputAdornment,
   LinearProgress,
   Stack,
@@ -136,18 +135,18 @@ const SetNewPasswordAccordion = ({
                   endAdornment: (
                     <InputAdornment position="end">
                       <IconButton
-                        size="small"
+                        aria-label="Toggle password visibility"
+                        size="sm"
                         onClick={() => setShowPassword((current) => !current)}
-                        edge="end"
                         sx={{ mr: 1 }}
                       >
                         {showPassword ? <VisibilityOff /> : <Visibility />}
                       </IconButton>
                       <IconButton
-                        size="small"
+                        aria-label="Copy password"
+                        size="sm"
                         onClick={handleCopyPassword}
                         disabled={!password}
-                        edge="end"
                       >
                         <ContentCopy />
                       </IconButton>
@@ -193,7 +192,7 @@ const SetNewPasswordAccordion = ({
             <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
               <Button
                 color="primary"
-                variant="outlined"
+                variant="outline"
                 onClick={handleGeneratePassword}
                 disabled={isGeneratingPassword}
               >
@@ -203,7 +202,7 @@ const SetNewPasswordAccordion = ({
               </Button>
               <Button
                 color="primary"
-                variant="contained"
+                variant="default"
                 onClick={handleSubmit}
               >
                 <LockReset sx={{ fontSize: "1.2rem" }} />
@@ -456,7 +455,7 @@ export const UserDetailsCard = ({
           ) : userAddMode ? (
             <Button
               color="success"
-              variant="contained"
+              variant="default"
               onClick={handleSubmit(onCreateUser, onErr)}
             >
               <Save sx={{ fontSize: "1.2rem" }} />
@@ -465,7 +464,7 @@ export const UserDetailsCard = ({
           ) : (
             <Button
               color="success"
-              variant="contained"
+              variant="default"
               onClick={handleSubmit(onSaveChanges, onErr)}
             >
               <SaveAs sx={{ fontSize: "1.2rem" }} />

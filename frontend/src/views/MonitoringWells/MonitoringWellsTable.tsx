@@ -1,7 +1,7 @@
+import { Button } from "@/components/ui/button";
 import { useMemo } from "react";
 import {
   Box,
-  Button,
   CircularProgress,
   Tooltip,
   Typography,
@@ -159,8 +159,8 @@ const Footer = ({
           >
             <span>
               <Button
-                variant="contained"
-                size="small"
+                variant="default"
+                size="sm"
                 onClick={onOpenModal}
                 disabled={isPlugged || isLoading}
                 sx={{

@@ -1,8 +1,9 @@
+import { Button } from "@/components/ui/button";
 import { OseSharingNotice } from "@/views/OseSharingNotice";
 import { useEffect } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { useAuthUser } from "@/utils/AuthKitCompat";
-import { Grid, Card, CardContent, Stack, Button } from "@mui/material";
+import { Grid, Card, CardContent, Stack} from "@mui/material";
 import Save from "@mui/icons-material/Save";
 import Construction from "@mui/icons-material/Construction";
 import {
@@ -193,7 +194,7 @@ export const SelectedActivityDetails = ({
             <Stack direction="row" gap={2} alignItems="center" flexWrap="wrap">
               <Button
                 color="success"
-                variant="contained"
+                variant="default"
                 onClick={handleSubmit(onSaveChanges)}
                 disabled={!hasAdminScope}
               >
@@ -201,7 +202,7 @@ export const SelectedActivityDetails = ({
                 &nbsp; Save Changes
               </Button>
               <Button
-                variant="contained"
+                variant="default"
                 onClick={handleDelete}
                 disabled={!hasAdminScope}
               >

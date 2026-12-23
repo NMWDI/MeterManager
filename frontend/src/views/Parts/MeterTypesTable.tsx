@@ -1,8 +1,9 @@
+import { Button } from "@/components/ui/button";
+import { ResizableCard } from "@/components/ResizableCard";
+import { ResizableTableContainer } from "@/components/ResizableTableContainer";
 import { useMemo } from "react";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import {
-  Button,
-  Card,
   CardContent,
   Grid,
   InputAdornment,
@@ -79,7 +80,7 @@ export const MeterTypesTable = ({
   }, [meterTypes.data, search.meter_type_q, search.meter_type_in_use]);
 
   return (
-    <Card>
+    <ResizableCard>
       <CustomCardHeader title="Meter Types" icon={SpeedOutlined} />
       <CardContent>
         <Grid container spacing={2}>
@@ -142,67 +143,72 @@ export const MeterTypesTable = ({
           </Grid>
         </Grid>
         <Grid item xs={12}>
-          <DataGrid
-            sx={{ height: 550, border: "none" }}
-            rows={filteredRows ?? []}
-            pagination
-            paginationModel={{
-              page: search.mt_page,
-              pageSize: search.mt_pageSize,
-            }}
-            onPaginationModelChange={(model) =>
-              setSearch((prev) => ({
-                ...prev,
-                mt_pageSize: model.pageSize,
-                mt_page: model.pageSize !== prev.mt_pageSize ? 0 : model.page,
-              }))
-            }
-            pageSizeOptions={[10, 25, 50, 100]}
-            rowSelectionModel={
-              search.meter_type_id ? [search.meter_type_id] : []
-            }
-            loading={meterTypes.isLoading}
-            columns={cols}
-            disableColumnMenu
-            onRowClick={(selectedRow) => {
-              if (search.meter_type_id === selectedRow.row.id) {
-                onCreateMeterType();
-                return;
+          <ResizableTableContainer section="meter-types">
+            <DataGrid
+              sx={{ height: "100%", border: "none" }}
+              rows={filteredRows ?? []}
+              pagination
+              paginationModel={{
+                page: search.mt_page,
+                pageSize: search.mt_pageSize,
+              }}
+              onPaginationModelChange={(model) =>
+                setSearch((prev) => ({
+                  ...prev,
+                  mt_pageSize: model.pageSize,
+                  mt_page: model.pageSize !== prev.mt_pageSize ? 0 : model.page,
+                }))
               }
+              pageSizeOptions={[10, 25, 50, 100]}
+              rowSelectionModel={
+                search.meter_type_id ? [search.meter_type_id] : []
+              }
+              loading={meterTypes.isLoading}
+              columns={cols}
+              disableColumnMenu
+              onRowClick={(selectedRow) => {
+                if (search.meter_type_id === selectedRow.row.id) {
+                  onCreateMeterType();
+                  return;
+                }
 
-              onSelectMeterType(selectedRow.row.id);
-            }}
-            slots={{ footer: GridFooterWithButton }}
-            slotProps={{
-              footer: {
-                button: (
-                  <Stack
-                    direction={{ xs: "column", sm: "row" }}
-                    spacing={1}
-                    sx={{
-                      ml: { xs: 0, sm: 1 },
-                      mt: { xs: 1, sm: 0 },
-                      width: "100%",
-                    }}
-                    alignItems={{ xs: "stretch", sm: "center" }}
-                  >
-                    <Button
-                      variant="contained"
-                      size="small"
-                      onClick={onCreateMeterType}
-                      sx={{ flexShrink: 0, width: { xs: "100%", sm: "auto" } }}
+                onSelectMeterType(selectedRow.row.id);
+              }}
+              slots={{ footer: GridFooterWithButton }}
+              slotProps={{
+                footer: {
+                  button: (
+                    <Stack
+                      direction={{ xs: "column", sm: "row" }}
+                      spacing={1}
+                      sx={{
+                        ml: { xs: 0, sm: 1 },
+                        mt: { xs: 1, sm: 0 },
+                        width: "100%",
+                      }}
+                      alignItems={{ xs: "stretch", sm: "center" }}
                     >
-                      <Add fontSize="small" sx={{ mr: 0.5 }} />
-                      Create
-                    </Button>
-                  </Stack>
-                ),
-              },
-            }}
-            disableColumnFilter
-          />
+                      <Button
+                        variant="default"
+                        size="sm"
+                        onClick={onCreateMeterType}
+                        sx={{
+                          flexShrink: 0,
+                          width: { xs: "100%", sm: "auto" },
+                        }}
+                      >
+                        <Add fontSize="small" sx={{ mr: 0.5 }} />
+                        Create
+                      </Button>
+                    </Stack>
+                  ),
+                },
+              }}
+              disableColumnFilter
+            />
+          </ResizableTableContainer>
         </Grid>
       </CardContent>
-    </Card>
+    </ResizableCard>
   );
 };

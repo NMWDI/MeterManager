@@ -1,10 +1,10 @@
+import { Button } from "@/components/ui/button";
 /** @jsxImportSource @emotion/react */
 import { useMemo, useEffect, useRef } from "react";
 import PictureAsPdf from "@mui/icons-material/PictureAsPdf";
 import MonitorHeartOutlined from "@mui/icons-material/MonitorHeartOutlined";
 import {
   Box,
-  Button,
   Card,
   CardContent,
   Chip,
@@ -594,7 +594,7 @@ export const MonitoringWellsReportView = () => {
               <Tooltip title="Export report as PDF" placement="top">
                 <span>
                   <Button
-                    variant="outlined"
+                    variant="outline"
                     startIcon={<PictureAsPdf />}
                     aria-label="export report as pdf"
                     onClick={handleDownloadPDF}
@@ -935,7 +935,7 @@ export const MonitoringWellsReportView = () => {
             )}
           </Grid>
           <Grid item xs={12} px={2}>
-            <Button
+            <Button variant="ghost"
               onClick={() => {
                 reset(hardResetFormValues, {
                   keepDirty: false,

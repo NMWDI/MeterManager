@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { APP_VERSION } from "@/config";
 import { useSidebarPreference } from "@/hooks/useSidebarPreference";
 import { useEffect, useMemo, useState } from "react";
@@ -5,7 +6,6 @@ import { useAuthUser } from "@/utils/AuthKitCompat";
 import {
   Badge,
   Box,
-  ButtonBase,
   Collapse,
   Typography,
   useMediaQuery,
@@ -64,7 +64,7 @@ function SidebarNavButton({
     <TableView fontSize="small" />
   );
   const content = (
-    <ButtonBase
+    <Button variant="ghost"
       onClick={onClick}
       disabled={disabled}
       sx={{
@@ -126,7 +126,7 @@ function SidebarNavButton({
           {trailing}
         </>
       ) : null}
-    </ButtonBase>
+    </Button>
   );
 
   return collapsed ? (
@@ -311,7 +311,7 @@ export default function Sidenav({
               height: TOPBAR_HEIGHT,
             }}
           >
-            <ButtonBase
+            <Button variant="ghost"
               onClick={() => handleNavigate("/")}
               sx={{
                 display: "flex",
@@ -321,7 +321,7 @@ export default function Sidenav({
                 pr: 1,
                 textAlign: "left",
               }}
-            ></ButtonBase>
+            ></Button>
             <SidebarHeaderCloseButton onClick={onClose} mobile={!isDesktop} />
           </SidebarHeader>
 

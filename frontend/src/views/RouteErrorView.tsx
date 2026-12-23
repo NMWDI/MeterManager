@@ -1,12 +1,6 @@
+import { Button } from "@/components/ui/button";
 import { useMemo } from "react";
-import {
-  Box,
-  Button,
-  Card,
-  CardContent,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Box, Card, CardContent, Stack, Typography } from "@mui/material";
 import ContentCopy from "@mui/icons-material/ContentCopy";
 import Home from "@mui/icons-material/Home";
 import Refresh from "@mui/icons-material/Refresh";
@@ -111,7 +105,7 @@ export const RouteErrorView = ({ error, onRetry }: RouteErrorViewProps) => {
               </Box>
               <Button
                 sx={{ mt: 1.25 }}
-                variant="outlined"
+                variant="outline"
                 startIcon={<ContentCopy />}
                 onClick={() => copyValue("Error message", errorMessage)}
               >
@@ -140,7 +134,7 @@ export const RouteErrorView = ({ error, onRetry }: RouteErrorViewProps) => {
               </Box>
               <Button
                 sx={{ mt: 1.25 }}
-                variant="outlined"
+                variant="outline"
                 startIcon={<ContentCopy />}
                 onClick={() => copyValue("Exact URL", exactUrl)}
               >
@@ -153,17 +147,14 @@ export const RouteErrorView = ({ error, onRetry }: RouteErrorViewProps) => {
               spacing={1.25}
               justifyContent="space-between"
             >
-              <Button
-                component={Link}
-                to="/"
-                variant="contained"
-                startIcon={<Home />}
-              >
-                Back to Home
+              <Button asChild variant="default">
+                <Link to="/">
+                  <Home /> Back to Home
+                </Link>
               </Button>
               {onRetry && (
                 <Button
-                  variant="outlined"
+                  variant="outline"
                   startIcon={<Refresh />}
                   onClick={onRetry}
                 >

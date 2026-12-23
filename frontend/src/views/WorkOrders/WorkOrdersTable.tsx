@@ -1,3 +1,4 @@
+import { Button, IconButton } from "@/components/ui/button";
 import { useEffect, useMemo, useState } from "react";
 import Delete from "@mui/icons-material/Delete";
 import Add from "@mui/icons-material/Add";
@@ -23,8 +24,6 @@ import { WorkOrderStatus } from "@/enums";
 import {
   Autocomplete,
   Box,
-  Button,
-  IconButton,
   Stack,
   TextField,
 } from "@mui/material";
@@ -446,7 +445,7 @@ export const WorkOrdersTable = () => {
               >
                 <IconButton
                   color="primary"
-                  size="small"
+                  size="sm"
                   aria-label="Edit Activity"
                 >
                   <Handyman />
@@ -456,7 +455,7 @@ export const WorkOrdersTable = () => {
             {hasAdminScope && (
               <IconButton
                 color="error"
-                size="small"
+                size="sm"
                 aria-label="Delete Work Order"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -587,7 +586,7 @@ export const WorkOrdersTable = () => {
                 height: 40,
                 minHeight: 40,
               }}
-              variant="outlined"
+              variant="outline"
               startIcon={<Clear />}
               onClick={clearFilters}
             >
@@ -651,8 +650,8 @@ export const WorkOrdersTable = () => {
                   alignItems={{ xs: "stretch", sm: "center" }}
                 >
                   <Button
-                    variant="contained"
-                    size="small"
+                    variant="default"
+                    size="sm"
                     onClick={() => setIsNewWorkOrderModalOpen(true)}
                     sx={{ flexShrink: 0, width: { xs: "100%", sm: "auto" } }}
                     startIcon={<Add fontSize="small" />}

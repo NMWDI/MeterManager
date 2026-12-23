@@ -1,8 +1,8 @@
+import { Button } from "@/components/ui/button";
+import { ResizableCard } from "@/components/ResizableCard";
 import { useMemo } from "react";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import {
-  Button,
-  Card,
   CardContent,
   Chip,
   Grid,
@@ -72,7 +72,7 @@ export const RolesTable = ({
   ];
 
   return (
-    <Card>
+    <ResizableCard>
       <CustomCardHeader title="Roles" icon={AdminPanelSettingsOutlined} />
       <CardContent>
         <Grid container spacing={2}>
@@ -141,8 +141,8 @@ export const RolesTable = ({
                 footer: {
                   button: (
                     <Button
-                      variant="contained"
-                      size="small"
+                      variant="default"
+                      size="sm"
                       onClick={onCreateRole}
                       sx={{ flexShrink: 0, width: { xs: "100%", sm: "auto" } }}
                     >
@@ -157,6 +157,6 @@ export const RolesTable = ({
           </Grid>
         </Grid>
       </CardContent>
-    </Card>
+    </ResizableCard>
   );
 };

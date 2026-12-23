@@ -1,10 +1,10 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useMemo, useRef } from "react";
 import { useAuthHeader } from "@/utils/AuthKitCompat";
 import ConstructionOutlined from "@mui/icons-material/ConstructionOutlined";
 import PictureAsPdf from "@mui/icons-material/PictureAsPdf";
 import {
   Box,
-  Button,
   Card,
   CardContent,
   Chip,
@@ -487,7 +487,7 @@ export const MaintenanceReportView = () => {
               <Tooltip title="Export report as PDF" placement="top">
                 <span>
                   <Button
-                    variant="outlined"
+                    variant="outline"
                     startIcon={<PictureAsPdf />}
                     aria-label="export report as pdf"
                     onClick={handleDownloadMaintenancePDF}
@@ -690,7 +690,7 @@ export const MaintenanceReportView = () => {
             />
           </Grid>
           <Grid item xs={12} px={2}>
-            <Button
+            <Button variant="ghost"
               onClick={() => {
                 reset({
                   from: dayjs().startOf("month"),

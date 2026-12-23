@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Link as RouterLink,
@@ -12,7 +13,6 @@ import {
   Grid,
   Typography,
   TextField,
-  Button,
   InputAdornment,
   Snackbar,
   Alert,
@@ -795,8 +795,8 @@ export const PartsHistory = () => {
                         >
                           {hasChanges && (
                             <>
-                              <Button
-                                size="small"
+                              <Button variant="ghost"
+                                size="sm"
                                 onClick={handleDiscard}
                                 color="error"
                               >
@@ -804,7 +804,7 @@ export const PartsHistory = () => {
                               </Button>
 
                               <Button
-                                variant="contained"
+                                variant="default"
                                 color="success"
                                 onClick={handleSave}
                                 disabled={updateHistory.isLoading}
@@ -836,7 +836,7 @@ export const PartsHistory = () => {
                   flexDirection: { xs: "column", sm: "row" },
                 }}
               >
-                <Button
+                <Button variant="ghost"
                   onClick={() => {
                     reset(defaultSchema);
                     setSearch((prev) => ({
@@ -859,9 +859,9 @@ export const PartsHistory = () => {
                   }}
                 >
                   <Button
-                    variant="outlined"
+                    variant="outline"
                     color="warning"
-                    size="small"
+                    size="sm"
                     onClick={() => setDecreaseOpen(true)}
                     disabled={
                       partsList.isLoading ||
@@ -874,9 +874,9 @@ export const PartsHistory = () => {
                     Decrease Quantity
                   </Button>
                   <Button
-                    variant="outlined"
+                    variant="outline"
                     color="secondary"
-                    size="small"
+                    size="sm"
                     onClick={() => setIncreaseOpen(true)}
                     disabled={
                       partsList.isLoading ||

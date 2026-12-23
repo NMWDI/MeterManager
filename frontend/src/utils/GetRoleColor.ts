@@ -1,4 +1,4 @@
-import { ButtonProps } from "@mui/material";
+import { ButtonProps } from "@/components/ui/button";
 
 export const getRoleColor = (role?: string): ButtonProps['color'] => {
   switch (role) {

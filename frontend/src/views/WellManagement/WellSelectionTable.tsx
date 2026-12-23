@@ -1,9 +1,11 @@
+import { Button } from "@/components/ui/button";
+import { ResizableTableContainer } from "@/components/ResizableTableContainer";
 import { useEffect, useState, ReactNode, useMemo } from "react";
 import { Link } from "@tanstack/react-router";
 import { DataGrid, GridColDef, GridSortModel } from "@mui/x-data-grid";
 import { useDebounce } from "use-debounce";
 import { useAuthUser } from "@/utils/AuthKitCompat";
-import { Box, Button, Stack } from "@mui/material";
+import { Stack } from "@mui/material";
 import Add from "@mui/icons-material/Add";
 import { useNavigate } from "@tanstack/react-router";
 import { Route } from "@/routes/manage/wells";
@@ -136,7 +138,7 @@ export default function WellSelectionTable({
   // Ternaries in sorting make sure that the view defaults to showing the backend's defaults
 
   return (
-    <Box sx={{ height: "550px" }}>
+    <ResizableTableContainer section="wells">
       <DataGrid
         sx={{ border: "none" }}
         rows={wellsList.data?.items ?? []}
@@ -207,8 +209,8 @@ export default function WellSelectionTable({
                 alignItems={{ xs: "stretch", sm: "center" }}
               >
                 <Button
-                  variant="contained"
-                  size="small"
+                  variant="default"
+                  size="sm"
                   onClick={() =>
                     navigate({
                       to: "/manage/wells",
@@ -230,6 +232,6 @@ export default function WellSelectionTable({
           },
         }}
       />
-    </Box>
+    </ResizableTableContainer>
   );
 }

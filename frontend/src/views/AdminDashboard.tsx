@@ -1,14 +1,13 @@
+import { Button, IconButton } from "@/components/ui/button";
 import { useMemo, useState } from "react";
 import {
   Alert,
   AlertTitle,
   Box,
-  Button,
   Card,
   CardContent,
   CircularProgress,
   Grid,
-  IconButton,
   Stack,
   Tooltip,
   Typography,
@@ -136,8 +135,8 @@ export const AdminDashboard = () => {
           return (
             <Button
               color="error"
-              size="small"
-              variant="outlined"
+              size="sm"
+              variant="outline"
               startIcon={
                 isClosing ? (
                   <CircularProgress size={16} color="inherit" />
@@ -189,9 +188,9 @@ export const AdminDashboard = () => {
                     <Alert
                       severity="warning"
                       action={
-                        <Button
+                        <Button variant="ghost"
                           color="inherit"
-                          size="small"
+                          size="sm"
                           disabled={
                             search.ose_acknowledged ||
                             runOSEOwnerSync.isLoading
@@ -221,7 +220,7 @@ export const AdminDashboard = () => {
                     </Alert>
                     <Box>
                       <Button
-                        variant="contained"
+                        variant="default"
                         startIcon={
                           runOSEOwnerSync.isLoading ? (
                             <CircularProgress size={16} color="inherit" />
@@ -270,7 +269,7 @@ export const AdminDashboard = () => {
                     </Alert>
                     <Box>
                       <Button
-                        variant="contained"
+                        variant="default"
                         startIcon={
                           createDatabaseBackup.isLoading ? (
                             <CircularProgress size={16} color="inherit" />
@@ -336,6 +335,7 @@ export const AdminDashboard = () => {
                   <Tooltip title="Refresh active users">
                     <span>
                       <IconButton
+                        aria-label="Refresh active sessions"
                         onClick={() => activeUserSessionsQuery.refetch()}
                         disabled={activeUserSessionsQuery.isFetching}
                       >

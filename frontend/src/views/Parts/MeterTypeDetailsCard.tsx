@@ -1,6 +1,7 @@
+import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
-import { Alert, Button, Card, CardContent, Grid } from "@mui/material";
+import { Alert, Card, CardContent, Grid } from "@mui/material";
 import Add from "@mui/icons-material/Add";
 import Edit from "@mui/icons-material/Edit";
 import Save from "@mui/icons-material/Save";
@@ -139,7 +140,7 @@ export const MeterTypeDetailsCard = ({
             ) : meterTypeAddMode ? (
               <Button
                 color="success"
-                variant="contained"
+                variant="default"
                 onClick={handleSubmit(onAddPart, onErr)}
               >
                 <Save sx={{ fontSize: "1.2rem" }} />
@@ -148,7 +149,7 @@ export const MeterTypeDetailsCard = ({
             ) : (
               <Button
                 color="success"
-                variant="contained"
+                variant="default"
                 onClick={handleSubmit(onSaveChanges, onErr)}
               >
                 <SaveAs sx={{ fontSize: "1.2rem" }} />

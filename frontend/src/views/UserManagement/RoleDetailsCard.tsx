@@ -1,9 +1,9 @@
+import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import {
   Alert,
   Box,
-  Button,
   Card,
   CardContent,
   Chip,
@@ -194,7 +194,7 @@ export const RoleDetailsCard = ({
             ) : roleAddMode ? (
               <Button
                 color="success"
-                variant="contained"
+                variant="default"
                 onClick={handleSubmit(onAddPart, onErr)}
               >
                 <Save sx={{ fontSize: "1.2rem" }} />
@@ -203,7 +203,7 @@ export const RoleDetailsCard = ({
             ) : (
               <Button
                 color="success"
-                variant="contained"
+                variant="default"
                 onClick={handleSubmit(onSaveChanges, onErr)}
               >
                 <SaveAs sx={{ fontSize: "1.2rem" }} />

@@ -1,10 +1,10 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useMemo } from "react";
 import { useAuthHeader } from "@/utils/AuthKitCompat";
 import MenuBookOutlined from "@mui/icons-material/MenuBookOutlined";
 import PictureAsPdf from "@mui/icons-material/PictureAsPdf";
 import {
   Box,
-  Button,
   Card,
   CardContent,
   Grid,
@@ -524,7 +524,7 @@ export const StoredMetersReportView = () => {
               <Tooltip title="Export report as PDF" placement="top">
                 <span>
                   <Button
-                    variant="outlined"
+                    variant="outline"
                     startIcon={<PictureAsPdf />}
                     aria-label="export report as pdf"
                     onClick={() => downloadPDFMutation.mutate()}
@@ -679,7 +679,7 @@ export const StoredMetersReportView = () => {
           </Box>
 
           <Box px={2}>
-            <Button
+            <Button variant="ghost"
               onClick={() => {
                 reset({
                   from: dayjs(defaultDateSearch.from, "YYYY-MM-DD"),

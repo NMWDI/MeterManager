@@ -1,7 +1,7 @@
+import { IconButton } from "@/components/ui/button";
 import {
   Box,
   BoxProps,
-  IconButton,
   alpha,
   SxProps,
   Theme,
@@ -271,7 +271,7 @@ export function SidebarHeaderCloseButton({
     <IconButton
       aria-label="Close sidebar"
       onClick={onClick}
-      size={mobile ? "medium" : "small"}
+      size={mobile ? "default" : "sm"}
       sx={{
         color: "darkblue",
         transition: "all 0.2s ease",

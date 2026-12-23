@@ -1,15 +1,12 @@
-import { useState } from "react";
-import { Grid, Button, Typography, Box } from "@mui/material";
+import { Button } from "@/components/ui/button";
+import { useRef, useState } from "react";
+import { Grid, Typography, Box } from "@mui/material";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import { ImageDialog } from "./ImageDialog";
 import { ImagePreviewGrid } from "./ImagePreviewGrid";
 import { enqueueSnackbar } from "notistack";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
-
-const VisuallyHiddenInput = (props: any) => (
-  <input style={{ display: "none" }} {...props} />
-);
 
 export const ImageUploadWithPreview = ({
   onFilesChange,
@@ -18,6 +15,7 @@ export const ImageUploadWithPreview = ({
   onFilesChange?: (files: File[]) => void;
   fileLimit?: number;
 }) => {
+  const fileInput = useRef<HTMLInputElement>(null);
   const [previews, setPreviews] = useState<string[]>([]);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -100,19 +98,20 @@ export const ImageUploadWithPreview = ({
     <Grid item xs={12} sx={{ py: 2 }}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
         <Button
-          component="label"
-          variant="contained"
           startIcon={<CloudUploadIcon />}
-          disabled={fileLimit !== undefined && files.length >= fileLimit} // disable when limit reached
+          disabled={fileLimit !== undefined && files.length >= fileLimit}
+          onClick={() => fileInput.current?.click()}
         >
           {`Upload photo${(fileLimit ?? 0) >= 2 ? "s" : ""}`}
-          <VisuallyHiddenInput
-            type="file"
-            accept="image/*"
-            multiple
-            onChange={handleFileChange}
-          />
         </Button>
+        <input
+          hidden
+          ref={fileInput}
+          type="file"
+          accept="image/*"
+          multiple
+          onChange={handleFileChange}
+        />
         {fileLimit && (
           <Typography variant="body2" color="text.secondary">
             {files.length}/{fileLimit}

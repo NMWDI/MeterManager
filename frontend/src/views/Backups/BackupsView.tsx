@@ -1,8 +1,8 @@
+import { Button } from "@/components/ui/button";
 import { useCallback, useMemo, useState } from "react";
 import {
   Alert,
   AlertTitle,
-  Button,
   Card,
   CardContent,
   CircularProgress,
@@ -122,8 +122,8 @@ export const BackupsView = () => {
             <Stack direction="row" spacing={1}>
               <span>
                 <Button
-                  size="small"
-                  variant="contained"
+                  size="sm"
+                  variant="default"
                   disabled={isDownloading || !fileName}
                   onClick={() => handleDownload(fileName)}
                   startIcon={
@@ -159,9 +159,9 @@ export const BackupsView = () => {
               sx={{ mb: 2 }}
               action={
                 <Button
-                  variant="outlined"
+                  variant="outline"
                   color="inherit"
-                  size="small"
+                  size="sm"
                   onClick={() => refetch()}
                   startIcon={<Refresh />}
                 >

@@ -1,6 +1,8 @@
+import { Button } from "@/components/ui/button";
+import { ResizableTableContainer } from "@/components/ResizableTableContainer";
 import { useState, useEffect } from "react";
 import { useDebounce } from "use-debounce";
-import { Box, Button, Stack } from "@mui/material";
+import { Stack } from "@mui/material";
 import { DataGrid, GridSortModel, GridColDef } from "@mui/x-data-grid";
 import Add from "@mui/icons-material/Add";
 import { useAuthUser } from "@/utils/AuthKitCompat";
@@ -138,7 +140,7 @@ export const MeterSelectionTable = ({
   }, [meterList]);
 
   return (
-    <Box sx={{ height: "550px" }}>
+    <ResizableTableContainer section="meters">
       <DataGrid
         sx={{ border: "none" }}
         rows={meterList.data?.items ?? []}
@@ -223,8 +225,8 @@ export const MeterSelectionTable = ({
                 alignItems={{ xs: "stretch", sm: "center" }}
               >
                 <Button
-                  variant="contained"
-                  size="small"
+                  variant="default"
+                  size="sm"
                   onClick={() => setMeterAddMode(true)}
                   sx={{ flexShrink: 0, width: { xs: "100%", sm: "auto" } }}
                 >
@@ -236,6 +238,6 @@ export const MeterSelectionTable = ({
           },
         }}
       />
-    </Box>
+    </ResizableTableContainer>
   );
 };

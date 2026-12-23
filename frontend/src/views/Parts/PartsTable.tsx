@@ -1,13 +1,13 @@
+import { Button, IconButton } from "@/components/ui/button";
+import { ResizableCard } from "@/components/ResizableCard";
+import { ResizableTableContainer } from "@/components/ResizableTableContainer";
 import { useMemo, useState } from "react";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import dayjs from "dayjs";
 import {
   Box,
-  Button,
-  Card,
   CardContent,
   Grid,
-  IconButton,
   InputAdornment,
   Stack,
   TextField,
@@ -98,7 +98,7 @@ export const PartsTable = ({
           >
             <IconButton
               color="primary"
-              size="small"
+              size="sm"
               aria-label="See Part History"
             >
               <History fontSize="small" />
@@ -147,7 +147,7 @@ export const PartsTable = ({
   ]);
 
   return (
-    <Card>
+    <ResizableCard>
       <CustomCardHeader
         title={<ManageBreadcrumbTitle current="Parts" />}
         icon={Build}
@@ -223,114 +223,116 @@ export const PartsTable = ({
             />
           </Grid>
           <Grid item xs={12}>
-            <DataGrid
-              sx={{ height: 550, border: "none" }}
-              rows={filteredRows ?? []}
-              pagination
-              paginationModel={{
-                page: search.p_page,
-                pageSize: search.p_pageSize,
-              }}
-              onPaginationModelChange={(model) =>
-                setSearch((prev) => ({
-                  ...prev,
-                  p_pageSize: model.pageSize,
-                  p_page: model.pageSize !== prev.p_pageSize ? 0 : model.page,
-                }))
-              }
-              pageSizeOptions={[10, 25, 50, 100]}
-              rowSelectionModel={search.part_id ? [search.part_id] : []}
-              loading={partsList.isLoading}
-              columns={cols}
-              disableColumnMenu
-              onRowClick={(selectedRow) => {
-                if (search.part_id === selectedRow.row.id) {
-                  onCreatePart();
-                  return;
+            <ResizableTableContainer section="parts">
+              <DataGrid
+                sx={{ height: "100%", border: "none" }}
+                rows={filteredRows ?? []}
+                pagination
+                paginationModel={{
+                  page: search.p_page,
+                  pageSize: search.p_pageSize,
+                }}
+                onPaginationModelChange={(model) =>
+                  setSearch((prev) => ({
+                    ...prev,
+                    p_pageSize: model.pageSize,
+                    p_page: model.pageSize !== prev.p_pageSize ? 0 : model.page,
+                  }))
                 }
+                pageSizeOptions={[10, 25, 50, 100]}
+                rowSelectionModel={search.part_id ? [search.part_id] : []}
+                loading={partsList.isLoading}
+                columns={cols}
+                disableColumnMenu
+                onRowClick={(selectedRow) => {
+                  if (search.part_id === selectedRow.row.id) {
+                    onCreatePart();
+                    return;
+                  }
 
-                onSelectPart(selectedRow.row.id);
-              }}
-              slots={{ footer: GridFooterWithButton }}
-              slotProps={{
-                footer: {
-                  button: (
-                    <Stack
-                      direction={{ xs: "column", sm: "row" }}
-                      spacing={1}
-                      sx={{
-                        ml: { xs: 0, sm: 1 },
-                        mt: { xs: 1, sm: 0 },
-                        width: "100%",
-                      }}
-                      alignItems={{ xs: "stretch", sm: "center" }}
-                    >
-                      <Button
-                        variant="contained"
-                        size="small"
-                        onClick={onCreatePart}
+                  onSelectPart(selectedRow.row.id);
+                }}
+                slots={{ footer: GridFooterWithButton }}
+                slotProps={{
+                  footer: {
+                    button: (
+                      <Stack
+                        direction={{ xs: "column", sm: "row" }}
+                        spacing={1}
                         sx={{
-                          flexShrink: 0,
-                          width: { xs: "100%", sm: "auto" },
+                          ml: { xs: 0, sm: 1 },
+                          mt: { xs: 1, sm: 0 },
+                          width: "100%",
                         }}
-                        startIcon={<Add fontSize="small" />}
+                        alignItems={{ xs: "stretch", sm: "center" }}
                       >
-                        <Box sx={{ display: { xs: "none", md: "inline" } }}>
-                          Create
-                        </Box>
-                      </Button>
-                      <Button
-                        variant="outlined"
-                        color="warning"
-                        size="small"
-                        onClick={() => setDecreaseOpen(true)}
-                        sx={{
-                          flexShrink: 0,
-                          width: { xs: "100%", sm: "auto" },
-                          "& .MuiButton-startIcon": {
-                            mr: { xs: 0, md: 1 },
-                          },
-                        }}
-                        disabled={
-                          partsList.isLoading ||
-                          !partsList.data ||
-                          partsList.data.length === 0
-                        }
-                        startIcon={<Remove fontSize="small" />}
-                      >
-                        <Box sx={{ display: { xs: "none", md: "inline" } }}>
-                          Decrease Quantity
-                        </Box>
-                      </Button>
-                      <Button
-                        variant="outlined"
-                        color="secondary"
-                        size="small"
-                        onClick={() => setIncreaseOpen(true)}
-                        sx={{
-                          flexShrink: 0,
-                          width: { xs: "100%", sm: "auto" },
-                          "& .MuiButton-startIcon": {
-                            mr: { xs: 0, md: 1 },
-                          },
-                        }}
-                        disabled={
-                          partsList.isLoading ||
-                          !partsList.data ||
-                          partsList.data.length === 0
-                        }
-                        startIcon={<PlusOne fontSize="small" />}
-                      >
-                        <Box sx={{ display: { xs: "none", md: "inline" } }}>
-                          Increase Quantity
-                        </Box>
-                      </Button>
-                    </Stack>
-                  ),
-                },
-              }}
-              disableColumnFilter
-            />
+                        <Button
+                          variant="default"
+                          size="sm"
+                          onClick={onCreatePart}
+                          sx={{
+                            flexShrink: 0,
+                            width: { xs: "100%", sm: "auto" },
+                          }}
+                          startIcon={<Add fontSize="small" />}
+                        >
+                          <Box sx={{ display: { xs: "none", md: "inline" } }}>
+                            Create
+                          </Box>
+                        </Button>
+                        <Button
+                          variant="outline"
+                          color="warning"
+                          size="sm"
+                          onClick={() => setDecreaseOpen(true)}
+                          sx={{
+                            flexShrink: 0,
+                            width: { xs: "100%", sm: "auto" },
+                            "& > svg": {
+                              mr: { xs: 0, md: 1 },
+                            },
+                          }}
+                          disabled={
+                            partsList.isLoading ||
+                            !partsList.data ||
+                            partsList.data.length === 0
+                          }
+                          startIcon={<Remove fontSize="small" />}
+                        >
+                          <Box sx={{ display: { xs: "none", md: "inline" } }}>
+                            Decrease Quantity
+                          </Box>
+                        </Button>
+                        <Button
+                          variant="outline"
+                          color="secondary"
+                          size="sm"
+                          onClick={() => setIncreaseOpen(true)}
+                          sx={{
+                            flexShrink: 0,
+                            width: { xs: "100%", sm: "auto" },
+                            "& > svg": {
+                              mr: { xs: 0, md: 1 },
+                            },
+                          }}
+                          disabled={
+                            partsList.isLoading ||
+                            !partsList.data ||
+                            partsList.data.length === 0
+                          }
+                          startIcon={<PlusOne fontSize="small" />}
+                        >
+                          <Box sx={{ display: { xs: "none", md: "inline" } }}>
+                            Increase Quantity
+                          </Box>
+                        </Button>
+                      </Stack>
+                    ),
+                  },
+                }}
+                disableColumnFilter
+              />
+            </ResizableTableContainer>
           </Grid>
         </Grid>
       </CardContent>
@@ -392,6 +394,6 @@ export const PartsTable = ({
           });
         }}
       />
-    </Card>
+    </ResizableCard>
   );
 };

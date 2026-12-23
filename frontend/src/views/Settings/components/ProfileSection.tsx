@@ -1,7 +1,7 @@
+import { Button } from "@/components/ui/button";
 import { Controller, type Control } from "react-hook-form";
 import {
   Box,
-  Button,
   Chip,
   Grid,
   Stack,
@@ -115,8 +115,8 @@ export function ProfileSection({
                   sx={{ fontFamily: "monospace", maxWidth: 180 }}
                 />
                 <Button
-                  variant="outlined"
-                  size="small"
+                  variant="outline"
+                  size="sm"
                   startIcon={<Edit />}
                   onClick={() => setIsEditing(true)}
                 >
@@ -147,15 +147,15 @@ export function ProfileSection({
               />
               <Button
                 color="inherit"
-                variant="outlined"
-                size="small"
+                variant="outline"
+                size="sm"
                 onClick={onCancelEdit}
               >
                 Cancel
               </Button>
               <Button
-                variant="contained"
-                size="small"
+                variant="default"
+                size="sm"
                 onClick={onSaveDisplayName}
                 disabled={isSavingDisplayName}
               >
@@ -189,7 +189,7 @@ export function ProfileSection({
                 rowGap={1.5}
               >
                 <Button
-                  variant="contained"
+                  variant="default"
                   onClick={onAvatarSubmit}
                   disabled={
                     avatarFiles.length === 0 ||
@@ -200,7 +200,7 @@ export function ProfileSection({
                   Save new avatar
                 </Button>
                 <Button
-                  variant="outlined"
+                  variant="outline"
                   color="error"
                   onClick={onClearAvatar}
                   disabled={

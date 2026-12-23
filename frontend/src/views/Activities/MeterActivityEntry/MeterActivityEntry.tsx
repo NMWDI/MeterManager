@@ -1,7 +1,8 @@
+import { Button } from "@/components/ui/button";
 import { OseSharingNotice } from "@/views/OseSharingNotice";
 import { useState, useEffect } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { Alert, Box, Button, Stack, Typography } from "@mui/material";
+import { Alert, Box, Stack, Typography } from "@mui/material";
 import { useSnackbar } from "notistack";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { useMutation } from "react-query";
@@ -229,7 +230,7 @@ export default function MeterActivityEntry() {
               <>
                 <Button
                   disabled={createActivity.isLoading}
-                  variant="contained"
+                  variant="default"
                   type="submit"
                   onClick={handleSubmit(onSubmit)}
                   sx={{ width: { xs: "100%", sm: "auto" } }}

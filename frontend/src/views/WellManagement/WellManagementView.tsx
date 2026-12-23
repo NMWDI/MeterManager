@@ -13,6 +13,7 @@ export const WellManagementView = () => {
   return (
     <BackgroundBox>
       <ManagementPanels
+        matchLeftHeight
         section="wells"
         columns={7}
         left={<WellsTable />}

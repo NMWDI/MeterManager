@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { BoundaryInfoButton } from "@/components/maps/BoundaryInfoButton";
 import { useEffect, useMemo, useRef } from "react";
 import PictureAsPdf from "@mui/icons-material/PictureAsPdf";
@@ -6,7 +7,6 @@ import { useMutation, useQuery } from "react-query";
 import dayjs, { Dayjs } from "dayjs";
 import { useAuthHeader } from "@/utils/AuthKitCompat";
 import {
-  Button,
   Card,
   CardContent,
   Grid,
@@ -307,7 +307,7 @@ export const ChloridesReportView = () => {
               <Tooltip title="Export report as PDF" placement="bottom">
                 <span>
                   <Button
-                    variant="outlined"
+                    variant="outline"
                     startIcon={<PictureAsPdf />}
                     aria-label="export report as pdf"
                     onClick={handleDownloadPDF}
@@ -571,7 +571,7 @@ export const ChloridesReportView = () => {
             wrap="nowrap"
           >
             <Grid item px={2}>
-              <Button
+              <Button variant="ghost"
                 onClick={() => {
                   const hardFrom = dayjs().startOf("month");
                   const hardTo = dayjs().endOf("month");

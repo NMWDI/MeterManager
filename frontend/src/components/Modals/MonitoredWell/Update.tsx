@@ -1,10 +1,10 @@
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
   TextField,
-  Button,
   MenuItem,
   Select,
   FormControl,
@@ -156,7 +156,7 @@ export function UpdateModal({
       >
         <Button
           type="button"
-          variant="outlined"
+          variant="outline"
           color="error"
           onClick={onDeleteMeasurement}
           startIcon={<Delete fontSize="small" />}
@@ -165,7 +165,7 @@ export function UpdateModal({
         </Button>
         <Button
           type="submit"
-          variant="contained"
+          variant="default"
           color="success"
           onClick={onSubmitUpdate}
           disabled={!canSave}

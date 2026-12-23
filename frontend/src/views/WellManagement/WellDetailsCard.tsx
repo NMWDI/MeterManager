@@ -1,9 +1,9 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { useQueryClient } from "react-query";
 import {
   Alert,
-  Button,
   Card,
   CardContent,
   Checkbox,
@@ -322,7 +322,7 @@ export const WellDetailsCard = ({
               ) : wellAddMode ? (
                 <Button
                   color="success"
-                  variant="contained"
+                  variant="default"
                   onClick={handleSubmit(onAddWell, onErr)}
                 >
                   <Save sx={{ fontSize: "1.2rem" }} />
@@ -331,7 +331,7 @@ export const WellDetailsCard = ({
               ) : (
                 <Button
                   color="success"
-                  variant="contained"
+                  variant="default"
                   onClick={handleSubmit(onSaveChanges, onErr)}
                 >
                   <SaveAs sx={{ fontSize: "1.2rem" }} />
@@ -342,7 +342,7 @@ export const WellDetailsCard = ({
                 // If in edit mode, show the merge button
                 !wellAddMode ? (
                   <Button
-                    variant="contained"
+                    variant="default"
                     onClick={handleOpenMergeModal}
                     disabled={!hasAdminScope}
                   >

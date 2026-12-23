@@ -1,3 +1,4 @@
+import { ResizableCard } from "@/components/ResizableCard";
 import { MeterListPrint } from "./MeterListPrint";
 import { MeterSelectionTable } from "./MeterSelectionTable";
 import MeterSelectionMap from "./MeterSelectionMap";
@@ -6,7 +7,6 @@ import {
   Tab,
   TextField,
   Grid,
-  Card,
   CardContent,
   ToggleButtonGroup,
   ToggleButton,
@@ -74,7 +74,7 @@ export const MeterSelection = ({
   }, [meterFilterButtons]);
 
   return (
-    <Card sx={{ height: "100%" }}>
+    <ResizableCard sx={{ height: "100%" }}>
       <CustomCardHeader
         title={<ManageBreadcrumbTitle current="Meters" />}
         icon={SpeedOutlined}
@@ -192,6 +192,6 @@ export const MeterSelection = ({
           </Grid>
         </TabPanel>
       </CardContent>
-    </Card>
+    </ResizableCard>
   );
 };

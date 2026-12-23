@@ -1,8 +1,8 @@
+import { Button, IconButton } from "@/components/ui/button";
 import { useEffect, useMemo, useState } from "react";
 import { Resolver, useForm } from "react-hook-form";
 import {
   Box,
-  Button,
   Card,
   CardContent,
   Dialog,
@@ -10,7 +10,6 @@ import {
   DialogContent,
   DialogTitle,
   Grid,
-  IconButton,
   Stack,
   Table,
   TableBody,
@@ -133,8 +132,9 @@ const ApiKeyRows = ({
                   <Tooltip title="Revoke key">
                     <span>
                       <IconButton
+                        aria-label="Revoke key"
                         color="error"
-                        size="small"
+                        size="sm"
                         disabled={isRevoked || revokeKey.isLoading}
                         onClick={() => {
                           if (!window.confirm("Revoke this service account key?")) {
@@ -337,7 +337,7 @@ export const ServiceAccountDetailsCard = ({
           {serviceAccountAddMode ? (
             <Button
               color="success"
-              variant="contained"
+              variant="default"
               disabled={createServiceAccount.isLoading}
               onClick={handleSubmit(onCreateServiceAccount)}
             >
@@ -348,7 +348,7 @@ export const ServiceAccountDetailsCard = ({
             <>
               <Button
                 color="success"
-                variant="contained"
+                variant="default"
                 disabled={updateServiceAccount.isLoading}
                 onClick={handleSubmit(onSaveChanges)}
               >
@@ -357,7 +357,7 @@ export const ServiceAccountDetailsCard = ({
               </Button>
               <Button
                 color="primary"
-                variant="outlined"
+                variant="outline"
                 disabled={!selectedServiceAccount?.id || createKey.isLoading}
                 onClick={() =>
                   selectedServiceAccount?.id &&
@@ -403,9 +403,9 @@ export const ServiceAccountDetailsCard = ({
             />
           </DialogContent>
           <DialogActions>
-            <Button onClick={onCloseApiKeyDialog}>Done</Button>
+            <Button variant="ghost" onClick={onCloseApiKeyDialog}>Done</Button>
             <Button
-              variant="contained"
+              variant="default"
               startIcon={<ContentCopy />}
               onClick={onCopyLatestKey}
             >

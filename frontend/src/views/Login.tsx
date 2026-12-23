@@ -1,3 +1,4 @@
+import { Button, IconButton } from "@/components/ui/button";
 import { storageKeys } from "@/utils/StorageKeys";
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
@@ -5,14 +6,12 @@ import { useAuthUser, useIsAuthenticated, useSignIn } from "@/utils/AuthKitCompa
 import {
   Box,
   TextField,
-  Button,
   Card,
   CardContent,
   Alert,
   Stack,
   Grid,
   InputAdornment,
-  IconButton,
 } from "@mui/material";
 import LoginIcon from "@mui/icons-material/Login";
 import Visibility from "@mui/icons-material/Visibility";
@@ -154,7 +153,7 @@ export const Login = () => {
                   endAdornment: (
                     <InputAdornment position="end">
                       <IconButton
-                        edge="end"
+                        aria-label="Toggle password visibility"
                         onClick={() => setShowPassword((show) => !show)}
                       >
                         {showPassword ? <VisibilityOff /> : <Visibility />}
@@ -167,7 +166,7 @@ export const Login = () => {
             <Grid container justifyContent="flex-end">
               <Button
                 type="submit"
-                variant="contained"
+                variant="default"
                 sx={{
                   backgroundColor: "darkblue",
                   color: "white",

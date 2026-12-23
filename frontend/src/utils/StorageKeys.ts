@@ -30,11 +30,14 @@ const legacyShared = {
   "monitoring-wells.split-percent": "monitoringwells-split-width",
 };
 export type LayoutName =
+  | `${ManagementSection}.height-px`
   | keyof typeof legacyShared
   | `${ManagementSection}.split-percent`;
 
 function valid(name: LayoutName, raw: string | null) {
   if (!raw) return false;
+  if (name.endsWith(".height-px"))
+    return Number.isSafeInteger(Number(raw)) && Number(raw) > 0;
   if (name === "sidebar.width-px")
     return Number.isFinite(Number(raw)) && Number(raw) > 70;
   if (name.endsWith(".split-percent")) {

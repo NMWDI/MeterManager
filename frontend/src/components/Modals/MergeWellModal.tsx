@@ -1,4 +1,5 @@
-import { Box, Modal, Button, Grid } from "@mui/material";
+import { Button } from "@/components/ui/button";
+import { Box, Modal, Grid } from "@mui/material";
 import { useState, useEffect } from "react";
 import { useMergeWells } from "@/service";
 import { Well } from "@/interfaces";
@@ -95,7 +96,7 @@ export function MergeWellModal({
             <Grid item>
               <Button
                 type="submit"
-                variant="contained"
+                variant="default"
                 onClick={handleSubmit}
                 disabled={disableMergeButton}
               >
@@ -103,7 +104,7 @@ export function MergeWellModal({
               </Button>
             </Grid>
             <Grid item>
-              <Button variant="contained" onClick={handleCancelMergeModal}>
+              <Button variant="default" onClick={handleCancelMergeModal}>
                 Cancel
               </Button>
             </Grid>

@@ -1,7 +1,7 @@
+import { Button } from "@/components/ui/button";
 import { Controller, type Control } from "react-hook-form";
 import {
   Box,
-  Button,
   ListItemIcon,
   MenuItem,
   Skeleton,
@@ -101,8 +101,8 @@ export function PreferencesSection({
             <Box>
               <Button
                 type="submit"
-                variant="contained"
-                size="small"
+                variant="default"
+                size="sm"
                 disabled={
                   isRedirectLoading ||
                   isRedirectSaving ||

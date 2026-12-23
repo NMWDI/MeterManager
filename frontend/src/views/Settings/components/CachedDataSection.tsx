@@ -1,5 +1,6 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
-import { Box, Button, Divider, Stack, Typography } from "@mui/material";
+import { Box, Divider, Stack, Typography } from "@mui/material";
 import { enqueueSnackbar } from "notistack";
 import { useQueryClient } from "react-query";
 import { invalidateMapDataCaches } from "@/service/mapCache";
@@ -122,8 +123,8 @@ export function CachedDataSection() {
                 </Typography>
               </Box>
               <Button
-                size="small"
-                variant="outlined"
+                size="sm"
+                variant="outline"
                 disabled={!entry}
                 color="error"
                 aria-label={`Clear ${label}`}
@@ -136,7 +137,7 @@ export function CachedDataSection() {
         })}
       <Box>
         <Button
-          variant="outlined"
+          variant="outline"
           color="error"
           disabled={!entries?.length}
           onClick={() => clear()}

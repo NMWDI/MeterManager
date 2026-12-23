@@ -1,7 +1,7 @@
+import { Button } from "@/components/ui/button";
 import {
   Alert,
   Box,
-  Button,
   FormControlLabel,
   Skeleton,
   Stack,
@@ -129,9 +129,9 @@ function SessionRow({
 
         <Box>
           <Button
-            variant={session.is_current ? "contained" : "outlined"}
+            variant={session.is_current ? "default" : "outline"}
             color={session.is_current ? "primary" : "error"}
-            size="small"
+            size="sm"
             disabled={session.is_current || !session.is_active || isClosing}
             onClick={() => onCloseSession(session.session_identifier)}
             startIcon={session.is_current ? <Check /> : <DeleteOutline />}

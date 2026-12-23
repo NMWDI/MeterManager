@@ -1,9 +1,9 @@
+import { Button } from "@/components/ui/button";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import dayjs from "dayjs";
 import {
   Alert,
   Box,
-  Button,
   Card,
   CardContent,
   Checkbox,
@@ -640,8 +640,8 @@ export const Notifications = () => {
                 gap: 0.5,
               }}
             >
-              <Button
-                size="small"
+              <Button variant="ghost"
+                size="sm"
                 onClick={() =>
                   acceptOwnerChangeRequest.mutate({
                     id: params.row.id,
@@ -655,8 +655,8 @@ export const Notifications = () => {
               >
                 Accept
               </Button>
-              <Button
-                size="small"
+              <Button variant="ghost"
+                size="sm"
                 color="error"
                 onClick={() => rejectOwnerChangeRequest.mutate(params.row.id)}
                 disabled={rejectOwnerChangeRequest.isLoading}
@@ -880,7 +880,7 @@ export const Notifications = () => {
                 alignItems="center"
               >
                 <Grid item>
-                  <Button
+                  <Button variant="ghost"
                     onClick={() =>
                       setSearch((prev) => ({
                         ...prev,
@@ -899,8 +899,8 @@ export const Notifications = () => {
                 {isAdmin ? (
                   <Grid item>
                     <Button
-                      variant="contained"
-                      size="small"
+                      variant="default"
+                      size="sm"
                       onClick={() => setIsCreateModalOpen(true)}
                       startIcon={<Add fontSize="small" />}
                     >

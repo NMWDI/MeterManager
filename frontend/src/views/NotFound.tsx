@@ -1,4 +1,5 @@
-import { Box, Button, Card, CardContent, Typography } from "@mui/material";
+import { Button } from "@/components/ui/button";
+import { Box, Card, CardContent, Typography } from "@mui/material";
 import Home from "@mui/icons-material/Home";
 import DoNotTouch from "@mui/icons-material/DoNotTouch";
 import { Link } from "@tanstack/react-router";
@@ -16,13 +17,10 @@ export const NotFound = () => {
           </Typography>
 
           <Box sx={{ display: "flex", justifyContent: "center" }}>
-            <Button
-              component={Link}
-              to="/"
-              variant="contained"
-              startIcon={<Home />}
-            >
-              Back to Home
+            <Button asChild variant="default">
+              <Link to="/">
+                <Home /> Back to Home
+              </Link>
             </Button>
           </Box>
         </CardContent>

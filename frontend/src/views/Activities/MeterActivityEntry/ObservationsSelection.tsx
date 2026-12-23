@@ -1,5 +1,6 @@
+import { Button, IconButton } from "@/components/ui/button";
 import { useEffect } from "react";
-import { Box, Button, Grid, Typography, IconButton } from "@mui/material";
+import { Box, Grid, Typography} from "@mui/material";
 import { UseQueryResult } from "react-query";
 import Delete from "@mui/icons-material/Delete";
 import { useFieldArray, useWatch } from "react-hook-form";
@@ -122,6 +123,7 @@ const ObservationRow = ({
             sx={{ display: "flex", justifyContent: "flex-end" }}
           >
             <IconButton
+              aria-label="Remove observation"
               sx={{ ":hover": { color: "red" } }}
               onClick={() => remove(index)}
             >
@@ -167,7 +169,7 @@ export default function ObservationSelection({
           );
         })}
         <Button
-          variant="contained"
+          variant="default"
           onClick={() => {
             append({
               time: dayjs().utc(),

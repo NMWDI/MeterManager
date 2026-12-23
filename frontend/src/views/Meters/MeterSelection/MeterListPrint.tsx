@@ -1,8 +1,8 @@
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import Print from "@mui/icons-material/Print";
 import {
   Alert,
-  Button,
   CircularProgress,
   Dialog,
   DialogActions,
@@ -72,7 +72,7 @@ export function MeterListPrint() {
   return (
     <>
       <Button
-        variant="contained"
+        variant="default"
         sx={{ minHeight: 40 }}
         startIcon={<Print />}
         onClick={() => setOpen(true)}
@@ -131,11 +131,11 @@ export function MeterListPrint() {
           )}
         </DialogContent>
         <DialogActions>
-          <Button disabled={busy} onClick={close}>
+          <Button variant="ghost" disabled={busy} onClick={close}>
             Cancel
           </Button>
           <Button
-            variant="contained"
+            variant="default"
             disabled={!valid || busy}
             onClick={download}
             startIcon={busy ? <CircularProgress size={16} /> : <Print />}

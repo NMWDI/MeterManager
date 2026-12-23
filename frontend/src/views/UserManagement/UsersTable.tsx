@@ -1,10 +1,11 @@
+import { Button } from "@/components/ui/button";
+import { ResizableCard } from "@/components/ResizableCard";
+import { ResizableTableContainer } from "@/components/ResizableTableContainer";
 import { storageKeys } from "@/utils/StorageKeys";
 import { useMemo } from "react";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import {
   Box,
-  Button,
-  Card,
   CardContent,
   Grid,
   InputAdornment,
@@ -133,7 +134,9 @@ export const UsersTable = ({
       field: "is_test_account",
       headerName: "Test Account",
       width: 80,
-      renderCell: (params: any) => <IsTrueChip assert={params.value === true} />,
+      renderCell: (params: any) => (
+        <IsTrueChip assert={params.value === true} />
+      ),
     },
     { field: "display_name", headerName: "Display Name", width: 150 },
     { field: "redirect_page", headerName: "Redirect Page", width: 200 },
@@ -154,8 +157,8 @@ export const UsersTable = ({
 
         return (
           <Button
-            variant="outlined"
-            size="small"
+            variant="outline"
+            size="sm"
             startIcon={<Fingerprint fontSize="small" />}
             disabled={
               isCurrentUser ||
@@ -231,7 +234,7 @@ export const UsersTable = ({
   }
 
   return (
-    <Card>
+    <ResizableCard>
       <CustomCardHeader
         title={<ManageBreadcrumbTitle current="Users" />}
         icon={People}
@@ -308,53 +311,55 @@ export const UsersTable = ({
           </Grid>
         </Grid>
         <Grid item xs={12}>
-          <DataGrid
-            sx={{ height: 550, border: "none" }}
-            rows={filteredRows ?? []}
-            pagination
-            paginationModel={{
-              page: search.u_page,
-              pageSize: search.u_pageSize,
-            }}
-            onPaginationModelChange={(model) =>
-              setSearch((prev) => ({
-                ...prev,
-                u_pageSize: model.pageSize,
-                u_page: model.pageSize !== prev.u_pageSize ? 0 : model.page,
-              }))
-            }
-            pageSizeOptions={[10, 25, 50, 100]}
-            rowSelectionModel={search.user_id ? [search.user_id] : []}
-            loading={usersList.isLoading}
-            columns={cols}
-            disableColumnMenu
-            onRowClick={(r) => {
-              if (search.user_id === r.row.id) {
-                onCreateUser();
-                return;
+          <ResizableTableContainer section="users">
+            <DataGrid
+              sx={{ height: "100%", border: "none" }}
+              rows={filteredRows ?? []}
+              pagination
+              paginationModel={{
+                page: search.u_page,
+                pageSize: search.u_pageSize,
+              }}
+              onPaginationModelChange={(model) =>
+                setSearch((prev) => ({
+                  ...prev,
+                  u_pageSize: model.pageSize,
+                  u_page: model.pageSize !== prev.u_pageSize ? 0 : model.page,
+                }))
               }
+              pageSizeOptions={[10, 25, 50, 100]}
+              rowSelectionModel={search.user_id ? [search.user_id] : []}
+              loading={usersList.isLoading}
+              columns={cols}
+              disableColumnMenu
+              onRowClick={(r) => {
+                if (search.user_id === r.row.id) {
+                  onCreateUser();
+                  return;
+                }
 
-              onSelectUser(r.row.id);
-            }}
-            slots={{ footer: GridFooterWithButton }}
-            slotProps={{
-              footer: {
-                button: (
-                  <Button
-                    variant="contained"
-                    size="small"
-                    onClick={onCreateUser}
-                  >
-                    <Add fontSize="small" sx={{ mr: 0.5 }} />
-                    Create
-                  </Button>
-                ),
-              },
-            }}
-            disableColumnFilter
-          />
+                onSelectUser(r.row.id);
+              }}
+              slots={{ footer: GridFooterWithButton }}
+              slotProps={{
+                footer: {
+                  button: (
+                    <Button
+                      variant="default"
+                      size="sm"
+                      onClick={onCreateUser}
+                    >
+                      <Add fontSize="small" sx={{ mr: 0.5 }} />
+                      Create
+                    </Button>
+                  ),
+                },
+              }}
+              disableColumnFilter
+            />
+          </ResizableTableContainer>
         </Grid>
       </CardContent>
-    </Card>
+    </ResizableCard>
   );
 };

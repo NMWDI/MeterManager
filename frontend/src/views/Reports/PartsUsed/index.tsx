@@ -1,10 +1,10 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useMemo, useRef } from "react";
 import { useAuthHeader } from "@/utils/AuthKitCompat";
 import BuildOutlined from "@mui/icons-material/BuildOutlined";
 import PictureAsPdf from "@mui/icons-material/PictureAsPdf";
 import {
   Autocomplete,
-  Button,
   Card,
   CardContent,
   Chip,
@@ -615,7 +615,7 @@ export const PartsUsedReportView = () => {
               <Tooltip title="Export report as PDF" placement="top">
                 <span>
                   <Button
-                    variant="outlined"
+                    variant="outline"
                     startIcon={<PictureAsPdf />}
                     aria-label="export report as pdf"
                     onClick={handleDownloadPDF}
@@ -728,7 +728,7 @@ export const PartsUsedReportView = () => {
                   </Grid>
                   <Grid item>
                     <Button
-                      variant="outlined"
+                      variant="outline"
                       onClick={handleToggleParts}
                       disabled={partsQuery.isFetching}
                       sx={{
@@ -800,7 +800,7 @@ export const PartsUsedReportView = () => {
             />
           </Grid>
           <Grid item xs={12} px={2}>
-            <Button
+            <Button variant="ghost"
               onClick={() => {
                 reset(defaultSchema);
                 setSearch((prev) => ({

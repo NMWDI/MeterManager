@@ -1,4 +1,5 @@
-import { Card, CardContent, SvgIcon } from "@mui/material";
+import { ResizableCard } from "@/components/ResizableCard";
+import { CardContent, SvgIcon } from "@mui/material";
 import { CustomCardHeader } from "@/components";
 
 export function SectionCard({
@@ -13,9 +14,9 @@ export function SectionCard({
   children: React.ReactNode;
 }) {
   return (
-    <Card sx={{ height: "fit-content" }}>
+    <ResizableCard sx={{ height: "fit-content" }}>
       <CustomCardHeader title={title} subheader={description} icon={Icon} />
       <CardContent sx={{ p: { xs: 1, md: 2 } }}>{children}</CardContent>
-    </Card>
+    </ResizableCard>
   );
 }

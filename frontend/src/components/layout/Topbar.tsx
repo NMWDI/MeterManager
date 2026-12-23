@@ -1,12 +1,11 @@
+import { Button, IconButton } from "@/components/ui/button";
 import { storageKeys } from "@/utils/StorageKeys";
 import { MouseEvent, useState } from "react";
 import {
   AppBar,
   Badge,
   Box,
-  Button,
   Divider,
-  IconButton,
   ListItemIcon,
   Menu,
   MenuItem,
@@ -202,7 +201,7 @@ export const Topbar = ({
         <Box sx={{ display: "flex", alignItems: "center", minWidth: 0 }}>
           {!isDesktop ? (
             <IconButton
-              edge="start"
+              aria-label="Toggle navigation"
               color="inherit"
               onClick={onMenuClick}
               sx={{
@@ -253,7 +252,7 @@ export const Topbar = ({
               gap: 1,
             }}
           >
-            <Button
+            <Button variant="ghost"
               color="inherit"
               startIcon={<Home fontSize="small" />}
               onClick={() => navigate({ to: "/", search: {} })}
@@ -266,7 +265,7 @@ export const Topbar = ({
             >
               Home
             </Button>
-            <Button
+            <Button variant="ghost"
               color="inherit"
               startIcon={<Public fontSize="small" />}
               endIcon={
@@ -373,7 +372,8 @@ export const Topbar = ({
         {isLoggedIn ? (
           <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
             <IconButton
-              size="small"
+              aria-label="Notifications"
+              size="sm"
               onClick={() => navigate({ to: "/notifications", search: {} })}
               sx={{
                 width: { xs: 35, md: 40, lg: 44 },
@@ -558,8 +558,8 @@ export const Topbar = ({
           </Box>
         ) : (
           <Button
-            size="small"
-            variant="text"
+            size="sm"
+            variant="ghost"
             onClick={() => navigate({ to: "/login", search: {} })}
             sx={{
               textTransform: "uppercase",

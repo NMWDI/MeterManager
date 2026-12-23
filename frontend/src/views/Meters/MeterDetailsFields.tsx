@@ -1,3 +1,4 @@
+import { Button, IconButton } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import {
   useFieldArray,
@@ -15,11 +16,9 @@ import Grading from "@mui/icons-material/Grading";
 import Save from "@mui/icons-material/Save";
 import SaveAs from "@mui/icons-material/SaveAs";
 import {
-  Button,
   Grid,
   Card,
   CardContent,
-  IconButton,
   InputAdornment,
   Skeleton,
   Typography,
@@ -359,7 +358,7 @@ export const MeterDetailsFields = ({
               {hasAdminScope && !isInitialLoad && (
                 <Grid item>
                   <Button
-                    variant="outlined"
+                    variant="outline"
                     startIcon={<Add />}
                     onClick={() =>
                       append({
@@ -428,7 +427,7 @@ export const MeterDetailsFields = ({
                 {meterAddMode ? (
                   <Button
                     color="success"
-                    variant="contained"
+                    variant="default"
                     onClick={handleSubmit(onAddMeter, onErr)}
                   >
                     <Save sx={{ fontSize: "1.2rem" }} />
@@ -437,7 +436,7 @@ export const MeterDetailsFields = ({
                 ) : (
                   <Button
                     color="success"
-                    variant="contained"
+                    variant="default"
                     onClick={handleSubmit(onSaveChanges, onErr)}
                   >
                     <SaveAs sx={{ fontSize: "1.2rem" }} />
@@ -449,7 +448,7 @@ export const MeterDetailsFields = ({
             <Grid item>
               <Button
                 type="submit"
-                variant="contained"
+                variant="default"
                 disabled={
                   meterDetails.data?.status?.status_name == "Scrapped" ||
                   isInitialLoad

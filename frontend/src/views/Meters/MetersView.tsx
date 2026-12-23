@@ -114,6 +114,7 @@ export const MetersView = () => {
   return (
     <BackgroundBox>
       <ManagementPanels
+        matchLeftHeight
         section="meters"
         columns={6}
         sx={{ minHeight: { xs: "100vh", lg: "60vh" } }}

@@ -1,4 +1,5 @@
-import { Alert, AlertTitle, Box, Button, SxProps, Theme } from "@mui/material";
+import { Button } from "@/components/ui/button";
+import { Alert, AlertTitle, Box, SxProps, Theme } from "@mui/material";
 
 type QueryErrorBoxProps = {
   title?: string;
@@ -31,9 +32,9 @@ export const QueryErrorBox = ({
         action={
           onRetry ? (
             <Button
-              variant="outlined"
+              variant="outline"
               color="inherit"
-              size="small"
+              size="sm"
               onClick={onRetry}
             >
               Retry

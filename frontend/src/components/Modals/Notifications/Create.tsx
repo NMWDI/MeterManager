@@ -1,7 +1,7 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useMemo, useState } from "react";
 import {
   Autocomplete,
-  Button,
   Chip,
   Dialog,
   DialogActions,
@@ -195,11 +195,11 @@ export const CreateNotificationModal = ({
           py: 2,
         }}
       >
-        <Button onClick={onClose} disabled={loading}>
+        <Button variant="ghost" onClick={onClose} disabled={loading}>
           Cancel
         </Button>
         <Button
-          variant="contained"
+          variant="default"
           color="success"
           onClick={handleSubmit}
           disabled={!canSave || loading}

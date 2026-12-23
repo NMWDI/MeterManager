@@ -1,8 +1,8 @@
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import InfoOutlined from "@mui/icons-material/InfoOutlined";
 import {
   Box,
-  Button,
   Dialog,
   DialogActions,
   DialogContent,
@@ -20,7 +20,7 @@ export function BoundaryInfoButton({
   return (
     <>
       <Button
-        variant="outlined"
+        variant="outline"
         startIcon={<InfoOutlined />}
         disabled={!geometry}
         onClick={() => setBoundaryInfoOpen(true)}
@@ -66,7 +66,7 @@ export function BoundaryInfoButton({
           )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setBoundaryInfoOpen(false)}>Close</Button>
+          <Button variant="ghost" onClick={() => setBoundaryInfoOpen(false)}>Close</Button>
         </DialogActions>
       </Dialog>
     </>

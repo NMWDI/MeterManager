@@ -1,7 +1,7 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useMemo, useState } from "react";
 import {
   Autocomplete,
-  Button,
   Dialog,
   DialogActions,
   DialogContent,
@@ -170,12 +170,12 @@ export const DecreaseQuantityModal = ({
           py: 2,
         }}
       >
-        <Button onClick={onClose} disabled={loading} variant="text">
+        <Button onClick={onClose} disabled={loading} variant="ghost">
           Cancel
         </Button>
         <Button
           onClick={handleSubmit}
-          variant="contained"
+          variant="default"
           color="success"
           disabled={!selectedPart || qtyError || dateError || loading}
           sx={{

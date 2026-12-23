@@ -1,6 +1,6 @@
+import { ResizableCard } from "@/components/ResizableCard";
 import { useEffect, useState } from "react";
 import {
-  Card,
   CardContent,
   Grid,
   TextField,
@@ -51,7 +51,7 @@ export const WellsTable = () => {
   };
 
   return (
-    <Card
+    <ResizableCard
       sx={{
         height: "100%",
         minHeight: "fit-content",
@@ -110,6 +110,6 @@ export const WellsTable = () => {
           </TabPanel>
         </Box>
       </CardContent>
-    </Card>
+    </ResizableCard>
   );
 };

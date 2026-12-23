@@ -1,4 +1,6 @@
-import { Card, CardContent } from "@mui/material";
+import { ResizableCard } from "@/components/ResizableCard";
+import { ResizableTableContainer } from "@/components/ResizableTableContainer";
+import { CardContent } from "@mui/material";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { useNavigate } from "@tanstack/react-router";
 import { Route } from "@/routes/manage/meters";
@@ -93,36 +95,41 @@ export const MeterHistoryTable = ({
         : [];
 
   return (
-    <Card>
+    <ResizableCard>
       <CustomCardHeader title="Meter History" icon={History} />
-      <CardContent sx={{ height: "550px" }}>
-        <DataGrid
-          sx={{ height: "100%", border: "none" }}
-          columns={columns}
-          rows={rows}
-          getRowId={getRowId}
-          loading={isLoading}
-          pagination
-          paginationModel={{ page: search.h_page, pageSize: search.h_pageSize }}
-          pageSizeOptions={[10, 25, 50, 100]}
-          onPaginationModelChange={(m) => {
-            navigate({
-              to: "/manage/meters",
-              search: (prev) => ({
-                ...(prev as any),
-                h_pageSize: m.pageSize,
-                h_page: m.pageSize !== (prev as any).h_pageSize ? 0 : m.page,
-              }),
-              replace: true,
-            });
-          }}
-          rowSelectionModel={rowSelectionModel}
-          disableRowSelectionOnClick={false}
-          onRowClick={(params) => {
-            onHistoryItemSelection(params.row as MeterHistoryDTO);
-          }}
-        />
-      </CardContent>
-    </Card>
+      <ResizableTableContainer section="meter-history">
+        <CardContent sx={{ height: "100%" }}>
+          <DataGrid
+            sx={{ height: "100%", border: "none" }}
+            columns={columns}
+            rows={rows}
+            getRowId={getRowId}
+            loading={isLoading}
+            pagination
+            paginationModel={{
+              page: search.h_page,
+              pageSize: search.h_pageSize,
+            }}
+            pageSizeOptions={[10, 25, 50, 100]}
+            onPaginationModelChange={(m) => {
+              navigate({
+                to: "/manage/meters",
+                search: (prev) => ({
+                  ...(prev as any),
+                  h_pageSize: m.pageSize,
+                  h_page: m.pageSize !== (prev as any).h_pageSize ? 0 : m.page,
+                }),
+                replace: true,
+              });
+            }}
+            rowSelectionModel={rowSelectionModel}
+            disableRowSelectionOnClick={false}
+            onRowClick={(params) => {
+              onHistoryItemSelection(params.row as MeterHistoryDTO);
+            }}
+          />
+        </CardContent>
+      </ResizableTableContainer>
+    </ResizableCard>
   );
 };
