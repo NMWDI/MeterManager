@@ -22,6 +22,7 @@
     "@mui/x-charts": "^8.0.0-beta.3",
     "@mui/x-data-grid": "^7.0.0",
     "@mui/x-date-pickers": "^6.10.0",
+    "@radix-ui/react-dropdown-menu": "^2.3.1",
     "@radix-ui/react-slot": "^1.5.4",
     "@radix-ui/react-tabs": "^1.2.6",
     "@tanstack/react-router": "^1.99.7",

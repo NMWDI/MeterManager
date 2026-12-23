@@ -1,3 +1,9 @@
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Button, IconButton } from "@/components/ui/button";
 import { storageKeys } from "@/utils/StorageKeys";
 import { MouseEvent, useState } from "react";
@@ -29,7 +35,7 @@ import Public from "@mui/icons-material/Public";
 import Science from "@mui/icons-material/Science";
 import Settings from "@mui/icons-material/Settings";
 import SwapHoriz from "@mui/icons-material/SwapHoriz";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useAuthUser, useSignIn, useSignOut } from "@/utils/AuthKitCompat";
 import { TopbarUserButton, UserAvatar } from "@/components";
 import {
@@ -77,9 +83,6 @@ export const Topbar = ({
   const [userMenuAnchorEl, setUserMenuAnchorEl] = useState<null | HTMLElement>(
     null,
   );
-  const [publicMenuAnchorEl, setPublicMenuAnchorEl] =
-    useState<null | HTMLElement>(null);
-
   const user = authUser();
   const impersonation = getStoredImpersonation();
   const role = user?.user_role?.name ?? "";
@@ -117,23 +120,6 @@ export const Topbar = ({
 
   const handleMenuClose = () => {
     setUserMenuAnchorEl(null);
-  };
-
-  const handlePublicMenuOpen = (event: MouseEvent<HTMLElement>) => {
-    setPublicMenuAnchorEl(event.currentTarget);
-  };
-
-  const handlePublicMenuClose = () => {
-    setPublicMenuAnchorEl(null);
-  };
-
-  const handlePublicMenuToggle = (event: MouseEvent<HTMLElement>) => {
-    if (publicMenuAnchorEl) {
-      handlePublicMenuClose();
-      return;
-    }
-
-    handlePublicMenuOpen(event);
   };
 
   const fullSignOut = async () => {
@@ -183,6 +169,7 @@ export const Topbar = ({
         width: isDesktop ? `calc(100% - ${effectiveSidebarWidth}px)` : "100%",
         ml: isDesktop ? `${effectiveSidebarWidth}px` : 0,
         backgroundColor: BgColor,
+        color: "text.primary",
         borderBottom: "1px solid",
         borderColor: "divider",
         backdropFilter: "blur(14px)",
@@ -252,8 +239,8 @@ export const Topbar = ({
               gap: 1,
             }}
           >
-            <Button variant="ghost"
-              color="inherit"
+            <Button
+              variant="ghost"
               startIcon={<Home fontSize="small" />}
               onClick={() => navigate({ to: "/", search: {} })}
               sx={{
@@ -265,81 +252,39 @@ export const Topbar = ({
             >
               Home
             </Button>
-            <Button variant="ghost"
-              color="inherit"
-              startIcon={<Public fontSize="small" />}
-              endIcon={
-                <ExpandMore
-                  fontSize="small"
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  startIcon={<Public fontSize="small" />}
+                  endIcon={<ExpandMore fontSize="small" />}
                   sx={{
-                    transform: publicMenuAnchorEl
-                      ? "translateY(-1px) rotate(180deg)"
-                      : "translateY(1px) rotate(0deg)",
-                    transition:
-                      "transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1) 70ms",
+                    color: isPublicDataActive ? "darkblue" : "text.secondary",
+                    fontWeight: 700,
+                    "& > svg:last-child": { transition: "transform 180ms ease" },
+                    "&[data-state=open] > svg:last-child": {
+                      transform: "rotate(180deg)",
+                    },
                   }}
-                />
-              }
-              onClick={handlePublicMenuToggle}
-              onMouseEnter={handlePublicMenuOpen}
-              sx={{
-                color: isPublicDataActive ? "darkblue" : "text.secondary",
-                fontWeight: 700,
-                textTransform: "none",
-                transition: "color 180ms ease",
-              }}
-            >
-              Public Data
-            </Button>
-            <Menu
-              anchorEl={publicMenuAnchorEl}
-              open={Boolean(publicMenuAnchorEl)}
-              onClose={handlePublicMenuClose}
-              anchorOrigin={{ horizontal: "center", vertical: "bottom" }}
-              transformOrigin={{ horizontal: "center", vertical: "top" }}
-              MenuListProps={{
-                onMouseLeave: handlePublicMenuClose,
-              }}
-            >
-              <MenuItem
-                selected={isChloridesActive}
-                onClick={() => {
-                  navigate({ to: "/chlorides", search: {} });
-                  handlePublicMenuClose();
-                }}
-                sx={{
-                  color: isChloridesActive ? "darkblue" : "text.primary",
-                  "& .MuiListItemIcon-root": {
-                    color: isChloridesActive ? "darkblue" : "action.active",
-                  },
-                }}
-              >
-                <ListItemIcon>
-                  <Science fontSize="small" />
-                </ListItemIcon>
-                <Typography variant="body1">Chlorides</Typography>
-              </MenuItem>
-              <MenuItem
-                selected={isMonitoringWellsActive}
-                onClick={() => {
-                  navigate({ to: "/monitoringwells", search: {} });
-                  handlePublicMenuClose();
-                }}
-                sx={{
-                  color: isMonitoringWellsActive ? "darkblue" : "text.primary",
-                  "& .MuiListItemIcon-root": {
-                    color: isMonitoringWellsActive
-                      ? "darkblue"
-                      : "action.active",
-                  },
-                }}
-              >
-                <ListItemIcon>
-                  <MonitorHeart fontSize="small" />
-                </ListItemIcon>
-                <Typography variant="body1">Monitoring Wells</Typography>
-              </MenuItem>
-            </Menu>
+                >
+                  Public Data
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem asChild>
+                  <Link to="/chlorides" search={{}}>
+                    <Science fontSize="small" />
+                    Chlorides
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/monitoringwells" search={{}}>
+                    <MonitorHeart fontSize="small" />
+                    Monitoring Wells
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </Box>
         ) : null}
 
