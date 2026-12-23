@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
 import { Box, CircularProgress, Typography } from "@mui/material";
-import ReactPlot from "react-plotly.js";
-import type { Data } from "plotly.js";
-import { PlotContextMenu } from "@/components/display/PlotContextMenu";
+import {
+  MeasurementChart,
+  type MeasurementSeries,
+} from "@/components/display/MeasurementChart";
 
 export const Plot = ({
   manual_dates,
@@ -15,71 +16,20 @@ export const Plot = ({
   isLoading: boolean;
   emptyMessage?: string;
 }) => {
-  const plotContainerRef = useRef<HTMLDivElement | null>(null);
-  const plotRef = useRef<HTMLElement | null>(null);
-  const [plotRevision, setPlotRevision] = useState(0);
-  const [dragMode, setDragMode] = useState<"pan" | "zoom">("pan");
-
-  const resetAxes = () => {
-    if (!plotRef.current) {
-      return;
-    }
-
-    const resetAxesButton = plotRef.current.querySelector<HTMLElement>(
-      '.modebar-btn[data-title="Reset axes"]',
-    );
-
-    if (resetAxesButton) {
-      resetAxesButton.click();
-    }
-  };
-
-  const data: Partial<Data>[] = useMemo(() => {
-    const wellData: Record<string, { x: Date[]; y: number[] }> = {};
-
-    manual_vals.forEach((entry, idx) => {
-      if (!wellData[entry.well]) {
-        wellData[entry.well] = { x: [], y: [] };
-      }
-      wellData[entry.well].x.push(manual_dates[idx]);
-      wellData[entry.well].y.push(entry.value);
+  const data = useMemo<MeasurementSeries[]>(() => {
+    const wells = new Map<string, MeasurementSeries>();
+    manual_vals.forEach(({ well, value }, i) => {
+      if (!wells.has(well))
+        wells.set(well, {
+          name: "Well " + well,
+          color: generateColorScale(wells.size),
+          points: [],
+        });
+      wells.get(well)?.points.push([+new Date(manual_dates[i]), value]);
     });
-
-    return Object.entries(wellData).map(([well, { x, y }], index) => ({
-      x,
-      y,
-      type: "scattergl",
-      mode: "markers",
-      marker: { color: generateColorScale(index) },
-      name: `Well ${well}`,
-      hovertemplate:
-        "Date: %{x|%B %-d, %Y}<br>Value: %{y} ppm<extra>%{fullData.name}</extra>",
-    }));
+    return Array.from(wells.values());
   }, [manual_dates, manual_vals]);
-
   const hasData = data.length > 0;
-
-  useEffect(() => {
-    const container = plotContainerRef.current;
-    if (!container) {
-      return undefined;
-    }
-
-    let frame = 0;
-    const observer = new ResizeObserver(() => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        setPlotRevision((prev) => prev + 1);
-      });
-    });
-
-    observer.observe(container);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-    };
-  }, []);
 
   return (
     <Box
@@ -131,61 +81,7 @@ export const Plot = ({
           </Typography>
         </Box>
       ) : (
-        <PlotContextMenu
-          onResetAxes={resetAxes}
-          dragMode={dragMode}
-          onToggleDragMode={() =>
-            setDragMode((prev) => (prev === "pan" ? "zoom" : "pan"))
-          }
-        >
-          <Box
-            ref={plotContainerRef}
-            sx={{ width: "100%", height: "100%" }}
-          >
-            <ReactPlot
-              data={data}
-              revision={plotRevision}
-              layout={{
-                autosize: true,
-                dragmode: dragMode,
-                uirevision: "chlorides-plot",
-                title: "Chlorides Over Time",
-                titlefont: { size: 18 },
-                legend: {
-                  title: { text: "Wells", font: { size: 14 } },
-                  x: 1,
-                  y: 1,
-                  xanchor: "right",
-                  yanchor: "top",
-                  bordercolor: "grey",
-                  borderwidth: 1,
-                },
-                xaxis: { title: { text: "Date", font: { size: 16 } } },
-                yaxis: {
-                  title: { text: "Chlorides (ppm)", font: { size: 16 } },
-                },
-                margin: { t: 40, b: 50, l: 60, r: 10 },
-              }}
-              onInitialized={(_, graphDiv) => {
-                plotRef.current = graphDiv;
-              }}
-              onUpdate={(_, graphDiv) => {
-                plotRef.current = graphDiv;
-              }}
-              config={{
-                displaylogo: false,
-                responsive: true,
-                modeBarButtonsToRemove: [
-                  "select2d",
-                  "lasso2d",
-                  "autoScale2d",
-                ],
-              }}
-              useResizeHandler
-              style={{ width: "100%", height: "100%" }}
-            />
-          </Box>
-        </PlotContextMenu>
+        <MeasurementChart series={data} label="Chlorides" unit="ppm" />
       )}
     </Box>
   );

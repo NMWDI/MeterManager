@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
 import { Box, CircularProgress, Typography } from "@mui/material";
-import ReactPlot from "react-plotly.js";
-import type { Data } from "plotly.js";
-import { PlotContextMenu } from "@/components/display/PlotContextMenu";
+import {
+  MeasurementChart,
+  type MeasurementSeries,
+} from "@/components/display/MeasurementChart";
 
 export const Plot = ({
   manual_dates,
@@ -25,67 +26,28 @@ export const Plot = ({
   emptyMessage?: string;
   loadingSources?: string[];
 }) => {
-  const plotContainerRef = useRef<HTMLDivElement | null>(null);
-  const plotRef = useRef<HTMLElement | null>(null);
-  const [plotRevision, setPlotRevision] = useState(0);
-  const [dragMode, setDragMode] = useState<"pan" | "zoom">("pan");
-
-  const resetAxes = () => {
-    if (!plotRef.current) {
-      return;
-    }
-
-    const resetAxesButton = plotRef.current.querySelector<HTMLElement>(
-      '.modebar-btn[data-title="Reset axes"]',
-    );
-
-    if (resetAxesButton) {
-      resetAxesButton.click();
-    }
-  };
-
-  const data: Partial<Data>[] = useMemo(() => {
-    const traces: Partial<Data>[] = [];
-
-    if (manual_dates.length > 0) {
-      traces.push({
-        x: manual_dates,
-        y: manual_vals,
-        type: "scattergl",
-        mode: "markers",
-        marker: { color: "red" },
-        name: "Manual",
-        hovertemplate:
-          "Date: %{x|%B %-d, %Y}<br>Value: %{y} ft<extra>%{fullData.name}</extra>",
+  const data = useMemo<MeasurementSeries[]>(() => {
+    const series: MeasurementSeries[] = [];
+    function add(
+      name: string,
+      color: string,
+      dates: Date[],
+      values: number[],
+      line = false,
+    ) {
+      if (!dates.length) return;
+      series.push({
+        name,
+        color,
+        line,
+        points: dates.map((date, i) => [+new Date(date), values[i]]),
       });
     }
-
-    if (logger_dates.length > 0) {
-      traces.push({
-        x: logger_dates,
-        y: logger_vals,
-        type: "scattergl",
-        marker: { color: "blue" },
-        name: "Continuous",
-        hovertemplate:
-          "Date: %{x|%B %-d, %Y}<br>Value: %{y} ft<extra>%{fullData.name}</extra>",
-      });
-    }
-
-    if (sensor_dates && sensor_dates.length > 0) {
-      traces.push({
-        x: sensor_dates,
-        y: sensor_vals,
-        type: "scattergl",
-        mode: "markers",
-        marker: { color: "purple" },
-        name: "Woodpecker Sensor",
-        hovertemplate:
-          "Date: %{x|%B %-d, %Y}<br>Value: %{y} ft<extra>%{fullData.name}</extra>",
-      });
-    }
-
-    return traces;
+    add("Manual", "red", manual_dates, manual_vals);
+    add("Continuous", "blue", logger_dates, logger_vals, true);
+    if (sensor_dates && sensor_vals)
+      add("Woodpecker Sensor", "purple", sensor_dates, sensor_vals);
+    return series;
   }, [
     manual_dates,
     manual_vals,
@@ -94,31 +56,8 @@ export const Plot = ({
     sensor_dates,
     sensor_vals,
   ]);
-
   const hasData = data.length > 0;
   const hasLoadingOverlay = hasData && loadingSources.length > 0;
-
-  useEffect(() => {
-    const container = plotContainerRef.current;
-    if (!container) {
-      return undefined;
-    }
-
-    let frame = 0;
-    const observer = new ResizeObserver(() => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        setPlotRevision((prev) => prev + 1);
-      });
-    });
-
-    observer.observe(container);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-    };
-  }, []);
 
   return (
     <Box
@@ -171,59 +110,12 @@ export const Plot = ({
         </Box>
       ) : (
         <Box sx={{ width: "100%", height: "100%", position: "relative" }}>
-          <PlotContextMenu
-            onResetAxes={resetAxes}
-            dragMode={dragMode}
-            onToggleDragMode={() =>
-              setDragMode((prev) => (prev === "pan" ? "zoom" : "pan"))
-            }
-          >
-            <Box ref={plotContainerRef} sx={{ width: "100%", height: "100%" }}>
-              <ReactPlot
-                data={data}
-                revision={plotRevision}
-                layout={{
-                  autosize: true,
-                  dragmode: dragMode,
-                  uirevision: "monitoring-wells-plot",
-                  title: "Depth to Water Over Time",
-                  titlefont: { size: 18 },
-                  legend: {
-                    title: { text: "Datastreams", font: { size: 14 } },
-                    x: 1,
-                    y: 1,
-                    xanchor: "right",
-                    yanchor: "top",
-                    bordercolor: "grey",
-                    borderwidth: 1,
-                  },
-                  xaxis: { title: { text: "Date", font: { size: 16 } } },
-                  yaxis: {
-                    autorange: "reversed" as unknown as boolean,
-                    title: { text: "Depth to Water (ft)", font: { size: 16 } },
-                  },
-                  margin: { t: 40, b: 50, l: 60, r: 10 },
-                }}
-                onInitialized={(_, graphDiv) => {
-                  plotRef.current = graphDiv;
-                }}
-                onUpdate={(_, graphDiv) => {
-                  plotRef.current = graphDiv;
-                }}
-                config={{
-                  displaylogo: false,
-                  responsive: true,
-                  modeBarButtonsToRemove: [
-                    "select2d",
-                    "lasso2d",
-                    "autoScale2d",
-                  ],
-                }}
-                useResizeHandler
-                style={{ width: "100%", height: "100%" }}
-              />
-            </Box>
-          </PlotContextMenu>
+          <MeasurementChart
+            series={data}
+            label="Depth to Water"
+            unit="ft"
+            inverse
+          />
           {hasLoadingOverlay && (
             <Box
               sx={{
