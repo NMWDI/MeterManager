@@ -19,6 +19,7 @@ const sections = [
   "users",
   "roles",
   "service-accounts",
+  "settings",
 ] as const;
 export type ManagementSection = (typeof sections)[number];
 const legacyShared = {

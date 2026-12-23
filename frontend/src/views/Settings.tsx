@@ -4,7 +4,7 @@ import * as yup from "yup";
 import { enqueueSnackbar } from "notistack";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
-import { Grid, Stack } from "@mui/material";
+import { Stack } from "@mui/material";
 import SdStorage from "@mui/icons-material/SdStorage";
 import DevicesRounded from "@mui/icons-material/DevicesRounded";
 import HistoryRounded from "@mui/icons-material/HistoryRounded";
@@ -14,6 +14,7 @@ import { useAuthUser, useSignIn } from "@/utils/AuthKitCompat";
 import { useMutation, useQuery, useQueryClient } from "react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { BackgroundBox, SectionCard } from "@/components";
+import { ManagementPanels } from "@/components/ManagementPanels";
 import { navConfig } from "@/constants";
 import { useFetchWithAuth } from "@/hooks";
 import { SecurityScope, UserSessionsResponse } from "@/interfaces";
@@ -423,8 +424,10 @@ export const Settings = () => {
 
   return (
     <BackgroundBox>
-      <Grid container spacing={2}>
-        <Grid item xs={12} lg={7}>
+      <ManagementPanels
+        section="settings"
+        columns={7}
+        left={
           <Stack spacing={2}>
             <SectionCard
               title="Profile"
@@ -498,9 +501,8 @@ export const Settings = () => {
               />
             </SectionCard>
           </Stack>
-        </Grid>
-
-        <Grid item xs={12} lg={5}>
+        }
+        right={
           <Stack spacing={2}>
             <SectionCard
               title="Sessions History"
@@ -538,8 +540,8 @@ export const Settings = () => {
               />
             </SectionCard>
           </Stack>
-        </Grid>
-      </Grid>
+        }
+      />
     </BackgroundBox>
   );
 };
