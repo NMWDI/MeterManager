@@ -117,7 +117,11 @@ export const MeterSelection = ({
               }}
             >
               <TextField
-                sx={{ m: 0, flex: "1 1 170px", maxWidth: "75rem" }}
+                sx={{
+                  m: 0,
+                  flex: "1 1 170px",
+                  maxWidth: currentTabIndex === 0 ? "75rem" : "none",
+                }}
                 placeholder="Search Meter..."
                 variant="outlined"
                 size="small"
@@ -133,7 +137,7 @@ export const MeterSelection = ({
                   ),
                 }}
               />
-              <MeterListPrint visible={currentTabIndex === 0} />
+              {currentTabIndex === 0 && <MeterListPrint />}
             </Grid>
           </Grid>
           <Box sx={{ position: "relative", display: "flow-root" }}>

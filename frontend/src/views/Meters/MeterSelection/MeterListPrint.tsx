@@ -16,7 +16,7 @@ import { getRoleLabel } from "@/utils/UserRoleGrouping";
 import { API_URL } from "@/config";
 import { useAuthHeader, useAuthUser } from "@/utils/AuthKitCompat";
 
-export function MeterListPrint({ visible }: { visible: boolean }) {
+export function MeterListPrint() {
   const user = useAuthUser()();
   const authHeader = useAuthHeader();
   const [open, setOpen] = useState(false);
@@ -73,14 +73,14 @@ export function MeterListPrint({ visible }: { visible: boolean }) {
     <>
       <Button
         variant="default"
-        sx={{ minHeight: 40, visibility: visible ? "visible" : "hidden" }}
+        sx={{ minHeight: 40 }}
         startIcon={<Print />}
         onClick={() => setOpen(true)}
       >
         Print PDF
       </Button>
       <Dialog
-        open={visible && open}
+        open={open}
         onClose={busy ? undefined : close}
         maxWidth="xs"
         fullWidth

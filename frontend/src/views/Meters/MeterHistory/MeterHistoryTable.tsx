@@ -97,8 +97,8 @@ export const MeterHistoryTable = ({
   return (
     <ResizableCard>
       <CustomCardHeader title="Meter History" icon={History} />
-      <ResizableTableContainer section="meter-history">
-        <CardContent sx={{ height: "100%" }}>
+      <CardContent>
+        <ResizableTableContainer section="meter-history">
           <DataGrid
             sx={{ height: "100%", border: "none" }}
             columns={columns}
@@ -128,8 +128,8 @@ export const MeterHistoryTable = ({
               onHistoryItemSelection(params.row as MeterHistoryDTO);
             }}
           />
-        </CardContent>
-      </ResizableTableContainer>
+        </ResizableTableContainer>
+      </CardContent>
     </ResizableCard>
   );
 };
