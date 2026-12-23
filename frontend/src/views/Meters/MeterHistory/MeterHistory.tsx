@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { Box, Card, CardContent, Grid } from "@mui/material";
 import ImageOutlined from "@mui/icons-material/ImageOutlined";
 import { useNavigate, useSearch } from "@tanstack/react-router";
@@ -63,16 +63,19 @@ export const MeterHistory = ({
     return undefined;
   }, [meterHistoryQuery.data, selectedActivityId, selectedObservationId]);
 
-  // If URL points to an activity, scroll to history section once data is loaded
+  // Only reveal a selection that was already in the URL when the page opened.
+  const pendingDeepLink = useRef(
+    selectedActivityId !== undefined || selectedObservationId !== undefined,
+  );
   useEffect(() => {
-    if (!meterHistoryQuery.data) return;
-    if (selectedActivityId === undefined && selectedObservationId === undefined)
-      return;
-
-    document
-      .getElementById("meter_history")
-      ?.scrollIntoView({ behavior: "smooth" });
-  }, [meterHistoryQuery.data, selectedActivityId, selectedObservationId]);
+    if (!pendingDeepLink.current || !meterHistoryQuery.data) return;
+    pendingDeepLink.current = false;
+    if (selectedHistoryItem) {
+      document
+        .getElementById("meter_history")
+        ?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [meterHistoryQuery.data, selectedHistoryItem]);
 
   const photos = useMemo(() => {
     if (selectedHistoryItem?.history_type === MeterHistoryType.Activity) {
@@ -82,11 +85,11 @@ export const MeterHistory = ({
   }, [selectedHistoryItem]);
 
   const handleDeleteItem = () => {
-    // Clearing selection should clear URL too
     navigate({
       to: "/manage/meters",
+      resetScroll: false,
       search: (prev) => ({
-        ...(prev as any),
+        ...prev,
         activity_id: undefined,
         observation_id: undefined,
       }),
@@ -95,28 +98,16 @@ export const MeterHistory = ({
   };
 
   const handleHistoryItemSelection = (historyItem: MeterHistoryDTO) => {
-    if (historyItem.history_type === MeterHistoryType.Activity) {
-      const id = historyItem.history_item.id;
-
-      navigate({
-        to: "/manage/meters",
-        search: (prev) => ({
-          ...(prev as any),
-          activity_id: prev.activity_id === id ? undefined : id,
-          observation_id: undefined,
-        }),
-      });
-      return;
-    }
-
+    pendingDeepLink.current = false;
     const id = historyItem.history_item.id;
-
+    const isActivity = historyItem.history_type === MeterHistoryType.Activity;
     navigate({
       to: "/manage/meters",
+      resetScroll: false,
       search: (prev) => ({
-        ...(prev as any),
-        observation_id: prev.observation_id === id ? undefined : id,
-        activity_id: undefined,
+        ...prev,
+        activity_id: isActivity && prev.activity_id !== id ? id : undefined,
+        observation_id: !isActivity && prev.observation_id !== id ? id : undefined,
       }),
     });
   };
