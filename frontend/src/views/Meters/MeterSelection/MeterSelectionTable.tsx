@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import { ResizableTableContainer } from "@/components/ResizableTableContainer";
 import { useState, useEffect } from "react";
 import { useDebounce } from "use-debounce";
 import { Stack } from "@mui/material";
@@ -140,104 +139,102 @@ export const MeterSelectionTable = ({
   }, [meterList]);
 
   return (
-    <ResizableTableContainer section="meters">
-      <DataGrid
-        sx={{ border: "none" }}
-        rows={meterList.data?.items ?? []}
-        loading={meterList.isPreviousData || meterList.isLoading}
-        columns={meterTableColumns}
-        rowSelectionModel={search.meter_id ? [search.meter_id] : []}
-        onRowClick={(selectedRow) => {
-          if (search.meter_id === selectedRow.row.id) {
-            setMeterAddMode(true);
-            return;
-          }
-
-          onMeterSelection(selectedRow.row.id);
-        }}
-        keepNonExistentRowsSelected
-        sortingMode="server"
-        sortModel={
-          search.m_sizeSort === "all"
-            ? gridSortModel
-            : [
-                {
-                  field: MeterSortByField.MeterSize,
-                  sort:
-                    search.m_sizeSort === "true"
-                      ? SortDirection.Ascending
-                      : SortDirection.Descending,
-                },
-              ]
+    <DataGrid
+      sx={{ border: "none" }}
+      rows={meterList.data?.items ?? []}
+      loading={meterList.isPreviousData || meterList.isLoading}
+      columns={meterTableColumns}
+      rowSelectionModel={search.meter_id ? [search.meter_id] : []}
+      onRowClick={(selectedRow) => {
+        if (search.meter_id === selectedRow.row.id) {
+          setMeterAddMode(true);
+          return;
         }
-        onSortModelChange={(model) => {
-          setGridSortModel(model);
 
-          const firstSort = model[0];
-          const nextSizeSort =
-            firstSort?.field === MeterSortByField.MeterSize
-              ? firstSort.sort === SortDirection.Descending
-                ? "false"
-                : "true"
-              : "all";
+        onMeterSelection(selectedRow.row.id);
+      }}
+      keepNonExistentRowsSelected
+      sortingMode="server"
+      sortModel={
+        search.m_sizeSort === "all"
+          ? gridSortModel
+          : [
+              {
+                field: MeterSortByField.MeterSize,
+                sort:
+                  search.m_sizeSort === "true"
+                    ? SortDirection.Ascending
+                    : SortDirection.Descending,
+              },
+            ]
+      }
+      onSortModelChange={(model) => {
+        setGridSortModel(model);
 
-          if (nextSizeSort === search.m_sizeSort) return;
+        const firstSort = model[0];
+        const nextSizeSort =
+          firstSort?.field === MeterSortByField.MeterSize
+            ? firstSort.sort === SortDirection.Descending
+              ? "false"
+              : "true"
+            : "all";
 
-          navigate({
-            to: "/manage/meters",
-            search: (prev) => ({
-              ...(prev as any),
-              m_sizeSort: nextSizeSort,
-              m_page: 0,
-            }),
-            replace: true,
-          });
-        }}
-        pagination
-        paginationMode="server"
-        paginationModel={{ page: search.m_page, pageSize: search.m_pageSize }}
-        pageSizeOptions={[10, 25, 50, 100]}
-        onPaginationModelChange={(m) => {
-          navigate({
-            to: "/manage/meters",
-            search: (prev) => ({
-              ...(prev as any),
-              m_pageSize: m.pageSize,
-              m_page: m.pageSize !== (prev as any).m_pageSize ? 0 : m.page,
-            }),
-            replace: true,
-          });
-        }}
-        rowCount={gridRowCount}
-        disableColumnMenu={true}
-        slots={{ footer: GridFooterWithButton }}
-        slotProps={{
-          footer: {
-            button: hasAdminScope && (
-              <Stack
-                direction={{ xs: "column", sm: "row" }}
-                spacing={1}
-                sx={{
-                  ml: { xs: 0, sm: 1 },
-                  mt: { xs: 1, sm: 0 },
-                  width: "100%",
-                }}
-                alignItems={{ xs: "stretch", sm: "center" }}
+        if (nextSizeSort === search.m_sizeSort) return;
+
+        navigate({
+          to: "/manage/meters",
+          search: (prev) => ({
+            ...(prev as any),
+            m_sizeSort: nextSizeSort,
+            m_page: 0,
+          }),
+          replace: true,
+        });
+      }}
+      pagination
+      paginationMode="server"
+      paginationModel={{ page: search.m_page, pageSize: search.m_pageSize }}
+      pageSizeOptions={[10, 25, 50, 100]}
+      onPaginationModelChange={(m) => {
+        navigate({
+          to: "/manage/meters",
+          search: (prev) => ({
+            ...(prev as any),
+            m_pageSize: m.pageSize,
+            m_page: m.pageSize !== (prev as any).m_pageSize ? 0 : m.page,
+          }),
+          replace: true,
+        });
+      }}
+      rowCount={gridRowCount}
+      disableColumnMenu={true}
+      slots={{ footer: GridFooterWithButton }}
+      slotProps={{
+        footer: {
+          button: hasAdminScope && (
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              spacing={1}
+              sx={{
+                ml: { xs: 0, sm: 1 },
+                mt: { xs: 1, sm: 0 },
+                width: "100%",
+              }}
+              alignItems={{ xs: "stretch", sm: "center" }}
+            >
+              <Button
+                variant="default"
+                size="sm"
+                onClick={() => setMeterAddMode(true)}
+                sx={{ flexShrink: 0, width: { xs: "100%", sm: "auto" } }}
               >
-                <Button
-                  variant="default"
-                  size="sm"
-                  onClick={() => setMeterAddMode(true)}
-                  sx={{ flexShrink: 0, width: { xs: "100%", sm: "auto" } }}
-                >
-                  <Add fontSize="small" sx={{ mr: 0.5 }} />
-                  Create
-                </Button>
-              </Stack>
-            ),
-          },
-        }}
-      />
-    </ResizableTableContainer>
+                <Add fontSize="small" sx={{ mr: 0.5 }} />
+                Create
+              </Button>
+            </Stack>
+          ),
+        },
+      }}
+    />
   );
 };

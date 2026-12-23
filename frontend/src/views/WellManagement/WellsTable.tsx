@@ -1,25 +1,18 @@
+import FormatListBulleted from "@mui/icons-material/FormatListBulleted";
+import MapOutlined from "@mui/icons-material/MapOutlined";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ResizableTableContainer } from "@/components/ResizableTableContainer";
 import { ResizableCard } from "@/components/ResizableCard";
 import { useEffect, useState } from "react";
-import {
-  CardContent,
-  Grid,
-  TextField,
-  Tab,
-  Tabs,
-  Box,
-  InputAdornment,
-} from "@mui/material";
+import { CardContent, Grid, TextField, InputAdornment } from "@mui/material";
 import WaterDrop from "@mui/icons-material/WaterDrop";
 import { useNavigate } from "@tanstack/react-router";
 import Search from "@mui/icons-material/Search";
 import { Route } from "@/routes/manage/wells";
-import { CustomCardHeader, ManageBreadcrumbTitle, TabPanel } from "@/components";
+import { CustomCardHeader, ManageBreadcrumbTitle } from "@/components";
 
 import WellSelectionTable from "@/views/WellManagement/WellSelectionTable";
 import WellSelectionMap from "@/views/WellManagement/WellSelectionMap";
-
-const tabToIndex = (tab: "list" | "map") => (tab === "list" ? 0 : 1);
-const indexToTab = (i: number): "list" | "map" => (i === 1 ? "map" : "list");
 
 export const WellsTable = () => {
   const navigate = useNavigate();
@@ -28,11 +21,10 @@ export const WellsTable = () => {
   const [qInput, setQInput] = useState(search.q ?? "");
   useEffect(() => setQInput(search.q ?? ""), [search.q]);
 
-  const currentTabIndex = tabToIndex(search.tab);
-  const handleTabChange = (_: React.SyntheticEvent, newTabIndex: number) => {
+  const handleTabChange = (value: string) => {
     navigate({
       to: "/manage/wells",
-      search: (prev) => ({ ...(prev as any), tab: indexToTab(newTabIndex) }),
+      search: (prev) => ({ ...prev, tab: value === "map" ? "map" : "list" }),
       replace: true,
     });
   };
@@ -42,7 +34,7 @@ export const WellsTable = () => {
     navigate({
       to: "/manage/wells",
       search: (prev) => ({
-        ...(prev as any),
+        ...prev,
         q: next || undefined,
         page: 0, // reset paging on new search
       }),
@@ -64,51 +56,60 @@ export const WellsTable = () => {
         icon={WaterDrop}
       />
       <CardContent>
-        <Grid container justifyContent="space-between">
-          <Grid item xs={6}>
-            <Tabs value={currentTabIndex} onChange={handleTabChange}>
-              <Tab label="Well List" />
-              <Tab label="Well Map" />
-            </Tabs>
-          </Grid>
-          <Grid
-            item
-            xs={6}
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "flex-end",
-            }}
-          >
-            <TextField
-              sx={{ m: 0, pl: 2, width: "100%", maxWidth: "75rem" }}
-              placeholder="Search Wells..."
-              variant="outlined"
-              size="small"
-              value={qInput}
-              onChange={(e) => setQInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") applySearch(qInput);
+        <Tabs value={search.tab} onValueChange={handleTabChange}>
+          <Grid container gap={1} justifyContent="space-between">
+            <Grid item sx={{ maxWidth: "100%" }}>
+              <TabsList aria-label="Well view">
+                <TabsTrigger value="list">
+                  <FormatListBulleted aria-hidden="true" />
+                  Well List
+                </TabsTrigger>
+                <TabsTrigger value="map">
+                  <MapOutlined aria-hidden="true" />
+                  Well Map
+                </TabsTrigger>
+              </TabsList>
+            </Grid>
+            <Grid
+              item
+              sx={{
+                flex: "1 1 180px",
+                minWidth: 0,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-end",
               }}
-              helperText="Press Enter to apply"
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Search />
-                  </InputAdornment>
-                ),
-              }}
-            />
+            >
+              <TextField
+                sx={{ m: 0, width: "100%", maxWidth: "75rem" }}
+                placeholder="Search Wells..."
+                variant="outlined"
+                size="small"
+                value={qInput}
+                onChange={(e) => setQInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") applySearch(qInput);
+                }}
+                helperText="Press Enter to apply"
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Search />
+                    </InputAdornment>
+                  ),
+                }}
+              />
+            </Grid>
           </Grid>
-        </Grid>
-        <Box sx={{ height: "fit-content" }}>
-          <TabPanel currentTabIndex={currentTabIndex} tabIndex={0}>
-            <WellSelectionTable wellSearchQueryProp={search.q ?? ""} />
-          </TabPanel>
-          <TabPanel currentTabIndex={currentTabIndex} tabIndex={1}>
-            <WellSelectionMap wellSearchQueryProp={search.q ?? ""} />
-          </TabPanel>
-        </Box>
+          <ResizableTableContainer section="wells">
+            <TabsContent value="list">
+              <WellSelectionTable wellSearchQueryProp={search.q ?? ""} />
+            </TabsContent>
+            <TabsContent value="map">
+              <WellSelectionMap wellSearchQueryProp={search.q ?? ""} />
+            </TabsContent>
+          </ResizableTableContainer>
+        </Tabs>
       </CardContent>
     </ResizableCard>
   );

@@ -23,6 +23,7 @@
     "@mui/x-data-grid": "^7.0.0",
     "@mui/x-date-pickers": "^6.10.0",
     "@radix-ui/react-slot": "^1.5.4",
+    "@radix-ui/react-tabs": "^1.2.6",
     "@tanstack/react-router": "^1.99.7",
     "class-variance-authority": "^0.7.1",
     "dayjs": "^1.11.9",

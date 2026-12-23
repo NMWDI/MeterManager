@@ -27,7 +27,6 @@ export * from "./display/QueryErrorBox";
 export * from "./display/RoleChip";
 export * from "./display/StatCell";
 export * from "./display/StyledToggleButton";
-export * from "./display/TabPanel";
 export * from "./display/TristateToggle";
 export * from "./media/ImageDialog";
 export * from "./media/ImagePreviewGrid";

@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import { ResizableTableContainer } from "@/components/ResizableTableContainer";
 import { useEffect, useState, ReactNode, useMemo } from "react";
 import { Link } from "@tanstack/react-router";
 import { DataGrid, GridColDef, GridSortModel } from "@mui/x-data-grid";
@@ -138,100 +137,98 @@ export default function WellSelectionTable({
   // Ternaries in sorting make sure that the view defaults to showing the backend's defaults
 
   return (
-    <ResizableTableContainer section="wells">
-      <DataGrid
-        sx={{ border: "none" }}
-        rows={wellsList.data?.items ?? []}
-        getRowId={(row) => row.id}
-        rowSelectionModel={search.well_id ? [search.well_id] : []}
-        loading={wellsList.isPreviousData || wellsList.isLoading}
-        columns={cols}
-        sortingMode="server"
-        disableColumnMenu
-        keepNonExistentRowsSelected
-        onRowClick={(selectedRow) => {
-          if (search.well_id === selectedRow.row.id) {
-            navigate({
-              to: "/manage/wells",
-              search: (prev) => ({
-                ...(prev as any),
-                add: true,
-                well_id: undefined,
-              }),
-              replace: true,
-            });
-            return;
-          }
-
-          const well = wellsList.data?.items.find(
-            (well: Well) => well.id == selectedRow.row.id,
-          );
-
+    <DataGrid
+      sx={{ border: "none" }}
+      rows={wellsList.data?.items ?? []}
+      getRowId={(row) => row.id}
+      rowSelectionModel={search.well_id ? [search.well_id] : []}
+      loading={wellsList.isPreviousData || wellsList.isLoading}
+      columns={cols}
+      sortingMode="server"
+      disableColumnMenu
+      keepNonExistentRowsSelected
+      onRowClick={(selectedRow) => {
+        if (search.well_id === selectedRow.row.id) {
           navigate({
             to: "/manage/wells",
             search: (prev) => ({
               ...(prev as any),
-              well_id: well?.id,
-              add: false,
+              add: true,
+              well_id: undefined,
             }),
             replace: true,
           });
-        }}
-        onSortModelChange={setGridSortModel}
-        pagination
-        paginationMode="server"
-        paginationModel={{ page: search.page, pageSize: search.pageSize }}
-        pageSizeOptions={[10, 25, 50, 100]}
-        onPaginationModelChange={(m) => {
-          navigate({
-            to: "/manage/wells",
-            search: (prev) => ({
-              ...(prev as any),
-              pageSize: m.pageSize,
-              page: m.pageSize !== (prev as any).pageSize ? 0 : m.page,
-            }),
-            replace: true,
-          });
-        }}
-        rowCount={gridRowCount}
-        slots={{ footer: GridFooterWithButton }}
-        slotProps={{
-          footer: {
-            button: hasAdminScope && (
-              <Stack
-                direction={{ xs: "column", sm: "row" }}
-                spacing={1}
-                sx={{
-                  ml: { xs: 0, sm: 1 },
-                  mt: { xs: 1, sm: 0 },
-                  width: "100%",
-                }}
-                alignItems={{ xs: "stretch", sm: "center" }}
+          return;
+        }
+
+        const well = wellsList.data?.items.find(
+          (well: Well) => well.id == selectedRow.row.id,
+        );
+
+        navigate({
+          to: "/manage/wells",
+          search: (prev) => ({
+            ...(prev as any),
+            well_id: well?.id,
+            add: false,
+          }),
+          replace: true,
+        });
+      }}
+      onSortModelChange={setGridSortModel}
+      pagination
+      paginationMode="server"
+      paginationModel={{ page: search.page, pageSize: search.pageSize }}
+      pageSizeOptions={[10, 25, 50, 100]}
+      onPaginationModelChange={(m) => {
+        navigate({
+          to: "/manage/wells",
+          search: (prev) => ({
+            ...(prev as any),
+            pageSize: m.pageSize,
+            page: m.pageSize !== (prev as any).pageSize ? 0 : m.page,
+          }),
+          replace: true,
+        });
+      }}
+      rowCount={gridRowCount}
+      slots={{ footer: GridFooterWithButton }}
+      slotProps={{
+        footer: {
+          button: hasAdminScope && (
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              spacing={1}
+              sx={{
+                ml: { xs: 0, sm: 1 },
+                mt: { xs: 1, sm: 0 },
+                width: "100%",
+              }}
+              alignItems={{ xs: "stretch", sm: "center" }}
+            >
+              <Button
+                variant="default"
+                size="sm"
+                onClick={() =>
+                  navigate({
+                    to: "/manage/wells",
+                    search: (prev) => ({
+                      ...(prev as any),
+                      add: true,
+                      well_id: undefined,
+                    }),
+                    replace: true,
+                  })
+                }
+                sx={{ flexShrink: 0, width: { xs: "100%", sm: "auto" } }}
               >
-                <Button
-                  variant="default"
-                  size="sm"
-                  onClick={() =>
-                    navigate({
-                      to: "/manage/wells",
-                      search: (prev) => ({
-                        ...(prev as any),
-                        add: true,
-                        well_id: undefined,
-                      }),
-                      replace: true,
-                    })
-                  }
-                  sx={{ flexShrink: 0, width: { xs: "100%", sm: "auto" } }}
-                >
-                  <Add fontSize="small" sx={{ mr: 0.5 }} />
-                  Create
-                </Button>
-              </Stack>
-            ),
-          },
-        }}
-      />
-    </ResizableTableContainer>
+                <Add fontSize="small" sx={{ mr: 0.5 }} />
+                Create
+              </Button>
+            </Stack>
+          ),
+        },
+      }}
+    />
   );
 }

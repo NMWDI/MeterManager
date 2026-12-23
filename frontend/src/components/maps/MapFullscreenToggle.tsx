@@ -12,23 +12,15 @@ type MapFullscreenToggleProps = {
 const getFullscreenElement = () =>
   document.fullscreenElement as HTMLElement | null;
 
-const MapFullscreenSync = () => {
+const MapSizeSync = () => {
   const map = useMap();
 
   useEffect(() => {
-    const syncMapSize = () => {
-      window.setTimeout(() => {
-        map.invalidateSize();
-      }, 0);
-    };
-
-    document.addEventListener("fullscreenchange", syncMapSize);
-    window.addEventListener("resize", syncMapSize);
-
-    return () => {
-      document.removeEventListener("fullscreenchange", syncMapSize);
-      window.removeEventListener("resize", syncMapSize);
-    };
+    const observer = new ResizeObserver(() => {
+      map.invalidateSize({ debounceMoveend: true });
+    });
+    observer.observe(map.getContainer());
+    return () => observer.disconnect();
   }, [map]);
 
   return null;
@@ -67,7 +59,7 @@ export const MapFullscreenToggle = ({
 
   return (
     <>
-      <MapFullscreenSync />
+      <MapSizeSync />
       <Tooltip
         title={isFullscreen ? "Exit full screen" : "Enter full screen"}
         placement="left"
