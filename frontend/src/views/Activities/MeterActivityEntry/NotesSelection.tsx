@@ -9,12 +9,19 @@ import {
   MenuItem,
   Typography,
 } from "@mui/material";
-import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
+import { Button } from "@/components/ui/button";
+import { ButtonGroup } from "@/components/ui/button-group";
 import { Controller, useFieldArray } from "react-hook-form";
 import { ImageUploadWithPreview, StyledToggleButton } from "@/components";
 import { NoteTypeLU } from "@/interfaces";
 import { WorkingOnArrivalValue } from "@/enums";
 import { useGetNoteTypes } from "@/service";
+
+const workingStatuses = [
+  [WorkingOnArrivalValue.NotChecked, "Working Status Not Checked"],
+  [WorkingOnArrivalValue.Working, "Meter Working On Arrival"],
+  [WorkingOnArrivalValue.NotWorking, "Meter Not Working On Arrival"],
+] as const;
 
 export default function NotesSelection({ control, watch }: any) {
   const notesList = useGetNoteTypes();
@@ -69,22 +76,30 @@ export default function NotesSelection({ control, watch }: any) {
         Notes
       </Typography>
       <Grid container sx={{ mt: 3 }}>
-        <Grid item xs={12}>
+        <Grid item xs={12} sx={{ containerType: "inline-size" }}>
           <Controller
             name="notes.working_on_arrival_slug"
             control={control}
             render={({ field }) => (
-              <ToggleButtonGroup {...field} color="primary" exclusive fullWidth>
-                <StyledToggleButton value={WorkingOnArrivalValue.NotChecked}>
-                  Working Status Not Checked
-                </StyledToggleButton>
-                <StyledToggleButton value={WorkingOnArrivalValue.Working}>
-                  Meter Working On Arrival
-                </StyledToggleButton>
-                <StyledToggleButton value={WorkingOnArrivalValue.NotWorking}>
-                  Meter Not Working On Arrival
-                </StyledToggleButton>
-              </ToggleButtonGroup>
+              <ButtonGroup
+                orientation="auto"
+                fullWidth
+                aria-label="Meter working status on arrival"
+                onBlur={field.onBlur}
+              >
+                {workingStatuses.map(([value, label], index) => (
+                  <Button
+                    key={value}
+                    ref={index === 0 ? field.ref : undefined}
+                    disabled={field.disabled}
+                    variant={field.value === value ? "default" : "outline"}
+                    aria-pressed={field.value === value}
+                    onClick={() => field.onChange(value)}
+                  >
+                    {label}
+                  </Button>
+                ))}
+              </ButtonGroup>
             )}
           />
         </Grid>

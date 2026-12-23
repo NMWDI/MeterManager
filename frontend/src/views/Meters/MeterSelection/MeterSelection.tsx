@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { ButtonGroup } from "@/components/ui/button-group";
 import { ResizableCard } from "@/components/ResizableCard";
 import { MeterListPrint } from "./MeterListPrint";
 import { MeterSelectionTable } from "./MeterSelectionTable";
@@ -8,8 +10,6 @@ import {
   TextField,
   Grid,
   CardContent,
-  ToggleButtonGroup,
-  ToggleButton,
   InputAdornment,
 } from "@mui/material";
 import Search from "@mui/icons-material/Search";
@@ -24,7 +24,15 @@ import {
 import { useMemo } from "react";
 import type { TriString } from "@/components";
 
-type MeterFilterKey = "installed" | "stored" | "sold" | "scrapped" | "unknown";
+const meterStatuses = [
+  ["installed", "Installed"],
+  ["stored", "Stored"],
+  ["sold", "Sold"],
+  ["scrapped", "Scrapped"],
+  ["unknown", "Unknown"],
+] as const;
+
+type MeterFilterKey = (typeof meterStatuses)[number][0];
 
 export const MeterSelection = ({
   onMeterSelection,
@@ -52,11 +60,11 @@ export const MeterSelection = ({
   const handleTabChange = (_: React.SyntheticEvent, newTabIndex: number) =>
     onTabChange(newTabIndex);
 
-  const handleFilterSelect = (
-    _: React.MouseEvent<HTMLElement>,
-    newFilters: MeterFilterKey[],
-  ) => {
-    onFilterButtonsChange(newFilters.length ? newFilters : ["installed"]);
+  const handleFilterSelect = (status: MeterFilterKey) => {
+    const next = meterFilterButtons.includes(status)
+      ? meterFilterButtons.filter((value) => value !== status)
+      : [...meterFilterButtons, status];
+    onFilterButtonsChange(next.length ? next : ["installed"]);
   };
 
   const meterFilters: MeterStatusNames[] = useMemo(() => {
@@ -136,30 +144,30 @@ export const MeterSelection = ({
             alignItems="center"
             justifyContent="space-between"
           >
-            <Grid item>
-              <ToggleButtonGroup
-                value={meterFilterButtons}
-                exclusive={false}
-                onChange={handleFilterSelect}
-                size="small"
-                aria-label="button group"
-              >
-                <ToggleButton value="installed" aria-label="Installed">
-                  Installed
-                </ToggleButton>
-                <ToggleButton value="stored" aria-label="Stored">
-                  Stored
-                </ToggleButton>
-                <ToggleButton value="sold" aria-label="Sold">
-                  Sold
-                </ToggleButton>
-                <ToggleButton value="scrapped" aria-label="Scrapped">
-                  Scrapped
-                </ToggleButton>
-                <ToggleButton value="unknown" aria-label="Unknown">
-                  Unknown
-                </ToggleButton>
-              </ToggleButtonGroup>
+            <Grid
+              item
+              sx={{
+                flex: "1 1 410px",
+                minWidth: 0,
+                containerType: "inline-size",
+              }}
+            >
+              <ButtonGroup orientation="auto" aria-label="Meter status filters">
+                {meterStatuses.map(([status, label]) => {
+                  const selected = meterFilterButtons.includes(status);
+                  return (
+                    <Button
+                      key={status}
+                      size="sm"
+                      variant={selected ? "default" : "outline"}
+                      aria-pressed={selected}
+                      onClick={() => handleFilterSelect(status)}
+                    >
+                      {label}
+                    </Button>
+                  );
+                })}
+              </ButtonGroup>
             </Grid>
             <Grid item>
               <TristateToggle
